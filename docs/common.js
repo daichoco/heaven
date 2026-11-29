@@ -178,6 +178,26 @@
     });
   }
 
+  // スマホでは、折りたたみ式ツールバーを持たないページの料金・絞り込みを1つの <details> にまとめ、
+  // 初期状態では閉じて本文を先に見せる。
+  function collapseMobileFilters() {
+    if (!matchMedia("(max-width: 760px)").matches) return;
+    if (document.getElementById("filterToggle")) return;
+    const selector = "#shopPriceFilters, section.filters, .filter-group, label[for=personSearch], #personSearch, label.age-filter";
+    const targets = [...document.querySelectorAll(selector)];
+    const weekly = document.querySelector("#toolbar #weeklySearch")?.closest("#toolbar");
+    if (weekly) targets.push(weekly);
+    if (!targets.length) return;
+    const details = document.createElement("details");
+    details.className = "mobile-filters";
+    const summary = document.createElement("summary");
+    summary.textContent = "絞り込み・料金";
+    details.append(summary);
+    targets[0].before(details);
+    targets.forEach(node => details.append(node));
+  }
+
+  collapseMobileFilters();
   prepareShopFilters();
   preparePersonRows();
 
