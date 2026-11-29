@@ -1037,6 +1037,7 @@ class BrowserFixtureTests(unittest.TestCase):
                                 await route.fulfill(content_type="text/html; charset=utf-8", body=html)
                         await context.route("**/*", route_handler)
                         await page.goto("https://report.invalid/weekly_schedule_okinilove.html")
+                        await page.evaluate("document.querySelector('.mobile-filters')?.setAttribute('open', '')")
                         rows = page.locator(".person-row")
                         before = await rows.locator(".rank-info").all_text_contents()
                         self.assertEqual(await page.locator(".person-row:visible").count(), 3)

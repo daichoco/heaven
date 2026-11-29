@@ -137,6 +137,20 @@ def okini_tags(record):
     return result
 
 
+def sp_flags(person):
+    """オキニラブ保存レポートのサービス欄から SP / 超SP の有無を返す。"""
+    tokens = {
+        token for report in person.get("reports", []) for label, tags in report.get("tags", [])
+        if label.startswith("サービス") for token, _ in tags
+    }
+    flags = []
+    if any(t == "SP" or t.startswith("SP（") for t in tokens):
+        flags.append("sp")
+    if "超SP" in tokens:
+        flags.append("super")
+    return flags
+
+
 def rank_people(datasets):
     datasets = [(label, dataset, list(records)) for label, dataset, records in datasets]
     profile_aliases = {}
@@ -842,7 +856,7 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
             f'{"".join(cells)}</tr>'
         )
         listing_index.append({
-            "id": person_id, "working": working_days, "ages": ages,
+            "id": person_id, "working": working_days, "ages": ages, "sp": sp_flags(person),
             "price": price_amount, "priceStatus": price_entry.get("status", "not_fetched"),
             "search": " ".join(
                 person["names"] + person["shops"] + [person["profile_url"], profile_url]
@@ -938,6 +952,10 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
 <option value="" selected>絞り込みなし</option>
 <option value="under30">30歳未満</option><option value="over30">30歳以上</option>
 <option value="unknown">年齢不明</option></select></div>
+<div class="day-picker"><label for="spFilter">SPサービス</label>
+<select id="spFilter"><option value="" selected>指定なし</option>
+<option value="sp">SPあり</option><option value="super">超SPあり</option>
+<option value="either">SPまたは超SPあり</option></select></div>
 <button type="button" id="weeklyReset">条件をリセット</button>
 <div class="notify-box"><span id="notifyCount">★通知対象 0名</span>
 <button type="button" id="notifyCopy">通知対象をコピー</button>
