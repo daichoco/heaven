@@ -1212,6 +1212,15 @@
   "shop_kind": "ソープ(高級/金津園)",
   "price_class": "高級"
  },
+ "https://www.cityheaven.net/gifu/A2101/A210101/yakata/girlid-47401818/": {
+  "checked_at": "2026-11-30T00:22:40.183132+00:00",
+  "status": "ok",
+  "image_url": "https://img2.cityheaven.net/img/girls/t/yakata/la_grpb0047401818_0000000000pc.jpg?cache02=1795236355&imgopt=y",
+  "shop_checked": true,
+  "resolved_profile_url": "https://www.cityheaven.net/gifu/A2101/A210101/yakata/girlid-47401818/",
+  "shop_kind": "ソープ(大衆/金津園)",
+  "price_class": "大衆"
+ },
  "https://www.cityheaven.net/gifu/A2101/A210101/yakata/girlid-48942563/": {
   "checked_at": "2026-10-13T15:44:19.885787+00:00",
   "status": "ok",
