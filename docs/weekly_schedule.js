@@ -163,11 +163,15 @@
       return true;
     });
   }
+  function spMatches(flags, value) {
+    if (value === "either") return flags.includes("sp") || flags.includes("super");
+    if (value === "either-clean") return flags.includes("sp-clean") || flags.includes("super-clean");
+    return flags.includes(value);
+  }
   function matches(person, days) {
     return (!ageSelect.value || (ageSelect.value === "unknown" ? person.ages.length === 0 :
       person.ages.some(age => ageSelect.value === "under30" ? age < 30 : age >= 30))) &&
-      (!spSelect.value || (spSelect.value === "either" ? (person.sp || []).length > 0 :
-        (person.sp || []).includes(spSelect.value))) &&
+      (!spSelect.value || spMatches(person.sp || [], spSelect.value)) &&
       (typeof shopPriceMatches !== "function" || shopPriceMatches({dataset: {
         shopPrice: String(person.price), shopPriceStatus: person.priceStatus,
       }})) && (!search.value.trim() || person.search.includes(search.value.trim().toLocaleLowerCase())) &&

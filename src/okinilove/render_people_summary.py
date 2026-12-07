@@ -681,10 +681,15 @@ def build_people_summary(source_html, profile_images=None, fetch_missing_industr
                 pos_total += has_pos
                 neg_total += has_neg
                 review_classes[(has_pos, has_neg)] += 1
+            has_extra_fee = "追銭" in service_tokens
             if any(token == "SP" or token.startswith("SP（") for token in service_tokens):
                 service_types.add("sp")
+                if not has_extra_fee:
+                    service_types.add("sp-clean")
             if "超SP" in service_tokens:
                 service_types.add("super-sp")
+                if not has_extra_fee:
+                    service_types.add("super-sp-clean")
             if not detail.get("report_text"):
                 detail["report_text"] = details_by_report.get(report["url"], {}).get("report_text", "")
             # 顔・スタイル・サービス・本文は別ファイル (REVIEW_BODIES_NAME) に分け、開いたときに読み込む
@@ -902,7 +907,7 @@ thead {{ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; 
 <label class="filter-field"><span>気になる評価を含むレビュー率</span><select id="negmax"><option value="">指定なし</option><option value="0">0%のみ</option><option value="0.1">10%以下</option><option value="0.2">20%以下</option><option value="0.3">30%以下</option></select></label>
 <label class="filter-field"><span>評価数</span><select id="reports"><option value="0">指定なし</option><option value="2">2件以上</option><option value="3">3件以上</option><option value="5">5件以上</option></select></label>
 <label class="filter-field"><span>年齢</span><select id="age" aria-label="年齢区分"><option value="">指定なし</option><option value="under30">30歳未満</option><option value="30plus">30歳以上</option><option value="unknown">年齢不明</option></select></label>
-<label class="filter-field"><span>SPサービス</span><select id="service-type"><option value="">指定なし</option><option value="sp">SPあり</option><option value="super-sp">超SPあり</option><option value="either">SPまたは超SPあり</option></select></label>
+<label class="filter-field"><span>SPサービス</span><select id="service-type"><option value="">指定なし</option><option value="sp">SPあり</option><option value="super-sp">超SPあり</option><option value="either">SPまたは超SPあり</option><option value="sp-clean">SPあり（追銭の記載なし）</option><option value="super-sp-clean">超SPあり（追銭の記載なし）</option><option value="either-clean">SPまたは超SPあり（追銭の記載なし）</option></select></label>
 <label class="filter-field"><span>並び順</span><select id="sort"><option value="score">おすすめ順</option><option value="pos">ポジ含有率が高い順</option><option value="neg">ネガ含有率が低い順</option><option value="average">平均星が高い順</option><option value="count">判定可能レビュー数が多い順</option><option value="latest">新着順</option></select></label></div>
 </div>
 <div class="filter-footer"><p class="result-count" aria-live="polite">表示 <strong id="visible-count">{len(people)}</strong> / {len(people)} 人</p><label class="chubby-toggle"><input id="include-chubby" type="checkbox">ぽっちゃり系店舗も表示</label><button class="reset-filters" id="reset-filters" type="button">条件をクリア</button></div>
@@ -953,7 +958,7 @@ function applySort() {{
   pairs.forEach(p=>{{tbody.appendChild(p[0]);tbody.appendChild(p[1]);}});
 }}
 sortSelect.addEventListener('change',applySort);negFilter.addEventListener('change',applyFilters);
-function applyFilters() {{ let shown=0; document.querySelectorAll('#reviews tbody tr.person-row').forEach(row=>{{const ageText=row.cells[1].querySelector('.age')?.textContent||'', age=Number(ageText.match(/\\d+/)?.[0]||0), ageMatch=!ageFilter.value||(ageFilter.value==='unknown'?!age:ageFilter.value==='under30'?age>0&&age<30:age>=30), serviceTypes=row.dataset.serviceTypes.split('|'), serviceTypeMatch=!serviceTypeFilter.value||(serviceTypeFilter.value==='either'?serviceTypes.includes('sp')||serviceTypes.includes('super-sp'):serviceTypes.includes(serviceTypeFilter.value)), match=(typeof shopPriceMatches!=='function'||shopPriceMatches(row))&&(includeChubbyFilter.checked||row.dataset.chubby!=='true')&&row.dataset.search.includes(searchInput.value.trim().toLocaleLowerCase())&&(!shopFilter.value||row.dataset.shop===shopFilter.value)&&(!industryFilter.value||row.dataset.industry===industryFilter.value)&&Number(row.dataset.average)>=Number(minFilter.value)&&(!faceFilter.value||row.dataset.faces.split('|').includes(faceFilter.value))&&(!gapFilter.value||row.dataset.gaps.split('|').includes(gapFilter.value))&&(negFilter.value===''||Number(row.dataset.neg)<=Number(negFilter.value))&&Number(row.dataset.reports)>=Number(reportsFilter.value)&&ageMatch&&serviceTypeMatch;row.hidden=!match;row.nextElementSibling.hidden=!match||!row.classList.contains('open');if(match)shown++;}});document.getElementById('visible-count').textContent=shown;document.getElementById('empty').hidden=shown!==0; }}
+function applyFilters() {{ let shown=0; document.querySelectorAll('#reviews tbody tr.person-row').forEach(row=>{{const ageText=row.cells[1].querySelector('.age')?.textContent||'', age=Number(ageText.match(/\\d+/)?.[0]||0), ageMatch=!ageFilter.value||(ageFilter.value==='unknown'?!age:ageFilter.value==='under30'?age>0&&age<30:age>=30), serviceTypes=row.dataset.serviceTypes.split('|'), serviceTypeMatch=!serviceTypeFilter.value||(serviceTypeFilter.value==='either'?serviceTypes.includes('sp')||serviceTypes.includes('super-sp'):serviceTypeFilter.value==='either-clean'?serviceTypes.includes('sp-clean')||serviceTypes.includes('super-sp-clean'):serviceTypes.includes(serviceTypeFilter.value)), match=(typeof shopPriceMatches!=='function'||shopPriceMatches(row))&&(includeChubbyFilter.checked||row.dataset.chubby!=='true')&&row.dataset.search.includes(searchInput.value.trim().toLocaleLowerCase())&&(!shopFilter.value||row.dataset.shop===shopFilter.value)&&(!industryFilter.value||row.dataset.industry===industryFilter.value)&&Number(row.dataset.average)>=Number(minFilter.value)&&(!faceFilter.value||row.dataset.faces.split('|').includes(faceFilter.value))&&(!gapFilter.value||row.dataset.gaps.split('|').includes(gapFilter.value))&&(negFilter.value===''||Number(row.dataset.neg)<=Number(negFilter.value))&&Number(row.dataset.reports)>=Number(reportsFilter.value)&&ageMatch&&serviceTypeMatch;row.hidden=!match;row.nextElementSibling.hidden=!match||!row.classList.contains('open');if(match)shown++;}});document.getElementById('visible-count').textContent=shown;document.getElementById('empty').hidden=shown!==0; }}
 let bodiesPromise=null;
 const loadBodies=()=>bodiesPromise||(bodiesPromise=fetch('{bodies_url}').then(r=>{{if(!r.ok)throw new Error(r.status);return r.json();}}).catch(e=>{{bodiesPromise=null;throw e;}}));
 const el=(tag,cls,text)=>{{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n;}};

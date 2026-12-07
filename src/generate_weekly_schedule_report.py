@@ -138,17 +138,25 @@ def okini_tags(record):
 
 
 def sp_flags(person):
-    """オキニラブ保存レポートのサービス欄から SP / 超SP の有無を返す。"""
-    tokens = {
-        token for report in person.get("reports", []) for label, tags in report.get("tags", [])
-        if label.startswith("サービス") for token, _ in tags
-    }
-    flags = []
-    if any(t == "SP" or t.startswith("SP（") for t in tokens):
-        flags.append("sp")
-    if "超SP" in tokens:
-        flags.append("super")
-    return flags
+    """オキニラブ保存レポートのサービス欄から SP / 超SP の有無を返す。
+
+    "-clean" は、同じ報告のサービス欄に「追銭」の記載がないSP・超SP。
+    """
+    flags = set()
+    for report in person.get("reports", []):
+        tokens = {
+            token for label, tags in report.get("tags", []) if label.startswith("サービス") for token, _ in tags
+        }
+        extra = "追銭" in tokens
+        if any(t == "SP" or t.startswith("SP（") for t in tokens):
+            flags.add("sp")
+            if not extra:
+                flags.add("sp-clean")
+        if "超SP" in tokens:
+            flags.add("super")
+            if not extra:
+                flags.add("super-clean")
+    return sorted(flags)
 
 
 def rank_people(datasets):
@@ -955,7 +963,9 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
 <div class="day-picker"><label for="spFilter">SPサービス</label>
 <select id="spFilter"><option value="" selected>指定なし</option>
 <option value="sp">SPあり</option><option value="super">超SPあり</option>
-<option value="either">SPまたは超SPあり</option></select></div>
+<option value="either">SPまたは超SPあり</option>
+<option value="sp-clean">SPあり（追銭の記載なし）</option><option value="super-clean">超SPあり（追銭の記載なし）</option>
+<option value="either-clean">SPまたは超SPあり（追銭の記載なし）</option></select></div>
 <button type="button" id="weeklyReset">条件をリセット</button>
 <div class="notify-box"><span id="notifyCount">★通知対象 0名</span>
 <button type="button" id="notifyCopy">通知対象をコピー</button>
