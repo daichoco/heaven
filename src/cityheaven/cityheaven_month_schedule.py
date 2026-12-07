@@ -31,6 +31,9 @@ async def safe_evaluate(page, script):
     raise RuntimeError("evaluate failed after retries")
 
 
+ALL_DAYS_MAP = {}  # 平日を含む全日付の出勤者(通知用)
+
+
 async def scrape_cityheaven():
     async with async_playwright() as p:
         browser = await p.chromium.launch(
@@ -167,6 +170,8 @@ async def scrape_cityheaven():
         # --- 土日だけ抽出 ---
         weekend_dates = sorted([d for d in all_dates if is_weekend(d)], key=parse_date)
         weekend_map = {d: [] for d in weekend_dates}
+        ALL_DAYS_MAP.clear()
+        ALL_DAYS_MAP.update({d: [] for d in sorted(all_dates, key=parse_date) if parse_date(d)})
 
         # --- 時刻形式 ---
         time_pattern = re.compile(r"^\d{1,2}:\d{2}\s*[-~]\s*\d{1,2}:\d{2}$")
@@ -178,6 +183,12 @@ async def scrape_cityheaven():
             image = row["image"]
             url = row["url"]
             cal = row["calendar_dict"]
+
+            for date in ALL_DAYS_MAP:
+                if date in cal and time_pattern.match(cal[date]):
+                    ALL_DAYS_MAP[date].append(
+                        {"name": name, "shop": shop, "image": image, "status": cal[date], "url": url}
+                    )
 
             for date in weekend_dates:
                 if date not in cal:
@@ -301,5 +312,5 @@ if __name__ == "__main__":
     print("weekend_map:", weekend_map)
     write_index_html(weekend_map)
     import weekend_alerts
-    for line in weekend_alerts.record_month_alerts(weekend_map, datetime.now().date()):
-        print("通知対象の土日出勤:", line)
+    for line in weekend_alerts.record_month_alerts(ALL_DAYS_MAP, datetime.now().date()):
+        print("通知対象の出勤:", line)

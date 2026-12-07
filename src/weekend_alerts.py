@@ -1,4 +1,4 @@
-"""土日の出勤予定を新たに確認したとき、LINE通知用の文面を溜める。
+"""出勤予定を新たに確認したとき、LINE通知用の文面を溜める。
 
 週間カレンダーの取得直後に呼ぶ。通知済みの (プロフィールURL, 日付) は状態ファイルに保存し、
 同じ出勤を二度通知しない。状態ファイルが無い初回は、既存分を通知せず記録だけ行う。
@@ -16,7 +16,7 @@ WEEKDAYS = "月火水木金土日"
 
 
 def weekend_workings(people, schedules, today):
-    """今日以降の土日で state が working の (key, 表示行) を返す。"""
+    """今日以降で state が working の (key, 表示行) を返す。"""
     found = []
     for person in people:
         url = person.get("profile_url")
@@ -24,7 +24,7 @@ def weekend_workings(people, schedules, today):
             if day.get("state") != "working":
                 continue
             when = date.fromisoformat(day["date"])
-            if when < today or when.weekday() < 5:
+            if when < today:
                 continue
             shop = (person.get("shops") or [""])[0]
             name = (person.get("names") or [""])[0]
@@ -42,11 +42,11 @@ def load_targets(path=TARGETS):
     return {line.strip() for line in lines if line.strip().startswith("http")}
 
 
-def record_month_alerts(weekend_map, today, **kwargs):
-    """月間カレンダー(weekend_map: {"12/13(土)": [{name, shop, url, status}]})の土日出勤を通知対象と照合して記録する。"""
+def record_month_alerts(days_map, today, **kwargs):
+    """月間カレンダー(days_map: {"12/13(土)": [{name, shop, url, status}]})の土日出勤を通知対象と照合して記録する。"""
     targets = {re.search(r"girlid-\d+", url).group(): url for url in load_targets(kwargs.get("targets_path", TARGETS)) if re.search(r"girlid-\d+", url)}
     people, schedules = {}, {}
-    for label, members in weekend_map.items():
+    for label, members in days_map.items():
         match = re.match(r"(\d{1,2})/(\d{1,2})", label)
         if not match:
             continue

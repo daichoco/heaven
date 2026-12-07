@@ -35,7 +35,9 @@ class WeekendAlertTests(unittest.TestCase):
             lines = alerts.record_alerts(people, second, today, state, outbox)
             self.assertEqual(len(lines), 1)
             self.assertIn("11/22(日) S A", lines[0])
-            self.assertEqual(alerts.record_alerts(people, second, today, state, outbox), [])
+            third = schedule(url, ("2026-11-21", "working"), ("2026-11-22", "working"), ("2026-11-18", "working"))
+            self.assertIn("11/18(水) S A", alerts.record_alerts(people, third, today, state, outbox)[0])
+            self.assertEqual(alerts.record_alerts(people, third, today, state, outbox), [])
             self.assertEqual(outbox.read_text(encoding="utf-8").count("11/22"), 1)
 
 
