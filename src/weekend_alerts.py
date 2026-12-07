@@ -4,6 +4,7 @@
 同じ出勤を二度通知しない。状態ファイルが無い初回は、既存分を通知せず記録だけ行う。
 """
 import json
+import re
 from datetime import date
 from pathlib import Path
 
@@ -39,6 +40,34 @@ def load_targets(path=TARGETS):
         return set()
     lines = path.read_text(encoding="utf-8-sig").splitlines()
     return {line.strip() for line in lines if line.strip().startswith("http")}
+
+
+def record_month_alerts(weekend_map, today, **kwargs):
+    """月間カレンダー(weekend_map: {"12/13(土)": [{name, shop, url, status}]})の土日出勤を通知対象と照合して記録する。"""
+    targets = {re.search(r"girlid-\d+", url).group(): url for url in load_targets(kwargs.get("targets_path", TARGETS)) if re.search(r"girlid-\d+", url)}
+    people, schedules = {}, {}
+    for label, members in weekend_map.items():
+        match = re.match(r"(\d{1,2})/(\d{1,2})", label)
+        if not match:
+            continue
+        month, day = int(match.group(1)), int(match.group(2))
+        year = today.year + (1 if month < today.month - 6 else 0)
+        try:
+            when = date(year, month, day)
+        except ValueError:
+            continue
+        for member in members:
+            found = re.search(r"girlid-\d+", member.get("url") or "")
+            url = targets.get(found.group()) if found else None
+            if not url:
+                continue
+            people.setdefault(url, {"profile_url": url, "shops": [member.get("shop", "")], "names": [member.get("name", "")]})
+            schedules.setdefault(url, {"days": []})["days"].append(
+                {"date": when.isoformat(), "state": "working", "text": member.get("status", "")}
+            )
+    if not people:
+        return []
+    return record_alerts(list(people.values()), schedules, today, **kwargs)
 
 
 def record_alerts(people, schedules, today, state_path=STATE, outbox_path=OUTBOX, targets_path=TARGETS):

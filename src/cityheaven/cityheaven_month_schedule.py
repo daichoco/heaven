@@ -300,3 +300,6 @@ if __name__ == "__main__":
     weekend_map = asyncio.run(scrape_cityheaven())
     print("weekend_map:", weekend_map)
     write_index_html(weekend_map)
+    import weekend_alerts
+    for line in weekend_alerts.record_month_alerts(weekend_map, datetime.now().date()):
+        print("通知対象の土日出勤:", line)
