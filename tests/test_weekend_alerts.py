@@ -40,6 +40,24 @@ class WeekendAlertTests(unittest.TestCase):
             self.assertEqual(alerts.record_alerts(people, third, today, state, outbox), [])
             self.assertEqual(outbox.read_text(encoding="utf-8").count("11/22"), 1)
 
+    def test_renotifies_when_date_enters_booking_window_only_if_still_working(self):
+        with tempfile.TemporaryDirectory() as folder:
+            state, outbox, targets = Path(folder, "s.json"), Path(folder, "o.txt"), Path(folder, "t.txt")
+            url = "https://example/g/1/"
+            targets.write_text(url + "\n", encoding="utf-8")
+            people = [person(url)]
+            record = lambda sched, today: alerts.record_alerts(people, sched, today, state, outbox, targets)
+            record({}, date(2026, 12, 1))
+            far = schedule(url, ("2026-12-12", "working"), ("2026-12-13", "working"))
+            lines = record(far, date(2026, 12, 1))
+            self.assertTrue(all(line.startswith("【出勤判明】") for line in lines) and len(lines) == 2)
+            self.assertEqual(record(far, date(2026, 12, 2)), [])
+            # 12/13は取り消され、12/12だけ1週間以内に入る
+            lines = record(schedule(url, ("2026-12-12", "working")), date(2026, 12, 6))
+            self.assertEqual(len(lines), 1)
+            self.assertTrue(lines[0].startswith("【予約可能になりました】"))
+            self.assertEqual(record(schedule(url, ("2026-12-12", "working")), date(2026, 12, 7)), [])
+
 
 if __name__ == "__main__":
     unittest.main()

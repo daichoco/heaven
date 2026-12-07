@@ -5,7 +5,7 @@
 """
 import json
 import re
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +13,7 @@ STATE = ROOT / "data" / "weekend_alerts_state.json"
 OUTBOX = ROOT / "data" / "weekend_alerts_outbox.txt"
 TARGETS = ROOT / "data" / "weekend_alerts_targets.txt"
 WEEKDAYS = "月火水木金土日"
+BOOKABLE_DAYS = 7  # 予約などの操作ができるのは今日から1週間以内
 
 
 def weekend_workings(people, schedules, today):
@@ -79,9 +80,20 @@ def record_alerts(people, schedules, today, state_path=STATE, outbox_path=OUTBOX
     first_run = not state_path.exists()
     notified = set(json.loads(state_path.read_text(encoding="utf-8"))) if not first_run else set()
     found = weekend_workings(people, schedules, today)
-    new = [(key, line) for key, line in found if key not in notified]
-    # 過去日は不要なので、今日以降のキーだけ残す。
-    keep = {key for key in notified if key.rsplit("|", 1)[-1] >= today.isoformat()} | {key for key, _ in found}
+    window_end = (today + timedelta(days=BOOKABLE_DAYS - 1)).isoformat()
+    new, keep = [], {key for key in notified if key.split("|")[1] >= today.isoformat()}
+    for key, line in found:
+        in_window = key.split("|")[1] <= window_end
+        bookable_key = key + "|bookable"
+        keep.add(key)
+        if key not in notified:
+            new.append((key, ("【予約可能】" if in_window else "【出勤判明】") + line))
+        elif in_window and bookable_key not in notified:
+            new.append((key, "【予約可能になりました】" + line))
+        else:
+            continue
+        if in_window:
+            keep.add(bookable_key)
     state_path.write_text(json.dumps(sorted(keep), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     if new and not first_run:
         with outbox_path.open("a", encoding="utf-8") as file:
