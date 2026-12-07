@@ -75,6 +75,10 @@ async function handleWebhook(request, env) {
     if (event.type !== "message" || event.message?.type !== "text") continue;
     if (event.source?.userId !== env.ALLOWED_USER_ID) continue;
     const text = event.message.text.trim();
+    if (text === "グループID" && (event.source.groupId || event.source.roomId)) {
+      await reply(env, event.replyToken, event.source.groupId ?? event.source.roomId);
+      continue;
+    }
     const job = JOB_COMMANDS[text];
     if (job) {
       await env.PASSWORDS.put(JOB_KEY, job, { expirationTtl: JOB_TTL_SECONDS });
