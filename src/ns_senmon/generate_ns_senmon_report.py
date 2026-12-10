@@ -422,6 +422,10 @@ pairs.forEach(([row, detail]) => row.addEventListener('click', event => {
     pairs.forEach(([r, d]) => { r.classList.remove('open'); d.hidden = true; });
     if (open) { row.classList.add('open'); detail.hidden = false; }
 }));
+const linkedSearch = new URLSearchParams(location.hash.slice(1)).get('search');
+if (linkedSearch) $('search').value = linkedSearch;
+applySort();
+applyFilters();
 const linkedRecord = new URLSearchParams(location.search).get('record');
 if (linkedRecord) {
     const normalizeRecordUrl = value => {
@@ -455,8 +459,6 @@ $('reset-filters').addEventListener('click', () => {
     applySort();
     applyFilters();
 });
-applySort();
-applyFilters();
 </script>
 """ + BACK_TO_TOP + """
 </body>

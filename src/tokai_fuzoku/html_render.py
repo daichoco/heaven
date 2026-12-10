@@ -483,6 +483,8 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
         document.querySelectorAll(".sticky-toolbar input, .sticky-toolbar select:not([data-sort])").forEach(control => {
             control.addEventListener(control.tagName === "INPUT" ? "input" : "change", applyFilters);
         });
+        const linkedSearch = new URLSearchParams(location.hash.slice(1)).get("search");
+        if (linkedSearch) document.getElementById("reportSearch").value = linkedSearch;
         applySort();
         applyFilters();
         const linkedRecord = new URLSearchParams(location.search).get("record");

@@ -1,6 +1,7 @@
 import sys
 import unittest
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
@@ -35,17 +36,34 @@ class ReportChangeSummaryTest(unittest.TestCase):
         results = {"東海": ([], [{}], [], rcs.tokai_label)}
         self.assertEqual(rcs.summarize(results), "東海: 追加0件 / 削除1件")
 
-    def test_person_link_filters_report_page(self):
-        link = rcs.person_link("tokai_final_report.html", "C'est裸美", "柚")
-        self.assertTrue(link.startswith(rcs.PAGES_BASE + "tokai_final_report.html#search="))
-        self.assertNotIn(" ", link)
-        self.assertTrue(link.endswith("#search=%E6%9F%9A"))
-        self.assertEqual(rcs.person_link("x.html", "店", ""), "")
+    def test_person_link_preserves_record_url_and_fragment(self):
+        record = "https://example.com/article?foo=1&bar=2#人物"
+        link = rcs.person_link("tokai_final_report.html", record)
+        self.assertTrue(link.startswith(rcs.PAGES_BASE + "tokai_final_report.html?record="))
+        self.assertEqual(parse_qs(urlsplit(link).query)["record"], [record])
+        self.assertEqual(urlsplit(link).fragment, "")
+        for invalid in ("", None, "not-a-url", "javascript:alert(1)", "https://[invalid"):
+            self.assertEqual(rcs.person_link("x.html", invalid), "")
 
     def test_label_includes_person_link(self):
         label = rcs.tokai_label({"shop_name": "店", "name": "あかね", "total_point": 85, "url": "https://example/a"})
-        self.assertNotIn("https://example/a", label)
-        self.assertIn("\n  レポート: " + rcs.PAGES_BASE + "tokai_final_report.html#search=", label)
+        link = label.split("\n  レポート: ", 1)[1]
+        self.assertEqual(parse_qs(urlsplit(link).query)["record"], ["https://example/a"])
+        self.assertTrue(link.startswith(rcs.PAGES_BASE + "tokai_final_report.html?record="))
+
+    def test_all_sources_link_their_original_record(self):
+        for label_fn, page, field in (
+            (rcs.tokai_label, "tokai_final_report.html", "url"),
+            (rcs.ns_label, "ns_senmon_report.html", "url"),
+            (rcs.okinilove_label, "okinilove_remove_unknown.html", "report_url"),
+        ):
+            with self.subTest(page=page):
+                record_url = "https://example.invalid/article#person"
+                label = label_fn({field: record_url})
+                link = label.split("\n  レポート: ", 1)[1]
+                self.assertEqual(urlsplit(link).path, "/heaven/" + page)
+                self.assertEqual(parse_qs(urlsplit(link).query)["record"], [record_url])
+                self.assertNotIn("レポート:", label_fn({}))
 
 
 if __name__ == "__main__":

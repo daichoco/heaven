@@ -75,7 +75,7 @@ const context = vm.createContext({
     },
     window: {},
     URLSearchParams,
-    location: {search: ""},
+    location: {search: "", hash: ""},
 });
 vm.runInContext(script, context);
 ready();

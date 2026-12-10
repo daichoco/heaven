@@ -7,7 +7,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import urlencode, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_HIGHLIGHTS = 10
@@ -53,32 +53,36 @@ def okinilove_high(r):
     return stars(r) >= OKINILOVE_MIN_STARS
 
 
-def person_link(page, shop, name):
-    """レポートページ内でその人物だけに絞り込むリンク。"""
-    shop, name = str(shop or "").strip(), str(name or "").strip()
-    if not name:
+def person_link(page, record_url):
+    """レポートページ内の該当記事を開くリンク。"""
+    record_url = str(record_url or "").strip()
+    try:
+        parsed = urlsplit(record_url)
+    except ValueError:
         return ""
-    return f"{PAGES_BASE}{page}#search={quote(name)}"
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return ""
+    return f"{PAGES_BASE}{page}?{urlencode({'record': record_url})}"
 
 
-def with_link(label, page, shop, name):
-    link = person_link(page, shop, name)
+def with_link(label, page, record_url):
+    link = person_link(page, record_url)
     return f"{label}\n  レポート: {link}" if link else label
 
 
 def tokai_label(r):
     label = f"{r.get('shop_name', '')} {r.get('name', '')} 総合{r.get('total_point')}点"
-    return with_link(label, "tokai_final_report.html", r.get("shop_name"), r.get("name"))
+    return with_link(label, "tokai_final_report.html", r.get("url"))
 
 
 def ns_label(r):
     label = f"{r.get('shop_name', '')} {r.get('name', '')} 総合{r.get('details', {}).get(NS_TOTAL_KEY, '')}"
-    return with_link(label, "ns_senmon_report.html", r.get("shop_name"), r.get("name"))
+    return with_link(label, "ns_senmon_report.html", r.get("url"))
 
 
 def okinilove_label(r):
     label = f"{r.get('shop_name', '')} {r.get('girl_name', '')} ★{stars(r)}"
-    return with_link(label, "okinilove_remove_unknown.html", r.get("shop_name"), r.get("girl_name"))
+    return with_link(label, "okinilove_remove_unknown.html", r.get("report_url"))
 
 
 REPORTS = [

@@ -13624,6 +13624,10 @@ pairs.forEach(([row, detail]) => row.addEventListener('click', event => {
     pairs.forEach(([r, d]) => { r.classList.remove('open'); d.hidden = true; });
     if (open) { row.classList.add('open'); detail.hidden = false; }
 }));
+const linkedSearch = new URLSearchParams(location.hash.slice(1)).get('search');
+if (linkedSearch) $('search').value = linkedSearch;
+applySort();
+applyFilters();
 const linkedRecord = new URLSearchParams(location.search).get('record');
 if (linkedRecord) {
     const normalizeRecordUrl = value => {
@@ -13657,8 +13661,6 @@ $('reset-filters').addEventListener('click', () => {
     applySort();
     applyFilters();
 });
-applySort();
-applyFilters();
 </script>
     <button class="close-open" hidden="" id="closeOpen" type="button">▲ 開いた本文を閉じる</button>
     <style>.close-open { position: fixed; right: 12px; bottom: 64px; z-index: 30; min-height: 44px; padding: 8px 14px; border-radius: 22px; border: 1px solid var(--border, #888); background: var(--chip, #eee); color: var(--fg, #000); box-shadow: 0 2px 6px rgba(0,0,0,.3); cursor: pointer; }</style>
