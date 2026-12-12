@@ -583,6 +583,15 @@
   "shop_kind": "ソープ(大衆/金津園)",
   "price_class": "大衆"
  },
+ "https://www.cityheaven.net/gifu/A2101/A210101/lovemissile/girlid-70035963/": {
+  "checked_at": "2026-12-12T00:37:03.401854+00:00",
+  "status": "ok",
+  "image_url": "https://img2.cityheaven.net/img/girls/t/lovemissile/la_grpb0070035963_0000000000pc.jpg?cache02=1795654977&imgopt=y",
+  "shop_checked": true,
+  "resolved_profile_url": "https://www.cityheaven.net/gifu/A2101/A210101/lovemissile/girlid-70035963/",
+  "shop_kind": "ソープ(大衆/金津園)",
+  "price_class": "大衆"
+ },
  "https://www.cityheaven.net/gifu/A2101/A210101/lovetiffany/girlid-59230507/": {
   "checked_at": "2026-12-10T01:30:10.866140+00:00",
   "status": "error",
@@ -1279,6 +1288,15 @@
   "status": "ok",
   "image_url": "https://img2.cityheaven.net/img/girls/t/yakata/grpb0057645800_0000000000pc.jpg?cache02=1789313579&imgopt=y",
   "shop_checked": true,
+  "shop_kind": "ソープ(大衆/金津園)",
+  "price_class": "大衆"
+ },
+ "https://www.cityheaven.net/gifu/A2101/A210101/yakata/girlid-69203487/": {
+  "checked_at": "2026-12-12T00:37:03.401854+00:00",
+  "status": "ok",
+  "image_url": "https://img2.cityheaven.net/img/girls/t/yakata/la_grpb0069203487_0000000000pc.jpg?cache02=1794538069&imgopt=y",
+  "shop_checked": true,
+  "resolved_profile_url": "https://www.cityheaven.net/gifu/A2101/A210101/yakata/girlid-69203487/",
   "shop_kind": "ソープ(大衆/金津園)",
   "price_class": "大衆"
  },
