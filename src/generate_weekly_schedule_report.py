@@ -6,6 +6,7 @@ import json
 import math
 import re
 import sys
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
@@ -448,6 +449,44 @@ def parse_month_calendar(html, dates):
     ]
 
 
+def parse_profile_cup(html):
+    """Read the cup from profile size fields, not from reviews or recommendations."""
+    soup = BeautifulSoup(html, "html.parser")
+    values = [node.get_text(" ", strip=True) for node in soup.select(
+        ".go_size .size, .sp_style .size, .gtd_style .size"
+    )]
+    for item in soup.select(".pro_item"):
+        title = item.select_one(".item_title")
+        answer = item.select_one(".item_answer")
+        if title and answer and unicodedata.normalize("NFKC", title.get_text(strip=True)) in {
+            "3サイズ", "スリーサイズ",
+        }:
+            values.append(answer.get_text(" ", strip=True))
+    cups = set()
+    for value in values:
+        text = unicodedata.normalize("NFKC", value)
+        cups.update(match.upper() for match in re.findall(
+            r"(?<!\d)(?:B\s*)?\d{2,3}\s*\(\s*([A-Za-z])\s*(?:cup|カップ)?\s*\)",
+            text, re.IGNORECASE,
+        ))
+    return next(iter(cups)) if len(cups) == 1 else None
+
+
+def saved_profile_cups(windows):
+    """Use the newest read profile, including an explicit unknown value."""
+    cups = {}
+    timestamps = {}
+    for window in windows.values():
+        for url, result in window.items():
+            if not isinstance(result, dict) or "cup" not in result:
+                continue
+            timestamp = result.get("cup_fetched_at") or result.get("fetched_at", "")
+            if url not in timestamps or timestamp > timestamps[url]:
+                cups[url] = result["cup"]
+                timestamps[url] = timestamp
+    return cups
+
+
 def extra_collect_urls():
     """月間カレンダー(calendar_report.html)に載る人物と、通知対象のプロフィールURL。"""
     urls = set(weekend_alerts.load_targets())
@@ -483,6 +522,8 @@ async def fetch_person(context, person, dates):
     error = ""
     image = {"status": "error", "image_url": ""}
     resolved_profile_url = ""
+    cup = None
+    profile_read = False
     try:
         response = await page.goto(person["profile_url"], wait_until="domcontentloaded")
         if response is None or response.status >= 400:
@@ -490,9 +531,10 @@ async def fetch_person(context, person, dates):
         if not same_profile(person["profile_url"], page.url):
             raise ValueError("別ページに転送されました（認証・掲載状況を確認）")
         resolved_profile_url = canonical_profile_url(page.url)
-        image_url = extract_profile_image_url(
-            await page.content(), page.url, (person.get("names") or [""])[0]
-        )
+        html = await page.content()
+        cup = parse_profile_cup(html)
+        profile_read = True
+        image_url = extract_profile_image_url(html, page.url, (person.get("names") or [""])[0])
         image = {
             "status": "ok" if image_url else "no_image", "image_url": image_url or "",
             "resolved_profile_url": resolved_profile_url,
@@ -505,14 +547,28 @@ async def fetch_person(context, person, dates):
         days = daily_states(dates, "error")
     finally:
         await page.close()
-    return {
+    fetched_at = datetime.now(JST).isoformat(timespec="seconds")
+    result = {
         "profile_url": person["profile_url"],
         "resolved_profile_url": resolved_profile_url,
-        "fetched_at": datetime.now(JST).isoformat(timespec="seconds"),
+        "fetched_at": fetched_at,
         "days": days,
         "error": error,
         "image": image,
     }
+    if profile_read:
+        result["cup"] = cup
+        result["cup_fetched_at"] = fetched_at
+    return result
+
+
+def merge_collected_schedules(schedules, results):
+    for url, result in results.items():
+        previous = schedules.get(url, {})
+        if "cup" not in result and "cup" in previous:
+            result["cup"] = previous["cup"]
+            result["cup_fetched_at"] = previous.get("cup_fetched_at") or previous.get("fetched_at", "")
+        schedules[url] = result
 
 
 def saved_images(schedules):
@@ -742,9 +798,10 @@ def prune_weekly_assets(assets, output, directory_name=ASSET_DIRECTORY):
 
 
 def render_html(people, dates, schedules, removed, now=None, images=None, assets=None,
-                display_sources=None, output=OUTPUT, okini_young=False):
+                display_sources=None, output=OUTPUT, okini_young=False, cups=None):
     now = now or datetime.now(JST)
     images = images or {}
+    cups = cups if cups is not None else saved_profile_cups({"current": schedules})
     assets = assets if assets is not None else {}
     prices = shop_prices.load_display_cache()
     period_note = (
@@ -821,6 +878,9 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
         tier_class = {"S": "tier-s", "A": "tier-a", OKINI_TIER: "tier-a"}.get(person["tier"], "tier-other")
         ages = person.get("reported_ages", [])
         age_text = " / ".join(f"{age}歳" for age in ages) or "不明"
+        cup = cups.get(person["profile_url"])
+        if not isinstance(cup, str) or not re.fullmatch(r"[A-Z]", cup):
+            cup = None
         visible_count += bool(working_days)
         review_buttons = []
         bodies = {}
@@ -857,6 +917,7 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
             f'<div><dt>評価</dt><dd>{person["review_count"]}件</dd></div></dl></div>'
             f'<div class="original-ratings"><strong>元レポートの評価</strong>{original_ratings}</div>'
             f'<div class="reported-age">保存レポート年齢: {age_text}（現在年齢とは限りません）</div>'
+            f'<div class="profile-cup">ヘブンCUP: {cup or "不明"}</div>'
             f'<details><summary>評価内訳・取得状況</summary><ul>{rating_items}</ul>'
             f'<p>取得日時: {escape(result["fetched_at"]) or "未取得"}</p>{error}</details>'
             f'<div class="review-buttons">{"".join(review_buttons)}</div>'
@@ -865,6 +926,7 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
         )
         listing_index.append({
             "id": person_id, "working": working_days, "ages": ages, "sp": sp_flags(person),
+            "cup": cup,
             "price": price_amount, "priceStatus": price_entry.get("status", "not_fetched"),
             "search": " ".join(
                 person["names"] + person["shops"] + [person["profile_url"], profile_url]
@@ -960,6 +1022,10 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
 <option value="" selected>絞り込みなし</option>
 <option value="under30">30歳未満</option><option value="over30">30歳以上</option>
 <option value="unknown">年齢不明</option></select></div>
+<div class="day-picker"><label for="cupFilter">ヘブンCUP</label>
+<select id="cupFilter"><option value="" selected>絞り込みなし</option>
+{"".join(f'<option value="{letter}">{letter}カップ</option>' for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")}
+<option value="unknown">CUP不明</option></select></div>
 <div class="day-picker"><label for="spFilter">SPサービス</label>
 <select id="spFilter"><option value="" selected>指定なし</option>
 <option value="sp">SPあり</option><option value="super">超SPあり</option>
@@ -973,7 +1039,7 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
 <p class="filter-count" id="dayCount" aria-live="polite">予定ありのみ（7日間）: 表示 {visible_count}名 / 母集団 {len(people)}名（順位・S/Aは固定）</p>
 </div>
 <p class="no-results" id="noResults" {"" if visible_count == 0 else "hidden"} role="status">条件に合う出勤予定はありません。
-未取得・未公開・取得エラーは出勤なしを意味しません。「全表示」と年齢「絞り込みなし」、料金条件を確認してください。</p>
+未取得・未公開・取得エラーは出勤なしを意味しません。「全表示」と年齢・CUP・料金などの条件を確認してください。</p>
 <p id="staleNotice" hidden role="status">本日は保存期間に含まれません。ページを再生成・再取得してください。</p>
 <p id="fileNotice" hidden role="status">ファイル直開きでは別ファイルの取得が制限されます。
 初期の一覧のみ閲覧できます。レビュー・ページ移動はGitHub Pages、またはリポジトリで
@@ -1095,7 +1161,7 @@ def main(argv=None):
             for url in sorted(targets)
         ]
         results = asyncio.run(collect_schedules(chosen, dates))
-        schedules.update(results)
+        merge_collected_schedules(schedules, results)
         cache["windows"][dates[0]] = schedules
         save_cache(cache)
         failures = sum(bool(result["error"]) for result in results.values())
@@ -1122,7 +1188,7 @@ def main(argv=None):
         results = asyncio.run(collect_schedules(chosen + extras, dates))
         if carried:
             schedules = {}
-        schedules.update(results)
+        merge_collected_schedules(schedules, results)
         cache["windows"][dates[0]] = schedules
         save_cache(cache)
         failures = sum(bool(result["error"]) for result in results.values())
@@ -1157,8 +1223,9 @@ def main(argv=None):
         )
         failures += counts["error"] + counts["not_found"] + counts["pending"]
     assets = {}
+    cups = saved_profile_cups(cache["windows"])
     markup = render_html(people, dates, schedules, removed, now, images, assets,
-                         args.display_sources, output, args.okini_young)
+                         args.display_sources, output, args.okini_young, cups)
     write_weekly_assets(assets, output, asset_directory(output))
     write_html(output, markup)
     # Remove only this output's obsolete content-addressed artifacts after publishing HTML.
