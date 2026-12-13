@@ -34,6 +34,20 @@ async def safe_evaluate(page, script):
 ALL_DAYS_MAP = {}  # 平日を含む全日付の出勤者(通知用)
 
 
+def ordered_schedule_dates(all_dates, today):
+    def parse_date(date_str):
+        try:
+            month, day = map(int, date_str.split("(")[0].split("/"))
+            year = today.year + (month < today.month)
+            return datetime(year, month, day)
+        except (ValueError, AttributeError):
+            return None
+
+    dated = [(date, parse_date(date)) for date in all_dates]
+    dated = sorted(((date, dt) for date, dt in dated if dt is not None), key=lambda item: item[1])
+    return [date for date, _ in dated], [date for date, dt in dated if dt.weekday() >= 5]
+
+
 async def scrape_cityheaven():
     async with async_playwright() as p:
         browser = await p.chromium.launch(
@@ -151,27 +165,11 @@ async def scrape_cityheaven():
         for cal in calendar_df["calendar_dict"]:
             all_dates.update(cal.keys())
 
-        # --- 日付パース ---
-        def parse_date(d):
-            try:
-                md = d.split("(")[0]
-                m, day = map(int, md.split("/"))
-                return datetime(datetime.now().year, m, day)
-            except:
-                return None
-
-        # --- 土日判定 ---
-        def is_weekend(date_str):
-            dt = parse_date(date_str)
-            if not dt:
-                return False
-            return dt.weekday() >= 5
-
         # --- 土日だけ抽出 ---
-        weekend_dates = sorted([d for d in all_dates if is_weekend(d)], key=parse_date)
+        ordered_dates, weekend_dates = ordered_schedule_dates(all_dates, datetime.now())
         weekend_map = {d: [] for d in weekend_dates}
         ALL_DAYS_MAP.clear()
-        ALL_DAYS_MAP.update({d: [] for d in sorted(all_dates, key=parse_date) if parse_date(d)})
+        ALL_DAYS_MAP.update({d: [] for d in ordered_dates})
 
         # --- 時刻形式 ---
         time_pattern = re.compile(r"^\d{1,2}:\d{2}\s*[-~]\s*\d{1,2}:\d{2}$")
