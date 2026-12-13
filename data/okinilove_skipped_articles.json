@@ -112,7 +112,7 @@
   "published_date": "2026-06-04"
  },
  "https://okinilove.com/blog-entry-2860.html#nureif": {
-  "checked_at": "2026-11-11T00:24:14.431953+00:00",
+  "checked_at": "2026-12-13T00:18:00.793927+00:00",
   "published_date": "2025-11-20"
  },
  "http://okinilove.com/blog-entry-2578.html#doji": {
@@ -2516,7 +2516,7 @@
   "published_date": "2022-08-11"
  },
  "https://okinilove.com/blog-entry-488.html#mappi": {
-  "checked_at": "2026-11-12T02:55:25.524097+00:00",
+  "checked_at": "2026-12-13T00:21:48.118610+00:00",
   "published_date": "2023-08-22"
  },
  "https://okinilove.com/blog-entry-488.html#megane": {
@@ -2668,7 +2668,7 @@
   "published_date": "2022-10-20"
  },
  "https://okinilove.com/blog-entry-1436.html#kumaponi": {
-  "checked_at": "2026-11-12T02:55:27.840594+00:00",
+  "checked_at": "2026-12-13T00:22:02.673074+00:00",
   "published_date": "2024-07-27"
  },
  "https://okinilove.com/blog-entry-1436.html#massa": {
@@ -71846,11 +71846,11 @@
   "published_date": "2026-11-07"
  },
  "https://okinilove.com/blog-entry-3038.html#kuro": {
-  "checked_at": "2026-11-12T02:43:44.992065+00:00",
+  "checked_at": "2026-12-13T00:07:26.855491+00:00",
   "published_date": "2026-11-09"
  },
  "https://okinilove.com/blog-entry-3234.html#go1919": {
-  "checked_at": "2026-11-12T02:44:31.927972+00:00",
+  "checked_at": "2026-12-13T00:08:24.163834+00:00",
   "published_date": "2026-11-08"
  },
  "https://okinilove.com/blog-entry-1018.html#after": {
@@ -73486,5 +73486,9 @@
  "https://okinilove.com/blog-entry-375.html#tkhr": {
   "checked_at": "2026-12-12T00:17:09.257599+00:00",
   "published_date": "2024-07-20"
+ },
+ "https://okinilove.com/blog-entry-3065.html#kururu": {
+  "checked_at": "2026-12-13T00:13:39.374956+00:00",
+  "published_date": "2026-12-09"
  }
 }
