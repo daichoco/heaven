@@ -493,6 +493,43 @@ class WeeklyCalendarTests(unittest.TestCase):
         output_patch.start()
         self.addCleanup(output_patch.stop)
 
+    def test_profile_cup_uses_only_unambiguous_profile_sizes(self):
+        examples = [
+            ('<p class="sp_style"><span class="size">T161・83(C&nbsp;cup)・56・84</span></p>', "C"),
+            ('<p class="gtd_style"><span class="size">T１６１･Ｂ８３（ｆカップ）･５６･８４</span></p>', "F"),
+            ('<li class="pro_item"><p class="item_title">3サイズ</p>'
+             '<p class="item_answer">T161･83(C)･56･84</p></li>', "C"),
+            ('<p>レビュー B90(Gカップ)</p>', None),
+            ('<p class="sp_style"><span class="size">T161・83・56・84</span></p>', None),
+            ('<p class="sp_style"><span class="size">T161・83(C cup)・56・84</span></p>'
+             '<p class="gtd_style"><span class="size">T161・83(D cup)・56・84</span></p>', None),
+        ]
+        for html, expected in examples:
+            with self.subTest(html=html):
+                self.assertEqual(weekly.parse_profile_cup(html), expected)
+
+    def test_saved_cup_uses_latest_profile_read_not_failed_or_legacy_results(self):
+        windows = {
+            "earlier": {profile(1): {"cup": "C", "fetched_at": "2026-10-19T10:00:00+09:00"}},
+            "later": {profile(1): {"error": "HTTP 403", "fetched_at": "2026-10-20T10:00:00+09:00"},
+                      profile(2): {"fetched_at": "2026-10-20T10:00:00+09:00"}},
+        }
+        self.assertEqual(weekly.saved_profile_cups(windows), {profile(1): "C"})
+        windows["latest"] = {profile(1): {"cup": None, "fetched_at": "2026-10-21T10:00:00+09:00"}}
+        self.assertIsNone(weekly.saved_profile_cups(windows)[profile(1)])
+
+    def test_collection_error_preserves_previous_cup_and_its_timestamp(self):
+        schedules = {profile(1): {"cup": "C", "fetched_at": "2026-10-19T10:00:00+09:00"}}
+        weekly.merge_collected_schedules(schedules, {
+            profile(1): {"error": "HTTP 403", "fetched_at": "2026-10-20T10:00:00+09:00"},
+        })
+        self.assertEqual(schedules[profile(1)]["cup"], "C")
+        self.assertEqual(schedules[profile(1)]["cup_fetched_at"], "2026-10-19T10:00:00+09:00")
+        weekly.merge_collected_schedules(schedules, {
+            profile(1): {"cup": None, "fetched_at": "2026-10-21T10:00:00+09:00"},
+        })
+        self.assertIsNone(schedules[profile(1)]["cup"])
+
     def test_today_jst_including_monday_and_year_rollover(self):
         self.assertEqual(self.dates, [f"2026-10-{day}" for day in range(19, 26)])
         sunday = weekly.schedule_dates(datetime(2026, 10, 18, tzinfo=weekly.JST))
@@ -743,6 +780,7 @@ class WeeklyCalendarTests(unittest.TestCase):
             original = f"https://www.cityheaven.net/aichi/A2301/{old_area}/{shop}/girlid-{girl}/"
             resolved = original.replace(old_area, new_area)
             html = calendar_html([("10/19(月)", "10:00 - 18:00")])
+            html += '<p class="sp_style"><span class="size">T161・83(C cup)・56・84</span></p>'
             html += '<img data-echo="/img/girls/t/shop/grpb1.jpg">'
             page = Mock(
                 url=resolved + "?of=y", goto=AsyncMock(return_value=Mock(status=200)),
@@ -758,6 +796,7 @@ class WeeklyCalendarTests(unittest.TestCase):
                 self.assertEqual(result["profile_url"], original)
                 self.assertEqual(result["resolved_profile_url"], resolved)
                 self.assertEqual(result["days"][0]["state"], "working")
+                self.assertEqual(result["cup"], "C")
                 self.assertEqual(result["image"]["image_url"],
                                  "https://www.cityheaven.net/img/girls/t/shop/grpb1.jpg")
                 page.wait_for_selector.assert_awaited_once()

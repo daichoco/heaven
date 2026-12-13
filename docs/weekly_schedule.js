@@ -4,6 +4,7 @@
   const index = JSON.parse(document.getElementById("weeklyIndex").textContent);
   const select = document.getElementById("scheduleFilter");
   const ageSelect = document.getElementById("ageFilter");
+  const cupSelect = document.getElementById("cupFilter");
   const spSelect = document.getElementById("spFilter") || { value: "", addEventListener() {} };
   const daySelect = document.getElementById("daySelect");
   const search = document.getElementById("weeklySearch");
@@ -171,6 +172,7 @@
   function matches(person, days) {
     return (!ageSelect.value || (ageSelect.value === "unknown" ? person.ages.length === 0 :
       person.ages.some(age => ageSelect.value === "under30" ? age < 30 : age >= 30))) &&
+      (!cupSelect?.value || (cupSelect.value === "unknown" ? !person.cup : person.cup === cupSelect.value)) &&
       (!spSelect.value || spMatches(person.sp || [], spSelect.value)) &&
       (typeof shopPriceMatches !== "function" || shopPriceMatches({dataset: {
         shopPrice: String(person.price), shopPriceStatus: person.priceStatus,
@@ -246,6 +248,7 @@
   }
   select.addEventListener("change", changeFilter);
   ageSelect.addEventListener("change", changeFilter);
+  cupSelect?.addEventListener("change", changeFilter);
   spSelect.addEventListener("change", changeFilter);
   search.addEventListener("input", changeFilter);
   document.addEventListener("shop-prices-change", changeFilter);
@@ -256,6 +259,7 @@
   document.getElementById("weeklyReset").addEventListener("click", () => {
     select.value = "working";
     ageSelect.value = "";
+    if (cupSelect) cupSelect.value = "";
     spSelect.value = "";
     daySelect.selectedIndex = 0;
     search.value = "";

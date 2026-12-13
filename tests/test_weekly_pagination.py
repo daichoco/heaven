@@ -45,7 +45,10 @@ class WeeklyPaginationTests(unittest.TestCase):
             days[0 if i % 2 else 5] = {
                 "date": cls.dates[0 if i % 2 else 5], "state": "working", "text": "10:00 - 18:00",
             }
-            schedules[person["profile_url"]] = {"days": days, "error": "", "fetched_at": "saved"}
+            schedules[person["profile_url"]] = {
+                "days": days, "error": "", "fetched_at": "saved",
+                "cup": "C" if i == 123 else ("D" if i == 122 else None),
+            }
         cls.assets = {}
         with patch.object(shop_prices, "load_cache", return_value={"shops": {}}):
             cls.markup = weekly.render_html(
@@ -159,6 +162,8 @@ class WeeklyPaginationTests(unittest.TestCase):
                             page.locator("#weeklyNext").click()
                             expect(page.locator(".person-row")).to_have_count(25)
                             expect(page.locator(".person-name").first).to_have_text("Person100")
+                            if width <= 760:
+                                page.locator(".mobile-filters > summary").click()
                             page.locator("#weeklySearch").fill("Person123")
                             expect(page.locator(".person-row")).to_have_count(1)
                             expect(page.locator(".person-name")).to_have_text("Person123")
@@ -166,6 +171,14 @@ class WeeklyPaginationTests(unittest.TestCase):
                             expect(page.locator("#noResults")).to_be_visible()
                             page.select_option("#ageFilter", "under30")
                             expect(page.locator(".person-row")).to_have_count(1)
+                            page.select_option("#cupFilter", "C")
+                            expect(page.locator(".person-row")).to_have_count(1)
+                            expect(page.locator(".profile-cup")).to_have_text("ヘブンCUP: C")
+                            page.select_option("#cupFilter", "D")
+                            expect(page.locator(".person-row")).to_have_count(0)
+                            page.select_option("#cupFilter", "unknown")
+                            expect(page.locator(".person-row")).to_have_count(0)
+                            page.select_option("#cupFilter", "")
                             page.select_option("#shopPriceBand", "max20000")
                             expect(page.locator(".person-row")).to_have_count(0)
                             page.select_option("#shopPriceBand", "unknown")
@@ -191,11 +204,13 @@ class WeeklyPaginationTests(unittest.TestCase):
                             button.click()
                             expect(page.locator(".saved-report")).to_have_count(1)
                             self.assertEqual(len([url for url in requests if "/review-" in url]), request_count)
+                            page.select_option("#cupFilter", "C")
                             page.locator("#weeklyReset").click()
                             expect(page.locator(".person-row")).to_have_count(50)
                             expect(page.locator(".review-row")).to_have_count(0)
                             expect(page.locator("#shopPriceBand")).to_have_value("")
                             expect(page.locator("#ageFilter")).to_have_value("")
+                            expect(page.locator("#cupFilter")).to_have_value("")
                             held = []
                             page.route("**/review-*.json", lambda route: held.append(route))
                             page.locator(".review-toggle").first.click()
