@@ -14,6 +14,30 @@ class ReportChangeSummaryTest(unittest.TestCase):
         self.assertFalse(rcs.tokai_high({"total_point": 85, "repeat": "返さない（リピートしない）"}))
         self.assertFalse(rcs.tokai_high({"total_point": 79, "repeat": "返す（リピートする）"}))
 
+    def test_tokai_highlight_requires_report_to_be_included(self):
+        visible = {
+            "url": "https://example.invalid/visible",
+            "shop_name": "店",
+            "name": "掲載対象",
+            "total_point": 90,
+            "repeat": "返す（リピートする）",
+        }
+        filtered = {
+            "url": "https://example.invalid/filtered",
+            "shop_name": "店",
+            "name": "年齢条件で除外",
+            "total_point": 90,
+            "repeat": "返す（リピートする）",
+        }
+        included_urls = {visible["url"]}
+        added, deleted, high = rcs.compare(
+            [], [visible, filtered], rcs.tokai_key,
+            lambda record: rcs.tokai_highlight(record, included_urls),
+        )
+        self.assertEqual(len(added), 2)
+        self.assertEqual(deleted, [])
+        self.assertEqual(high, [visible])
+
     def test_ns_total_threshold(self):
         self.assertTrue(rcs.ns_high({"details": {rcs.NS_TOTAL_KEY: "90点"}}))
         self.assertFalse(rcs.ns_high({"details": {rcs.NS_TOTAL_KEY: "85点"}}))
