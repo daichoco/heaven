@@ -169,10 +169,20 @@
     if (value === "either-clean") return flags.includes("sp-clean") || flags.includes("super-clean");
     return flags.includes(value);
   }
+  function cupMatches(cup, value) {
+    if (!value) return true;
+    const known = typeof cup === "string" && /^[A-Z]$/.test(cup);
+    if (value === "unknown") return !known;
+    if (!known) return false;
+    if (value === "c-or-less") return cup <= "C";
+    if (value === "d-to-g") return cup >= "D" && cup <= "G";
+    if (value === "h-or-more") return cup >= "H";
+    return false;
+  }
   function matches(person, days) {
     return (!ageSelect.value || (ageSelect.value === "unknown" ? person.ages.length === 0 :
       person.ages.some(age => ageSelect.value === "under30" ? age < 30 : age >= 30))) &&
-      (!cupSelect?.value || (cupSelect.value === "unknown" ? !person.cup : person.cup === cupSelect.value)) &&
+      cupMatches(person.cup, cupSelect?.value || "") &&
       (!spSelect.value || spMatches(person.sp || [], spSelect.value)) &&
       (typeof shopPriceMatches !== "function" || shopPriceMatches({dataset: {
         shopPrice: String(person.price), shopPriceStatus: person.priceStatus,

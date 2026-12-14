@@ -47,7 +47,10 @@ class WeeklyPaginationTests(unittest.TestCase):
             }
             schedules[person["profile_url"]] = {
                 "days": days, "error": "", "fetched_at": "saved",
-                "cup": "C" if i == 123 else ("D" if i == 122 else None),
+                "cup": {
+                    116: "F", 117: "G", 118: "H", 119: "A", 120: "Z",
+                    121: "B", 122: "C", 123: "D", 124: "E",
+                }.get(i),
             }
         cls.assets = {}
         with patch.object(shop_prices, "load_cache", return_value={"shops": {}}):
@@ -75,6 +78,10 @@ class WeeklyPaginationTests(unittest.TestCase):
 
     def test_output_is_bounded_stable_and_complete(self):
         page = BeautifulSoup(self.markup, "html.parser")
+        self.assertEqual(
+            [option["value"] for option in page.select("#cupFilter option")],
+            ["", "c-or-less", "d-to-g", "h-or-more", "unknown"],
+        )
         self.assertEqual(len(page.select(".person-row")), 50)
         self.assertFalse(page.select(".saved-report, .review-row"))
         self.assertNotIn("Original body", self.markup)
@@ -138,6 +145,27 @@ class WeeklyPaginationTests(unittest.TestCase):
             self.assertTrue(keep.exists())
             self.assertEqual(len(list((Path(directory) / folder_name).iterdir())), len(assets))
 
+    def test_cup_bands_are_inclusive_and_exclude_unknown(self):
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            try:
+                page = browser.new_page()
+                page.clock.install(time=self.now)
+                page.goto(self.url)
+                for value, expected in [
+                    ("c-or-less", ["Person119", "Person121", "Person122"]),
+                    ("d-to-g", ["Person116", "Person117", "Person123", "Person124"]),
+                    ("h-or-more", ["Person118", "Person120"]),
+                ]:
+                    page.select_option("#cupFilter", value)
+                    expect(page.locator(".person-name")).to_have_text(expected)
+                page.select_option("#cupFilter", "unknown")
+                expect(page.locator("#dayCount")).to_contain_text("表示 116名")
+                page.select_option("#cupFilter", "")
+                expect(page.locator("#dayCount")).to_contain_text("表示 125名")
+            finally:
+                browser.close()
+
     def test_http_global_filters_paging_lazy_loading_retry_and_races(self):
         with sync_playwright() as playwright:
             for engine in ("chromium", "webkit"):
@@ -171,10 +199,10 @@ class WeeklyPaginationTests(unittest.TestCase):
                             expect(page.locator("#noResults")).to_be_visible()
                             page.select_option("#ageFilter", "under30")
                             expect(page.locator(".person-row")).to_have_count(1)
-                            page.select_option("#cupFilter", "C")
+                            page.select_option("#cupFilter", "d-to-g")
                             expect(page.locator(".person-row")).to_have_count(1)
-                            expect(page.locator(".profile-cup")).to_have_text("ヘブンCUP: C")
-                            page.select_option("#cupFilter", "D")
+                            expect(page.locator(".profile-cup")).to_have_text("ヘブンCUP: D")
+                            page.select_option("#cupFilter", "h-or-more")
                             expect(page.locator(".person-row")).to_have_count(0)
                             page.select_option("#cupFilter", "unknown")
                             expect(page.locator(".person-row")).to_have_count(0)
@@ -204,7 +232,7 @@ class WeeklyPaginationTests(unittest.TestCase):
                             button.click()
                             expect(page.locator(".saved-report")).to_have_count(1)
                             self.assertEqual(len([url for url in requests if "/review-" in url]), request_count)
-                            page.select_option("#cupFilter", "C")
+                            page.select_option("#cupFilter", "d-to-g")
                             page.locator("#weeklyReset").click()
                             expect(page.locator(".person-row")).to_have_count(50)
                             expect(page.locator(".review-row")).to_have_count(0)
