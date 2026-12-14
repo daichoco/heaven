@@ -44,6 +44,10 @@ def tokai_high(r):
     )
 
 
+def tokai_highlight(r, report_urls):
+    return tokai_high(r) and r.get("url") in report_urls
+
+
 def ns_high(r):
     match = re.search(r"\d+", str(r.get("details", {}).get(NS_TOTAL_KEY, "")))
     return bool(match) and int(match.group()) >= NS_MIN_TOTAL
@@ -133,9 +137,18 @@ def summarize(results):
 
 
 def main():
+    from tokai_fuzoku.generate_report_final import load_input_data
+
+    tokai_report_urls = set(load_input_data()["url"])
     results = {}
     for name, path, key, is_high, label in REPORTS:
-        added, deleted, high = compare(read_head(path), read_work(path), key, is_high)
+        old = read_head(path)
+        new = read_work(path)
+        if name == "東海":
+            high_check = lambda record: tokai_highlight(record, tokai_report_urls)
+        else:
+            high_check = is_high
+        added, deleted, high = compare(old, new, key, high_check)
         results[name] = (added, deleted, high, label)
     sys.stdout.reconfigure(encoding="utf-8")
     print(summarize(results))
