@@ -1024,7 +1024,9 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
 <option value="unknown">年齢不明</option></select></div>
 <div class="day-picker"><label for="cupFilter">ヘブンCUP</label>
 <select id="cupFilter"><option value="" selected>絞り込みなし</option>
-{"".join(f'<option value="{letter}">{letter}カップ</option>' for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ")}
+<option value="c-or-less">Cカップ以下</option>
+<option value="d-to-g">D〜Gカップ</option>
+<option value="h-or-more">Hカップ以上</option>
 <option value="unknown">CUP不明</option></select></div>
 <div class="day-picker"><label for="spFilter">SPサービス</label>
 <select id="spFilter"><option value="" selected>指定なし</option>
