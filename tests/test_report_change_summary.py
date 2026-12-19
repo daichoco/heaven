@@ -44,9 +44,11 @@ class ReportChangeSummaryTest(unittest.TestCase):
         self.assertFalse(rcs.ns_high({"details": {}}))
 
     def test_okinilove_stars(self):
-        self.assertTrue(rcs.okinilove_high({"evaluations": "評価 ★★★★☆ →記事リンク"}))
-        self.assertTrue(rcs.okinilove_high({"evaluations": "最高評価 ★★★★★ →記事リンク"}))
-        self.assertFalse(rcs.okinilove_high({"evaluations": "評価 ★★★☆☆ →記事リンク"}))
+        self.assertTrue(rcs.okinilove_high({"evaluations": "評価 ★★★★☆ →記事リンク", "age": "30"}))
+        self.assertTrue(rcs.okinilove_high({"evaluations": "最高評価 ★★★★★ →記事リンク", "age": 25}))
+        self.assertFalse(rcs.okinilove_high({"evaluations": "評価 ★★★★★ →記事リンク", "age": 31}))
+        self.assertFalse(rcs.okinilove_high({"evaluations": "評価 ★★★★☆ →記事リンク", "age": None}))
+        self.assertFalse(rcs.okinilove_high({"evaluations": "評価 ★★★☆☆ →記事リンク", "age": "25"}))
 
     def test_compare_counts_added_and_deleted(self):
         old = [{"post_id": 1, "name": "a"}, {"post_id": 2, "name": "b"}]
