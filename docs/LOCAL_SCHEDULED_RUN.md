@@ -355,6 +355,8 @@ LINE通知（任意）：LINE Developersで作成したMessaging APIチャネル
 `--output weekly_schedule_tokai_ns.html` を付けると、`docs` 配下の別ファイルに出力します。
 分割アセットは `weekly_schedule_tokai_ns_assets/` に分かれるため、3レポート版を上書き・削除しません。
 東海・NS専門ページは `--display-sources 東海風俗 NS専門 --output weekly_schedule_tokai_ns.html` で作成します。
+同一プロフィールまたは対応が一意な既知の人物URLで照合できたオキニラブ記事は参考表示し、
+母集団・順位・評価件数には含めません。名前だけでは照合しません。
 `--output` を省略した場合の生成先は `docs\weekly_schedule_okinilove.html` です。
 `--collect` はS対象者の予定を取得し、`--collect --include-a` はSの次にAも取得します。
 `--collect --collect-sources 東海風俗 NS専門` は、指定レポートに評価がある人（CityHeaven URLあり）を

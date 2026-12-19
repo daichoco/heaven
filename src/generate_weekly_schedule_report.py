@@ -305,7 +305,46 @@ def use_ns_visit_month(records):
     return result
 
 
-def load_ranking(display_sources=None):
+def attach_okinilove_reports(people, datasets):
+    """Attach matching reviews without changing the selected population or ranking."""
+    by_profile = {person["profile_url"]: person for person in people if person["profile_url"]}
+    aliases = {}
+    for _, _, records in datasets:
+        for record in records:
+            alias = external_person_key(record.get("girl_url"))
+            profile = cityheaven_profile_url(record.get("cityheaven_url"))
+            if alias and profile:
+                aliases.setdefault(alias, set()).add(profile)
+    for label, dataset, records in datasets:
+        if dataset != "okinilove":
+            continue
+        for row_number, record in enumerate(records, start=1):
+            profile = next((
+                url for value in (record.get("cityheaven_url"), record.get("girl_url"))
+                if (url := cityheaven_profile_url(value))
+            ), "")
+            matches = aliases.get(external_person_key(record.get("girl_url")), set())
+            if not profile and len(matches) == 1:
+                profile = next(iter(matches))
+            person = by_profile.get(profile)
+            if not person:
+                continue
+            source = record.get("url") or record.get("report_url") or ""
+            if source:
+                parsed = urlsplit(source)
+                source = parsed._replace(scheme="https", netloc=parsed.netloc.casefold()).geturl()
+            identity = (label, record_url_key(source) if source else row_number)
+            if any(report["identity"] == identity for report in person["reports"]):
+                continue
+            person["reports"].append({
+                "identity": identity, "source": source, "database": label,
+                "date": str(record.get(DATE_FIELDS.get(dataset, "date")) or record.get("date") or "保存日付なし"),
+                "score": rating_value(dataset, record), "fields": record_fields(dataset, record),
+                "tags": okini_tags(record),
+            })
+
+
+def load_ranking(display_sources=None, include_okinilove_reports=False):
     datasets = [
         (label, dataset, read_jsonl_records(ROOT / "data" / filename))
         for label, filename, dataset, _ in DATASETS
@@ -322,10 +361,18 @@ def load_ranking(display_sources=None):
         datasets, unavailable_article_markers(datasets)
     )
     filtered, _ = filter_old_records(filtered)
+    all_filtered = filtered
     if display_sources:
         filtered = [item for item in filtered if item[0] in display_sources]
         removed = {label: count for label, count in removed.items() if label in display_sources}
-    return rank_people(filtered), removed
+    people = rank_people(filtered)
+    if include_okinilove_reports:
+        attach_okinilove_reports(people, all_filtered)
+    return people, removed
+
+
+def tokai_ns_supplement(display_sources, output):
+    return output.name == "weekly_schedule_tokai_ns.html" and set(display_sources or ()) == {"東海風俗", "NS専門"}
 
 
 OKINI_LABEL = "オキニラブ"
@@ -980,6 +1027,11 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
         f'古いレポートほど軽く（半減期{OKINI_HALF_LIFE_YEARS}年）、★2以下と悪いタグ'
         f'（{"・".join(sorted(OKINI_BAD_TAGS))}）を含むレポートの割合を減点して算出します。</p>'
     )
+    supplement_note = (
+        "<p>同じ人物のオキニラブ記事は参考表示のみで、母集団・順位・評価件数には含めません。"
+        "CityHeavenプロフィールまたは対応が一意な既知の人物URLで照合し、名前だけでは照合しません。</p>"
+        if tokai_ns_supplement(display_sources, output) else ""
+    )
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head><meta charset="UTF-8">{HEAD_COMMON}
@@ -1000,6 +1052,7 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
 欠けた評価元は0点扱いしません。1評価元は暫定。件数は元ごとに同一人物・記事URLの重複を除いた評価件数です。
 同じ正規化CityHeaven URLだけを統合し、未突合は記事単位で残します。無評価は順位対象外です。</p>
 {okini_note if okini_young else tier_note}
+{supplement_note}
 <p>予定取得はS優先、Aは追加指定。表示フィルタでは順位・母集団・S/A選定を変更しません。
 未取得・未公開・未定・休み・要確認・取得エラーは区別します。空欄や欠けた日を休みと推測しません。
 予定は取得日時点の公開情報であり、予約可能性を保証しません。</p></details>
@@ -1132,7 +1185,10 @@ def main(argv=None):
     output = OUTPUT.with_name(args.output)
     now = datetime.now(JST)
     dates = schedule_dates(now)
-    people, removed = load_ranking(args.display_sources)
+    if tokai_ns_supplement(args.display_sources, output):
+        people, removed = load_ranking(args.display_sources, include_okinilove_reports=True)
+    else:
+        people, removed = load_ranking(args.display_sources)
     all_people = load_ranking(None)[0] if (args.collect or args.notify_only) else people
     if args.okini_young:
         people = okini_young_people(people)
