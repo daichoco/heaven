@@ -15,6 +15,7 @@ PAGES_BASE = "https://daichoco.github.io/heaven/"
 TOKAI_MIN_TOTAL = 80
 NS_MIN_TOTAL = 90
 OKINILOVE_MIN_STARS = 4
+OKINILOVE_MAX_AGE = 30
 NS_TOTAL_KEY = "総合満足度（点数）"
 
 
@@ -54,7 +55,10 @@ def ns_high(r):
 
 
 def okinilove_high(r):
-    return stars(r) >= OKINILOVE_MIN_STARS
+    age = r.get("age")
+    if age is None or not re.fullmatch(r"[0-9]+", str(age).strip()):
+        return False
+    return int(age) <= OKINILOVE_MAX_AGE and stars(r) >= OKINILOVE_MIN_STARS
 
 
 def person_link(page, record_url):
