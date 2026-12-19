@@ -440,6 +440,55 @@ class RankingTests(unittest.TestCase):
         self.assertNotIn("オキニラブ", page)
         self.assertIn("3レポート横断", expanded_saved_output(default, weekly.schedule_dates(), {}, {}))
 
+    def test_tokai_ns_supplement_is_a_left_join_without_changing_ranking(self):
+        external = "https://www.yoasobi.co.jp/tokai/deli/shop/1/girl/123/"
+        ambiguous = "https://www.yoasobi.co.jp/tokai/deli/shop/1/girl/456/"
+        ns = [
+            {"url": "https://ns.invalid/1", "cityheaven_url": profile(1),
+             "details": {TOTAL_KEY: "90点"}, "name": "同名"},
+            {"url": "https://ns.invalid/2", "cityheaven_url": profile(2),
+             "details": {TOTAL_KEY: "70点"}, "name": "同名"},
+        ]
+        oki = [
+            {"report_url": "https://oki.invalid/direct", "cityheaven_url": profile(1) + "diary/?x=1",
+             "girl_name": "別名", "evaluations": "★★★★★", "report_text": "一致した本文"},
+            {"report_url": "https://oki.invalid/alias", "girl_url": external,
+             "cityheaven_url": profile(1), "evaluations": "★★★★☆"},
+            {"report_url": "https://oki.invalid/no-score", "girl_url": external + "?track=1",
+             "report_text": "評価なしの本文"},
+            {"report_url": "https://oki.invalid/ambiguous1", "girl_url": ambiguous,
+             "cityheaven_url": profile(1), "evaluations": "★★★★☆"},
+            {"report_url": "https://oki.invalid/ambiguous2", "girl_url": ambiguous,
+             "cityheaven_url": profile(3), "evaluations": "★★★★☆"},
+            {"report_url": "https://oki.invalid/ambiguous3", "girl_url": ambiguous,
+             "girl_name": "同名", "evaluations": "★★★★☆"},
+            {"report_url": "https://oki.invalid/name-only", "girl_name": "同名", "evaluations": "★★★★★"},
+        ]
+        rows = datasets(ns=ns, oki=oki, tokai_rows=[tokai(4)])
+        expected = weekly.rank_people(datasets(ns=ns, tokai_rows=[tokai(4)]))
+        actual = copy.deepcopy(expected)
+        weekly.attach_okinilove_reports(actual, rows)
+        weekly.attach_okinilove_reports(actual, rows)
+        self.assertEqual(len(actual), len(expected))
+        for person, original in zip(actual, expected):
+            self.assertEqual({k: v for k, v in person.items() if k != "reports"},
+                             {k: v for k, v in original.items() if k != "reports"})
+        first = next(person for person in actual if person["profile_url"] == profile(1))
+        reports = [report for report in first["reports"] if report["database"] == "オキニラブ"]
+        self.assertEqual({report["source"] for report in reports}, {
+            "https://oki.invalid/direct", "https://oki.invalid/alias",
+            "https://oki.invalid/no-score", "https://oki.invalid/ambiguous1",
+        })
+        self.assertEqual(len(reports), 4)
+        self.assertFalse(any(report["database"] == "オキニラブ"
+                             for person in actual if person is not first for report in person["reports"]))
+        html = expanded_saved_output(actual, weekly.schedule_dates(), {}, {},
+                                    display_sources=["東海風俗", "NS専門"],
+                                    output=weekly.OUTPUT.with_name("weekly_schedule_tokai_ns.html"))
+        self.assertIn("オキニラブ 4件", html)
+        self.assertIn("評価なしの本文", html)
+        self.assertIn("参考表示のみ", html)
+
 
 class OkiniYoungTests(unittest.TestCase):
     def test_filters_by_age_and_mean(self):
@@ -683,6 +732,20 @@ class WeeklyCalendarTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             weekly.main(["--collect", "--display-sources", "NS専門",
                          "--collect-sources", "東海風俗"])
+
+    def test_tokai_ns_output_enables_supplement(self):
+        with (
+            patch.object(weekly, "load_ranking", return_value=([], {})) as ranking,
+            patch.object(weekly, "load_cache", return_value={"version": 2, "windows": {}}),
+            patch.object(weekly, "write_weekly_assets"),
+            patch.object(weekly, "prune_weekly_assets"),
+            patch.object(weekly, "write_html"),
+        ):
+            self.assertEqual(weekly.main([
+                "--offline", "--display-sources", "NS専門", "東海風俗",
+                "--output", "weekly_schedule_tokai_ns.html",
+            ]), 0)
+            ranking.assert_called_once_with(["NS専門", "東海風俗"], include_okinilove_reports=True)
 
     def test_cli_high_rated_collect_uses_filtered_population_not_collect_limit(self):
         people = weekly.rank_people(datasets(tokai_rows=[

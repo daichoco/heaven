@@ -317,7 +317,8 @@ py -3 src\generate_weekly_schedule_report.py --offline --display-sources 東海�
 
 `--display-sources` は評価元を指定し、対象レポートだけで人物の統合・順位・評価・表示を
 作り直します。省略時は従来どおり3レポート全体です。指定しない評価元の人物、評価、
-レビュー、人物URLの補完情報は使いません。`--collect` と併用した場合、予定・画像の
+レビュー、人物URLの補完情報は使いません（下記の東海・NS専門ページの参考表示を除く）。
+`--collect` と併用した場合、予定・画像の
 取得対象も表示対象の中から選ばれます。`--collect-sources` は取得対象だけの絞り込みで、
 `--display-sources` と併用する場合はその範囲内で指定してください。
 `--collect-high-rated` は表示対象のうち東海・NSの高評価者を予定取得対象にします。
@@ -325,6 +326,8 @@ py -3 src\generate_weekly_schedule_report.py --offline --display-sources 東海�
 `--output FILE` は `docs` 配下の出力HTML名（既定 `weekly_schedule_okinilove.html`）です。分割アセットは
 `<名前>_assets` に出力し、他ページのアセットは削除しません。東海・NS専門だけのページは
 `--display-sources 東海風俗 NS専門 --output weekly_schedule_tokai_ns.html` で作成します。
+このページには、同一CityHeavenプロフィールまたは対応が一意な既知の人物URLで照合できた
+オキニラブ記事も参考表示します。名前だけでは照合せず、母集団・順位・評価件数には含めません。
 `--output` を省略した場合は `docs\weekly_schedule_okinilove.html` を上書きします。
 
 通常生成は保存済み予定を保持し、不足画像だけを自動取得します。
