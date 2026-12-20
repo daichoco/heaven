@@ -132,6 +132,15 @@
   "shop_kind": "ソープ(大衆/金津園)",
   "price_class": "大衆"
  },
+ "https://www.cityheaven.net/gifu/A2101/A210101/candy/girlid-65444444/": {
+  "checked_at": "2026-12-20T00:24:07.186975+00:00",
+  "status": "ok",
+  "image_url": "https://img2.cityheaven.net/img/girls/t/candy/la_grpb0065444444_0000000000pc.jpg?cache02=1789140425&imgopt=y",
+  "shop_checked": true,
+  "resolved_profile_url": "https://www.cityheaven.net/gifu/A2101/A210101/candy/girlid-65444444/",
+  "shop_kind": "ソープ(大衆/金津園)",
+  "price_class": "大衆"
+ },
  "https://www.cityheaven.net/gifu/A2101/A210101/candy/girlid-67702429/": {
   "checked_at": "2026-10-13T15:44:19.885787+00:00",
   "status": "ok",
@@ -589,6 +598,15 @@
   "status": "ok",
   "image_url": "https://img2.cityheaven.net/img/girls/t/lovemissile/grpb0064479088_0000000000pc.jpg?cache02=1791846780&imgopt=y",
   "shop_checked": true,
+  "shop_kind": "ソープ(大衆/金津園)",
+  "price_class": "大衆"
+ },
+ "https://www.cityheaven.net/gifu/A2101/A210101/lovemissile/girlid-68938945/": {
+  "checked_at": "2026-12-20T00:24:07.186975+00:00",
+  "status": "ok",
+  "image_url": "https://img2.cityheaven.net/img/girls/t/lovemissile/la_grpb0068938945_0000000000pc.jpg?cache02=1790998183&imgopt=y",
+  "shop_checked": true,
+  "resolved_profile_url": "https://www.cityheaven.net/gifu/A2101/A210101/lovemissile/girlid-68938945/",
   "shop_kind": "ソープ(大衆/金津園)",
   "price_class": "大衆"
  },
