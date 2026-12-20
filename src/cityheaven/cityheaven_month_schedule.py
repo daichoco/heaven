@@ -229,9 +229,9 @@ REPORT_LINKS = [link for _, links in REPORT_GROUPS for link in links]
 
 def render_index_html(weekend_map):
     report_items = "".join(
-        f"<h3>{title}</h3><ul class=\"reports\">"
+        f"<section><h3>{title}</h3><ul class=\"reports\">"
         + "".join(f'<li><a href="{href}">{label}</a></li>' for href, label in links)
-        + "</ul>"
+        + "</ul></section>"
         for title, links in REPORT_GROUPS
     )
     day_cards = ""
@@ -261,7 +261,13 @@ def render_index_html(weekend_map):
 :root {{ --page-pad: 20px; --bg: #f9f9f9; }}
 @media (prefers-color-scheme: dark) {{ :root {{ --bg: #15181b; }} }}
 body {{ font-family: sans-serif; max-width: 960px; line-height: 1.55; }}
-h1 {{ text-align: center; margin: 0 0 24px; font-size: 1.5rem; }}
+h1 {{ margin: 0 0 16px; font-size: 1.5rem; }}
+.page-header {{ margin-bottom: 20px; }}
+.page-header p {{ margin: 0; color: var(--muted); }}
+.report-links {{ margin-bottom: 28px; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-alt); }}
+.report-links h2 {{ margin: 0 0 10px; font-size: 1.2rem; }}
+.report-group {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }}
+.report-group section {{ min-width: 0; }}
 .calendar-grid {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }}
 .day-card {{ background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }}
 .day-card h2 {{ margin: 0 0 10px; font-size: 1.1em; border-bottom: 1px solid var(--border-soft); padding-bottom: 4px; }}
@@ -269,12 +275,17 @@ h1 {{ text-align: center; margin: 0 0 24px; font-size: 1.5rem; }}
 .member img {{ width: 50px; height: 50px; object-fit: cover; border-radius: 4px; margin-right: 10px; }}
 .member-name {{ font-weight: bold; }}
 .status {{ font-size: 0.9em; color: var(--muted); }}
-.reports {{ margin: 0 0 12px; padding-left: 1.2em; }}
+.reports {{ margin: 0; padding: 0; list-style: none; }}
+.reports li {{ border-bottom: 1px solid var(--border-soft); }}
+.reports li:last-child {{ border-bottom: 0; }}
 .report-links h3 {{ margin: 12px 0 4px; font-size: 1rem; color: var(--muted); }}
-.reports a {{ display: inline-flex; align-items: center; min-height: 44px; }}
+.reports a {{ display: flex; align-items: center; min-height: 44px; padding: 6px 4px; text-decoration: none; overflow-wrap: anywhere; }}
+.reports a:hover {{ text-decoration: underline; }}
 @media (max-width: 600px) {{
     :root {{ --page-pad: 12px; }}
     h1 {{ text-align: left; font-size: 1.25rem; margin-bottom: 18px; }}
+    .report-links {{ padding: 12px; }}
+    .report-group {{ grid-template-columns: 1fr; gap: 4px; }}
     .calendar-grid {{ grid-template-columns: 1fr; gap: 10px; }}
     .day-card {{ padding: 10px; }}
     .member {{ align-items: flex-start; }}
@@ -284,10 +295,15 @@ h1 {{ text-align: center; margin: 0 0 24px; font-size: 1.5rem; }}
 </style>
 </head>
 <body>
-<h1>公開ページ</h1>
+<header class="page-header">
+<h1>公開レポート一覧</h1>
+<p>出勤カレンダー、レビュー、予約傾向をまとめて確認できます。</p>
+</header>
 <section class="report-links">
-<h2>📄 レポート一覧</h2>
+<h2>レポート一覧</h2>
+<div class="report-group">
 {report_items}
+</div>
 </section>
 
 <h1>土日出勤カレンダー</h1>

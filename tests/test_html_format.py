@@ -82,7 +82,10 @@ class GeneratedHtmlFormatTests(unittest.TestCase):
             path = Path(directory) / "index.html"
             write_index_html({"test day": []}, path)
             self.assert_formatted(path)
-            self.assertIn("tokai_final_report.html", path.read_text(encoding="utf-8"))
+            source = path.read_text(encoding="utf-8")
+            self.assertIn("tokai_final_report.html", source)
+            self.assertIn('class="report-links"', source)
+            self.assertIn('class="page-header"', source)
 
     def test_calendar_writer(self):
         with tempfile.TemporaryDirectory() as directory:
