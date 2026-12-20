@@ -1,4 +1,29 @@
 (() => {
+  const skipLink = document.createElement("a");
+  skipLink.className = "skip-link";
+  skipLink.href = "#main-content";
+  skipLink.textContent = "本文へスキップ";
+  if (!document.querySelector("main")) {
+    const main = document.createElement("main");
+    main.id = "main-content";
+    [...document.body.childNodes].forEach(node => main.append(node));
+    document.body.append(skipLink, main);
+  } else if (!document.querySelector("main").id) {
+    document.querySelector("main").id = "main-content";
+    document.body.prepend(skipLink);
+  } else {
+    document.body.prepend(skipLink);
+  }
+
+  document.querySelectorAll('input[type="search"]').forEach(search => {
+    search.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || !search.value) return;
+      event.preventDefault();
+      search.value = "";
+      search.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  });
+
   const interactiveSelector =
     "a[href], button, input, select, textarea, [contenteditable]:not([contenteditable='false'])";
 

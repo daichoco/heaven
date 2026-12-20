@@ -21,7 +21,7 @@ FILTER_TOGGLE_SCRIPT = (
     "  const toggle = document.getElementById('filterToggle');\n"
     "  if (!toggle) return;\n"
     "  const active = [...document.querySelectorAll('#filterBar select:not([data-sort])')]\n"
-    "    .filter(select => select.selectedIndex > 0).length;\n"
+    "    .filter(control => control.value).length;\n"
     "  toggle.textContent = active ? `絞り込み (${active})` : '絞り込み';\n"
     "}\n"
     "document.getElementById('filterToggle').addEventListener('click', event => {\n"
