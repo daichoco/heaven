@@ -19,6 +19,19 @@ On systems without the Windows Python launcher, use `python` instead of `py -3`.
 does not write files and exits nonzero if any file needs formatting.
 Neither command collects data or makes network requests.
 
+## GitHub PagesのPRプレビュー
+
+`.github/workflows/pages-preview.yml` は `main` の `docs` を本番サイトとして、
+同一リポジトリ内で開いている各PRの `docs` を
+`/pr-preview/<PR番号>/` に公開します。PRのコメントにプレビューURLを追加し、
+PRを閉じるとそのプレビューを削除します。forkからのPRは公開しません。
+
+ワークフロー追加後、最初の実行で `gh-pages` ブランチが作成されたら、
+リポジトリの **Settings → Pages → Build and deployment** で
+Sourceを **Deploy from a branch**、Branchを **`gh-pages` / `/(root)`** に変更してください。
+既存の本番URLは維持されます。ワークフローを含むPR自体はマージ後に有効になり、
+マージ時の同期で既に開いているPRのプレビューも作成されます。
+
 ## srcスクリプトの機能とオプション
 
 以下のコマンドはリポジトリのルートで実行します。オプションの記載がない
