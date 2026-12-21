@@ -57,6 +57,31 @@ body {
 }
 a { color: var(--link); }
 
+/* キーボード操作ではフォーカス位置を明確にする */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  transform: translateY(-160%);
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
 /* iOS Safari は 16px 未満の入力欄にフォーカスすると拡大するため 16px に揃える */
 input, select, textarea { font-size: 16px; }
 
