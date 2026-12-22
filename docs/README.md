@@ -614,6 +614,12 @@ deep links reveal review-only candidates as well as ordinary candidates.
 
 Okinilove records missing from its existing docs are rendered offline with
 its existing person-summary renderer and saved review bodies.
+In `weekly_schedule_okinilove.html`, Okinilove review bodies of 300 or more
+characters are replaced by summaries stored in
+`data/okinilove_report_summaries.json`. Each summary is matched by article URL
+and a whitespace-normalized body hash; shorter reports remain unchanged, and
+new or edited long reports need a matching summary entry. Generation makes no
+external AI/API calls.
 Tokai records excluded from its normal report are rendered from the matching
 JSONL records using the same person/report HTML renderer, without applying
 that report's age filter. Records marked unavailable are excluded using the

@@ -318,6 +318,35 @@ class RankingTests(unittest.TestCase):
         self.assertIn("顔の説明\n改行を維持", missing_score.get_text())
         self.assertNotIn("None", missing_score.get_text())
 
+    def test_long_okinilove_body_uses_matching_saved_summary_only(self):
+        long_body = "挨拶。\n" + "本文" * 150
+        rows = [
+            {"report_url": "http://okinilove.com/blog-entry-1.html#a", "girl_url": profile(1),
+             "evaluations": "★★★★☆", "report_text": long_body},
+            {"report_url": "https://okinilove.com/blog-entry-1.html#b", "girl_url": profile(1),
+             "evaluations": "★★★★☆", "report_text": long_body + "追記"},
+            {"report_url": "https://okinilove.com/blog-entry-1.html#c", "girl_url": profile(1),
+             "evaluations": "★★★★☆", "report_text": "短い本文"},
+        ]
+        summaries = {
+            f"https://okinilove.com/blog-entry-1.html#{fragment}": {
+                "text_hash": weekly.okini_text_hash(text), "summary": f"・要約{fragment}",
+            }
+            for fragment, text in (("a", long_body.replace("\n", " ")), ("b", long_body), ("c", "短い本文"))
+        }
+        person = weekly.rank_people(datasets(oki=rows))[0]
+        with patch.object(weekly, "okini_summaries", return_value=summaries):
+            page = BeautifulSoup(weekly.render_reports(person), "html.parser")
+        fields = {
+            report.a["href"].rsplit("#", 1)[1]: [
+                (field.strong.get_text(), field.p.get_text()) for field in report.select(".saved-field")
+            ][0]
+            for report in page.select(".saved-report")
+        }
+        self.assertEqual(fields["a"], ("要約", "・要約a"))
+        self.assertEqual(fields["b"], ("report_text", long_body + "追記"))
+        self.assertEqual(fields["c"], ("report_text", "短い本文"))
+
     def test_person_card_separates_identity_ranking_badges_and_original_ratings(self):
         people = weekly.rank_people(datasets(tokai_rows=[tokai(1)]))
         page = BeautifulSoup(

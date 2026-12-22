@@ -42,6 +42,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs" / "weekly_schedule_okinilove.html"
 CACHE = ROOT / "data" / "cityheaven_weekly_schedules.json"
 IMAGE_CACHE = ROOT / "data" / "cityheaven_weekly_images.json"
+OKINI_SUMMARIES = ROOT / "data" / "okinilove_report_summaries.json"
+OKINI_SUMMARY_MIN_LENGTH = 300
 JST = timezone(timedelta(hours=9))
 PAGE_SIZE = 50
 ASSET_DIRECTORY = "weekly_schedule_okinilove_assets"
@@ -667,6 +669,44 @@ def image_html(person, images):
     return f'<div class="profile-photo image-placeholder">{label}</div>'
 
 
+def okini_summary_key(url):
+    netloc, path, query, fragment = record_url_key(url)
+    return f"https://{netloc}{path}" + (f"?{query}" if query else "") + (f"#{fragment}" if fragment else "")
+
+
+def okini_text_hash(text):
+    """改行・空白の違いでは変わらない本文ハッシュ。本文が変われば要約は使わない。"""
+    return hashlib.sha256("".join(text.split()).encode("utf-8")).hexdigest()[:16]
+
+
+_okini_summaries = None
+
+
+def okini_summaries():
+    global _okini_summaries
+    if _okini_summaries is None:
+        _okini_summaries = (
+            json.loads(OKINI_SUMMARIES.read_text(encoding="utf-8")) if OKINI_SUMMARIES.exists() else {}
+        )
+    return _okini_summaries
+
+
+def okini_summary(url, text):
+    """保存済みAI要約。長文で、要約作成時と本文が同じ場合だけ返す。"""
+    if not isinstance(url, str) or not url or not isinstance(text, str):
+        return None
+    if len(text) < OKINI_SUMMARY_MIN_LENGTH:
+        return None
+    entry = okini_summaries().get(okini_summary_key(url))
+    if (
+        isinstance(entry, dict)
+        and entry.get("text_hash") == okini_text_hash(text)
+        and entry.get("summary")
+    ):
+        return entry["summary"]
+    return None
+
+
 def render_reports(person, database=None):
     def saved_text(text):
         return re.sub(
@@ -688,9 +728,17 @@ def render_reports(person, database=None):
             f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener">元レポート</a>'
             if url else "出典URLなし"
         )
+        fields = report["fields"]
+        if report["database"] == "オキニラブ":
+            fields = [
+                ("要約", summary)
+                if label == "report_text" and (summary := okini_summary(report["source"], text))
+                else (label, text)
+                for label, text in fields
+            ]
         body = "".join(
             f'<div class="saved-field"><strong>{escape(label)}</strong>'
-            f'<p>{saved_text(text)}</p></div>' for label, text in report["fields"]
+            f'<p>{saved_text(text)}</p></div>' for label, text in fields
         ) or "<p>保存済み本文なし（外部から追加取得していません）</p>"
         if report["database"] == "東海風俗" and "record" in report:
             items = []
