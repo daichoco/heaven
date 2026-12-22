@@ -588,6 +588,10 @@ of popularity/sellout mentions. Scores use all saved records in each DB,
 including people outside the candidate list: NS/Tokai overall points and
 Okinilove stars. Records sharing a person key and article URL are counted once
 (HTTP/HTTPS variants are equivalent; review fragments remain distinct).
+For NS専門, each rated article gets an extra 0, 1, 2, or 3 points for
+`初めて`, `2回目`, `3回目`, or `4回以上` respectively before averaging.
+Missing or unknown visit counts add nothing. This also applies to the shared
+weekly ranking; displayed raw ratings and high-rating thresholds are unchanged.
 Each person's mean rating is converted to a 0–100 percentile within that DB,
 using average ranks for ties and 50 for a single rated person. NS/Tokai scores
 are shrunk toward 50 with one prior review: `(count * percentile + 50) / (count + 1)`.
@@ -610,6 +614,12 @@ deep links reveal review-only candidates as well as ordinary candidates.
 
 Okinilove records missing from its existing docs are rendered offline with
 its existing person-summary renderer and saved review bodies.
+In `weekly_schedule_okinilove.html`, Okinilove review bodies of 300 or more
+characters are replaced by summaries stored in
+`data/okinilove_report_summaries.json`. Each summary is matched by article URL
+and a whitespace-normalized body hash; shorter reports remain unchanged, and
+new or edited long reports need a matching summary entry. Generation makes no
+external AI/API calls.
 Tokai records excluded from its normal report are rendered from the matching
 JSONL records using the same person/report HTML renderer, without applying
 that report's age filter. Records marked unavailable are excluded using the
