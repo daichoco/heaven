@@ -80,7 +80,13 @@ td[data-on="1"] .cell, .m-box.on { display: inline-block; padding: 2px 8px; bord
 .m-cal { display: none; }
 .weekly-pagination { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
 .weekly-pagination button, #weeklyRetry, #weeklyReset, .review-row button { min-height: 44px; padding: 8px 12px; }
-#weeklySearch { box-sizing: border-box; width: 100%; max-width: 480px; min-height: 44px; padding: 8px; }
+.weekly-search { max-width: 480px; margin-bottom: 12px; }
+.weekly-search label { display: block; font-weight: 700; margin-bottom: 4px; }
+#weeklySearch, #weeklySearchClear { min-height: 44px; padding: 8px 10px; border: 1px solid var(--input-border); border-radius: 4px; background: var(--input-bg); color: var(--fg); }
+#weeklySearch { width: 100%; min-width: 0; }
+.weekly-search #weeklySearch::-webkit-search-cancel-button { display: none; }
+#weeklySearchClear { min-width: 44px; font: inherit; cursor: pointer; }
+#weeklySearchClear:disabled { opacity: .6; cursor: default; }
 #fileNotice, #weeklyLoadStatus { overflow-wrap: anywhere; }
 [hidden] { display: none !important; }
 @media (max-width: 1100px), (pointer: coarse) {
