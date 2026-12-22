@@ -53,33 +53,39 @@
       </details>
     </section>
     <div class="sticky-toolbar" id="toolbar">
-      <div class="weekly-search" role="search">
-        <label for="weeklySearch">人物検索</label>
-        <div class="toolbar-row">
-          <input id="weeklySearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例：名前 店名" aria-describedby="weeklySearchHint">
-          <button id="weeklySearchClear" type="button" aria-label="検索欄をクリア" disabled>クリア</button>
+      <div class="weekly-primary">
+        <div class="weekly-search" role="search">
+          <label for="weeklySearch">人物検索</label>
+          <div class="toolbar-row">
+            <input id="weeklySearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例：名前 店名" aria-describedby="weeklySearchHint">
+            <button id="weeklySearchClear" type="button" aria-label="検索欄をクリア" disabled>クリア</button>
+          </div>
+          <p id="weeklySearchHint" class="filter-count">名前・店舗・プロフィールURL（空白区切り・順不同）</p>
         </div>
-        <p id="weeklySearchHint" class="filter-count">名前・店舗・プロフィールURL（空白区切り・順不同）</p>
-      </div>
-      <div class="day-picker"><label for="scheduleFilter">表示条件</label>
-        <select id="scheduleFilter">
-          <option value="working" selected>予定ありのみ（7日間）</option>
-          <option value="today">本日出勤</option>
-          <option value="weekend">土日出勤</option>
-          <option value="date">日付指定</option>
-          <option value="all">全表示（未取得・休み等も含む）</option>
-        </select>
-      </div>
-      <div class="day-picker"><label for="daySelect">日付指定</label>
-        <select id="daySelect">
-          <option value="2026-12-22">2026-12-22（火）</option>
-          <option value="2026-12-23">2026-12-23（水）</option>
-          <option value="2026-12-24">2026-12-24（木）</option>
-          <option value="2026-12-25">2026-12-25（金）</option>
-          <option value="2026-12-26">2026-12-26（土）</option>
-          <option value="2026-12-27">2026-12-27（日）</option>
-          <option value="2026-12-28">2026-12-28（月）</option>
-        </select>
+        <div class="weekly-date-controls">
+          <div class="day-picker"><label for="scheduleFilter">表示条件</label>
+            <select id="scheduleFilter">
+              <option value="working" selected>予定ありのみ（7日間）</option>
+              <option value="today">本日出勤</option>
+              <option value="weekend">土日出勤</option>
+              <option value="date">日付指定</option>
+              <option value="all">全表示（未取得・休み等も含む）</option>
+            </select>
+          </div>
+          <div class="day-picker"><label for="daySelect">日付指定</label>
+            <select id="daySelect">
+              <option value="" disabled selected>日付を選択</option>
+              <option value="2026-12-22">2026-12-22（火）</option>
+              <option value="2026-12-23">2026-12-23（水）</option>
+              <option value="2026-12-24">2026-12-24（木）</option>
+              <option value="2026-12-25">2026-12-25（金）</option>
+              <option value="2026-12-26">2026-12-26（土）</option>
+              <option value="2026-12-27">2026-12-27（日）</option>
+              <option value="2026-12-28">2026-12-28（月）</option>
+            </select>
+          </div>
+        </div>
+        <p class="filter-count" id="dayCount" aria-live="polite">予定ありのみ（7日間）: 表示 213名 / 母集団 627名（順位・S/Aは固定）</p>
       </div>
       <div class="day-picker"><label for="ageFilter">保存レポート年齢</label>
         <select id="ageFilter" aria-label="年齢区分">
@@ -114,7 +120,6 @@
         <button type="button" id="notifyCopy">通知対象をコピー</button>
         <span id="notifyMsg" role="status"></span>
       </div>
-      <p class="filter-count" id="dayCount" aria-live="polite">予定ありのみ（7日間）: 表示 213名 / 母集団 627名（順位・S/Aは固定）</p>
     </div>
     <p class="no-results" id="noResults" hidden role="status">条件に合う出勤予定はありません。
 未取得・未公開・取得エラーは出勤なしを意味しません。「全表示」と年齢・CUP・料金などの条件を確認してください。</p>

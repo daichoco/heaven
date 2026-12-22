@@ -14,6 +14,7 @@
   const previous = document.getElementById("weeklyPrevious");
   const next = document.getElementById("weeklyNext");
   const dates = table.dataset.dates.split(",");
+  let selectedDay = dates[0];
   const rows = new Map([...tbody.rows].map(row => [row.dataset.personId, row.outerHTML]));
   const requests = new Map();
   const fileMode = location.protocol === "file:";
@@ -194,6 +195,12 @@
   async function render(scroll = false) {
     const token = ++revision;
     closeReviews();
+    if (select.value === "date") {
+      selectedDay = daySelect.value || selectedDay;
+      daySelect.value = selectedDay;
+    } else {
+      daySelect.value = "";
+    }
     const days = targets();
     renderedQuery = search.value;
     if (clearSearch) clearSearch.disabled = !renderedQuery;
@@ -285,7 +292,7 @@
     ageSelect.value = "";
     if (cupSelect) cupSelect.value = "";
     spSelect.value = "";
-    daySelect.selectedIndex = 0;
+    selectedDay = dates[0];
     search.value = "";
     resetShopPrices();
     changeFilter();

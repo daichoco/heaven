@@ -219,8 +219,8 @@
     summary.textContent = "絞り込み・料金";
     details.append(summary);
     targets[0].before(details);
-    const weeklySearch = weekly?.querySelector(".weekly-search");
-    if (weeklySearch) details.before(weeklySearch);
+    const weeklyPrimary = weekly?.querySelector(".weekly-primary") ?? weekly?.querySelector(".weekly-search");
+    if (weeklyPrimary) details.before(weeklyPrimary);
     targets.forEach(node => details.append(node));
   }
 

@@ -1106,6 +1106,7 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
 予定は取得日時点の公開情報であり、予約可能性を保証しません。</p></details>
 {shop_prices.PRICE_CONTROLS}
 <div class="sticky-toolbar" id="toolbar">
+<div class="weekly-primary">
 <div class="weekly-search" role="search">
 <label for="weeklySearch">人物検索</label>
 <div class="toolbar-row">
@@ -1115,6 +1116,7 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
 </div>
 <p id="weeklySearchHint" class="filter-count">名前・店舗・プロフィールURL（空白区切り・順不同）</p>
 </div>
+<div class="weekly-date-controls">
 <div class="day-picker"><label for="scheduleFilter">表示条件</label>
 <select id="scheduleFilter">
 <option value="working" selected>予定ありのみ（7日間）</option>
@@ -1124,7 +1126,10 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
 <option value="all">全表示（未取得・休み等も含む）</option>
 </select></div>
 <div class="day-picker"><label for="daySelect">日付指定</label>
-<select id="daySelect">{date_options}</select></div>
+<select id="daySelect"><option value="" disabled selected>日付を選択</option>{date_options}</select></div>
+</div>
+<p class="filter-count" id="dayCount" aria-live="polite">予定ありのみ（7日間）: 表示 {visible_count}名 / 母集団 {len(people)}名（順位・S/Aは固定）</p>
+</div>
 <div class="day-picker"><label for="ageFilter">保存レポート年齢</label>
 <select id="ageFilter" aria-label="年齢区分">
 <option value="" selected>絞り込みなし</option>
@@ -1146,7 +1151,6 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
 <div class="notify-box"><span id="notifyCount">★通知対象 0名</span>
 <button type="button" id="notifyCopy">通知対象をコピー</button>
 <span id="notifyMsg" role="status"></span></div>
-<p class="filter-count" id="dayCount" aria-live="polite">予定ありのみ（7日間）: 表示 {visible_count}名 / 母集団 {len(people)}名（順位・S/Aは固定）</p>
 </div>
 <p class="no-results" id="noResults" {"" if visible_count == 0 else "hidden"} role="status">条件に合う出勤予定はありません。
 未取得・未公開・取得エラーは出勤なしを意味しません。「全表示」と年齢・CUP・料金などの条件を確認してください。</p>
