@@ -418,6 +418,75 @@ class BookingDifficultyReportTests(unittest.TestCase):
         for invalid in (None, "", "unknown", float("nan"), float("inf"), -1, 101, True):
             self.assertIsNone(rating_value("tokai_fuzoku", {"total_point": invalid}))
 
+    def test_ns_repeat_count_adds_bounded_bonus_before_ranking(self):
+        records = [
+            {
+                "cityheaven_url": f"https://example.invalid/{person}",
+                "url": f"https://example.invalid/report/{person}",
+                "details": {
+                    "総合満足度（点数）": f"{score}点",
+                    "姫のリピート": repeat,
+                },
+            }
+            for person, score, repeat in (
+                ("first-timer", 94, "初めて"),
+                ("second-visit", 94, "2回目"),
+                ("third-visit", 94, "3回目"),
+                ("repeat-visitor", 94, "4回以上"),
+                ("unknown-repeat", 94, "不明"),
+                ("mixed-visits", 93, "初めて"),
+            )
+        ]
+        records.extend([
+            {
+                **records[3],
+                "url": "http://example.invalid/report/repeat-visitor",
+                "details": {
+                    "総合満足度（点数）": "100点",
+                    "姫のリピート": "初めて",
+                },
+            },
+            {
+                **records[-1],
+                "url": "https://example.invalid/report/mixed-visits-2",
+                "details": {
+                    "総合満足度（点数）": "95点",
+                    "姫のリピート": "3回目",
+                },
+            },
+            {
+                **records[-1],
+                "url": "https://example.invalid/report/mixed-visits-unrated",
+                "details": {"姫のリピート": "4回以上"},
+            },
+        ])
+        scores = relative_scores("ns_senmon", records)
+        keys = {
+            person: candidate_person_key(
+                "ns_senmon", {"cityheaven_url": f"https://example.invalid/{person}"}, 1
+            )
+            for person in (
+                "first-timer", "second-visit", "third-visit",
+                "repeat-visitor", "unknown-repeat", "mixed-visits",
+            )
+        }
+
+        self.assertGreater(scores[keys["repeat-visitor"]]["score"], scores[keys["third-visit"]]["score"])
+        self.assertGreater(scores[keys["third-visit"]]["score"], scores[keys["second-visit"]]["score"])
+        self.assertGreater(scores[keys["second-visit"]]["score"], scores[keys["first-timer"]]["score"])
+        self.assertEqual(scores[keys["repeat-visitor"]]["mean"], 94)
+        self.assertEqual(scores[keys["repeat-visitor"]]["count"], 1)
+        self.assertEqual(scores[keys["repeat-visitor"]]["repeat_bonus"], 3)
+        self.assertEqual(scores[keys["second-visit"]]["repeat_bonus"], 1)
+        self.assertEqual(scores[keys["third-visit"]]["repeat_bonus"], 2)
+        self.assertEqual(scores[keys["first-timer"]]["repeat_bonus"], 0)
+        self.assertEqual(scores[keys["unknown-repeat"]]["repeat_bonus"], 0)
+        mixed = scores[keys["mixed-visits"]]
+        self.assertEqual(mixed["mean"], 94)
+        self.assertEqual(mixed["count"], 2)
+        self.assertEqual(mixed["repeat_bonus"], 1)
+        self.assertEqual(mixed["percentile"], scores[keys["second-visit"]]["percentile"])
+
     def test_okinilove_scores_follow_recommendation_order_without_double_correction(self):
         records = [
             {"girl_url": f"https://example.invalid/{key}",

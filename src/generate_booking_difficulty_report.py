@@ -49,6 +49,7 @@ OKINILOVE_PROFILE_STATUS_PATH = ROOT_DIR / "data" / "okinilove_profile_status.js
 NS_UNMATCHED_PATH = ROOT_DIR / "data" / "ns_senmon_unmatched.json"
 CATEGORY_LABELS = {"difficulty": "予約困難", "soldout": "完売の記述あり", "popular": "人気の記述あり"}
 SCORE_PRIOR_WEIGHT = 1
+NS_REPEAT_BONUS = {"初めて": 0, "2回目": 1, "3回目": 2, "4回以上": 3}
 BOOKING_DIFFICULTY = re.compile(
     r"超予約困難|予約困難|"
     r"予約(?:が|は|の|を)?(?:全然|なかなか|あまり)?"
@@ -265,9 +266,15 @@ def rating_value(dataset, record):
     return value if math.isfinite(value) and 0 <= value <= maximum else None
 
 
+def ns_repeat_bonus(record):
+    repeat = (record.get("details") or {}).get("姫のリピート")
+    return NS_REPEAT_BONUS.get(str(repeat or "").strip(), 0)
+
+
 def relative_scores(dataset, records):
-    """Rank all rated people, using Okinilove's recommendation order when applicable."""
+    """Rank rated people; NS uses visit-count bonuses before averaging."""
     groups = defaultdict(list)
+    repeat_totals = defaultdict(int)
     records_by_person = defaultdict(list)
     seen_records, seen_ratings = set(), set()
     for row_number, record in enumerate(records, start=1):
@@ -281,14 +288,15 @@ def relative_scores(dataset, records):
         if value is not None and identity not in seen_ratings:
             seen_ratings.add(identity)
             groups[key].append(value)
-    means = {key: sum(values) / len(values) for key, values in groups.items()}
+            if dataset == "ns_senmon":
+                repeat_totals[key] += ns_repeat_bonus(record)
     results = {}
     if dataset == "okinilove":
         metrics = okinilove_recommendation_metrics(
             records_by_person,
             groups,
         )
-        rated_metrics = {key: metrics[key] for key in means}
+        rated_metrics = {key: metrics[key] for key in groups}
         ordered_keys = sorted(person["order_key"] for person in rated_metrics.values())
         for key, person in rated_metrics.items():
             order_key = person["order_key"]
@@ -306,19 +314,23 @@ def relative_scores(dataset, records):
             }
         return results
 
+    totals = {key: sum(values) for key, values in groups.items()}
+    means = {key: (total + repeat_totals.get(key, 0)) / len(groups[key]) for key, total in totals.items()}
     ordered = sorted(means.values())
-    for key, raw_mean in means.items():
+    for key, ranking_mean in means.items():
         count = len(groups[key])
         percentile = (
-            100 * (bisect_left(ordered, raw_mean) + bisect_right(ordered, raw_mean) - 1)
+            100 * (bisect_left(ordered, ranking_mean) + bisect_right(ordered, ranking_mean) - 1)
             / (2 * (len(ordered) - 1))
             if len(ordered) > 1 else 50
         )
         score = (count * percentile + SCORE_PRIOR_WEIGHT * 50) / (count + SCORE_PRIOR_WEIGHT)
         results[key] = {
             "score": score, "percentile": percentile,
-            "mean": raw_mean, "count": count,
+            "mean": totals[key] / count, "count": count,
         }
+        if dataset == "ns_senmon":
+            results[key]["repeat_bonus"] = repeat_totals[key] / count
     return results
 
 
@@ -831,7 +843,9 @@ def render_person(person, views):
     rating_details = " / ".join(
         f'{escape(label)}: 元評価 {rating["mean"]:.1f}'
         f'{" / 5" if label == "オキニラブ" else " / 100"}'
-        f'（{rating["count"]}件）、相対 {rating["score"]:.1f}'
+        f'（{rating["count"]}件）'
+        + (f'、リピート加点 +{rating["repeat_bonus"]:.1f}' if rating.get("repeat_bonus", 0) else "")
+        + f'、相対 {rating["score"]:.1f}'
         for label, rating in person["ratings"].items()
     )
     mention_count = len({
@@ -1034,7 +1048,7 @@ h1 {{ font-size: 1.5rem; }}
       <p>対象は data/ns_senmon_reports.jsonl、data/okinilove_reviews.jsonl、data/tokai_fuzoku_reports.jsonl です。既存docsの人物欄・評価・詳細をこのページに直接掲載しています。人物の詳細を開くとレビュー本文を読め、候補の根拠となったレビューには分類を表示し、該当箇所を強調しています。予約困難・完売・人気は重複することがあります。人物欄の集計にはこれらに言及しないレビューも含まれます。既存一覧にないデータも保存レコードから同じHTML形式で表示します。JSONは補足として残しています。否定文や「予約が取れなくなる前」などの将来の懸念は除外しました。</p>
       <p>3つのデータベースには元ページのHTMLソース自体は保存されていないため、表示するのは取得・保存済みのレコードデータです。これは保存済みレビューの文言検索結果であり、現在の出勤状況や予約可能性を確認したものではありません。記述時期・レビュアーの主観・本文が別の人物に言及している可能性があるため、各元記事で確認してください。人物の統合はプロフィールURLが一致する場合のみ行い、プロフィールURLのないレコードは個別に扱っています。</p>
       <p>生成日: {date.today().isoformat()}</p>
-      <p>スコアは候補以外も含む各DBの全保存データで計算します。同じ人物・記事URL（HTTP/HTTPS違いを含む）の評価は1件とします。NS専門・東海は総合点をDB内で順位化し、同点は平均順位、1人のみなら50とします。相対スコアは（評価件数 × 順位点 ＋ {SCORE_PRIOR_WEIGHT} × 50）÷（評価件数 ＋ {SCORE_PRIOR_WEIGHT}）です。オキニラブは人物ページのおすすめ順（補正平均星、同星なら判定可能レビューがある人を先にし、補正ネガ率、補正ポジ率、判定可能レビュー数）と同じ順で順位化し、同順位は平均順位、1人のみなら50とします。おすすめ順ですでに全体平均1件分を補正するため、オキニラブには追加の50点への縮小を行いません。複数DBの評価はDBごとに均等平均します。未評価DBは平均に含めず、全DB未評価なら末尾に表示します。表示中の人物欄とDB内の集計単位・対象範囲が異なる場合があります。</p>
+      <p>スコアは候補以外も含む各DBの全保存データで計算します。同じ人物・記事URL（HTTP/HTTPS違いを含む）の評価は1件とします。NS専門は総合点に「姫のリピート」の加点（初めて0点、2回目+1点、3回目+2点、4回以上+3点）を記事ごとに加えてから人物平均を取り、東海は総合点の人物平均を使います。NS専門・東海はDB内で順位化し、同点は平均順位、1人のみなら50とします。相対スコアは（評価件数 × 順位点 ＋ {SCORE_PRIOR_WEIGHT} × 50）÷（評価件数 ＋ {SCORE_PRIOR_WEIGHT}）です。元評価の表示には加点前の総合点を使います。オキニラブは人物ページのおすすめ順（補正平均星、同星なら判定可能レビューがある人を先にし、補正ネガ率、補正ポジ率、判定可能レビュー数）と同じ順で順位化し、同順位は平均順位、1人のみなら50とします。おすすめ順ですでに全体平均1件分を補正するため、オキニラブには追加の50点への縮小を行いません。複数DBの評価はDBごとに均等平均します。未評価DBは平均に含めず、全DB未評価なら末尾に表示します。表示中の人物欄とDB内の集計単位・対象範囲が異なる場合があります。</p>
     </aside>
     <script>
       const people = [...document.querySelectorAll(".person")];

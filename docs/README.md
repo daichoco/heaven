@@ -588,6 +588,10 @@ of popularity/sellout mentions. Scores use all saved records in each DB,
 including people outside the candidate list: NS/Tokai overall points and
 Okinilove stars. Records sharing a person key and article URL are counted once
 (HTTP/HTTPS variants are equivalent; review fragments remain distinct).
+For NS専門, each rated article gets an extra 0, 1, 2, or 3 points for
+`初めて`, `2回目`, `3回目`, or `4回以上` respectively before averaging.
+Missing or unknown visit counts add nothing. This also applies to the shared
+weekly ranking; displayed raw ratings and high-rating thresholds are unchanged.
 Each person's mean rating is converted to a 0–100 percentile within that DB,
 using average ranks for ties and 50 for a single rated person. NS/Tokai scores
 are shrunk toward 50 with one prior review: `(count * percentile + 50) / (count + 1)`.
