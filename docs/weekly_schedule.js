@@ -8,6 +8,7 @@
   const spSelect = document.getElementById("spFilter") || { value: "", addEventListener() {} };
   const daySelect = document.getElementById("daySelect");
   const search = document.getElementById("weeklySearch");
+  const clearSearch = document.getElementById("weeklySearchClear");
   const status = document.getElementById("weeklyLoadStatus");
   const retry = document.getElementById("weeklyRetry");
   const previous = document.getElementById("weeklyPrevious");
@@ -20,6 +21,7 @@
   let revision = 0;
   let openReview = null;
   let matched = [];
+  let renderedQuery = "";
   document.getElementById("fileNotice").hidden = !fileMode;
 
   function load(url) {
@@ -179,21 +181,24 @@
     if (value === "i-or-more") return cup >= "I";
     return false;
   }
-  function matches(person, days) {
+  function matches(person, days, terms) {
     return (!ageSelect.value || (ageSelect.value === "unknown" ? person.ages.length === 0 :
       person.ages.some(age => ageSelect.value === "under30" ? age < 30 : age >= 30))) &&
       cupMatches(person.cup, cupSelect?.value || "") &&
       (!spSelect.value || spMatches(person.sp || [], spSelect.value)) &&
       (typeof shopPriceMatches !== "function" || shopPriceMatches({dataset: {
         shopPrice: String(person.price), shopPriceStatus: person.priceStatus,
-      }})) && (!search.value.trim() || person.search.includes(search.value.trim().toLocaleLowerCase())) &&
+      }})) && terms.every(term => person.search.includes(term)) &&
       (select.value === "all" || days.some(day => person.working.includes(day)));
   }
   async function render(scroll = false) {
     const token = ++revision;
     closeReviews();
     const days = targets();
-    matched = index.people.filter(person => matches(person, days));
+    renderedQuery = search.value;
+    if (clearSearch) clearSearch.disabled = !renderedQuery;
+    const terms = renderedQuery.toLocaleLowerCase().match(/\S+/g) || [];
+    matched = index.people.filter(person => matches(person, days, terms));
     const pages = Math.max(1, Math.ceil(matched.length / index.pageSize));
     pageNumber = Math.min(pageNumber, pages - 1);
     const selection = matched.slice(pageNumber * index.pageSize, (pageNumber + 1) * index.pageSize);
@@ -256,11 +261,20 @@
     pageNumber = 0;
     render();
   }
+  function changeSearch(event) {
+    if (!event.isComposing && search.value !== renderedQuery) changeFilter();
+  }
   select.addEventListener("change", changeFilter);
   ageSelect.addEventListener("change", changeFilter);
   cupSelect?.addEventListener("change", changeFilter);
   spSelect.addEventListener("change", changeFilter);
-  search.addEventListener("input", changeFilter);
+  search.addEventListener("input", changeSearch);
+  search.addEventListener("compositionend", changeSearch);
+  clearSearch?.addEventListener("click", () => {
+    search.value = "";
+    search.focus();
+    changeFilter();
+  });
   document.addEventListener("shop-prices-change", changeFilter);
   daySelect.addEventListener("change", () => { select.value = "date"; changeFilter(); });
   previous.addEventListener("click", () => { pageNumber -= 1; render(true); });

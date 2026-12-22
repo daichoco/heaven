@@ -54,8 +54,14 @@
       </details>
     </section>
     <div class="sticky-toolbar" id="toolbar">
-      <label for="weeklySearch">名前・店舗・プロフィールURLで検索（全員対象）</label>
-      <input id="weeklySearch" type="search" autocomplete="off">
+      <div class="weekly-search" role="search">
+        <label for="weeklySearch">人物検索</label>
+        <div class="toolbar-row">
+          <input id="weeklySearch" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例：名前 店名" aria-describedby="weeklySearchHint">
+          <button id="weeklySearchClear" type="button" aria-label="検索欄をクリア" disabled>クリア</button>
+        </div>
+        <p id="weeklySearchHint" class="filter-count">名前・店舗・プロフィールURL（空白区切り・順不同）</p>
+      </div>
       <div class="day-picker"><label for="scheduleFilter">表示条件</label>
         <select id="scheduleFilter">
           <option value="working" selected>予定ありのみ（7日間）</option>
