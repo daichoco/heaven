@@ -11,14 +11,14 @@ from urllib.parse import urlparse
 
 import requests
 import pandas as pd
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString, Tag
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 SRC_DIR = ROOT_DIR / "src"
 if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
-from data_store import read_jsonl, write_jsonl_atomic
+from data_store import read_jsonl, read_jsonl_records, write_jsonl_atomic, write_jsonl_records_atomic
 from html_format import write_html
 from okinilove.shop_filters import is_chubby_shop
 
@@ -1252,27 +1252,41 @@ def extract_report_detail(session, article_url, article_soup=None):
     return _report_text_after(target.parent if fragment else target)
 
 
+def _append_report_text(node, parts):
+    if isinstance(node, Tag):
+        if node.name == "br":
+            parts.append("\n")
+            return
+        if node.name in {"script", "style"}:
+            return
+        block = node.name in {"div", "p", "blockquote", "li", "ul", "ol", "pre"}
+        if block and parts and not parts[-1].endswith("\n"):
+            parts.append("\n")
+        for child in node.children:
+            _append_report_text(child, parts)
+        if block and parts and not parts[-1].endswith("\n"):
+            parts.append("\n")
+    elif type(node) is NavigableString:
+        if node.strip() or ("\n" not in node and parts and not parts[-1].endswith("\n")):
+            parts.append(str(node))
+
+
 def _report_text_and_date(section):
     """レポート本文と、直後の `[公開日YYYY/MM/DD]` をISO日付で返す。"""
     for sibling in section.find_next_siblings():
+        if sibling.name == "h3":
+            break
         if sibling.name == "h4" and "レポート内容補足などあれば" in sibling.get_text():
             parts = []
-            published = ""
             for item in sibling.next_siblings:
-                if getattr(item, "name", None) == "h3":
+                if item.name in {"h3", "h4"}:
                     break
-                if getattr(item, "name", None) == "br":
-                    parts.append("\n")
-                    continue
-                text = item.get_text(" ", strip=True) if getattr(item, "name", None) else str(item).strip()
-                if not text:
-                    continue
-                match = PUBLICATION_RE.search(text)
-                if match:
-                    published = "-".join(match.groups())
-                    break
-                parts.append(text)
-            return "".join(parts).strip(), published
+                _append_report_text(item, parts)
+            text = "".join(parts)
+            match = PUBLICATION_RE.search(text)
+            if match:
+                return text[:match.start()].strip(), "-".join(match.groups())
+            return text.strip(), ""
     return "", ""
 
 
@@ -1397,6 +1411,28 @@ def backfill_published_date_from_cache():
     return updated
 
 
+def backfill_report_line_breaks_from_cache():
+    """本文が同じで改行だけ失われたレビューをキャッシュから復元する。"""
+    rows = read_jsonl_records(REVIEWS_JSONL_PATH)
+    details_by_url = {
+        _normalize_report_url(url): detail for url, detail in load_report_details().items()
+    }
+    updated = 0
+    for row in rows:
+        body = row.get("report_text")
+        if not isinstance(body, str) or not body.strip() or "\n" in body:
+            continue
+        detail = details_by_url.get(_normalize_report_url(row.get("report_url")), {})
+        cached = detail.get("report_text")
+        if isinstance(cached, str) and "\n" in cached and "".join(body.split()) == "".join(cached.split()):
+            row["report_text"] = cached
+            updated += 1
+    if updated:
+        write_jsonl_records_atomic(rows, REVIEWS_JSONL_PATH)
+    print(f"レポート本文の改行を復元: {updated}件")
+    return updated
+
+
 def parse_report_details(soup, fragment):
     fields = article_section_fields(soup, fragment)
     if fields is None:
@@ -1411,14 +1447,15 @@ def parse_report_details(soup, fragment):
         "",
     )
     anchor = soup.find(attrs={"name": fragment}) or soup.find(id=fragment)
+    body, published_date = _report_text_and_date(anchor.parent) if anchor else ("", "")
     return {
         "face": extract_face(looks),
         "style": extract_style(looks),
         "breast": extract_breast(looks),
         "private": extract_private(looks),
         "service": service,
-        "report_text": _report_text_after(anchor.parent) if anchor else "",
-        "published_date": _report_text_and_date(anchor.parent)[1] if anchor else "",
+        "report_text": body,
+        "published_date": published_date,
     }
 
 
@@ -1503,6 +1540,7 @@ def refresh_okinilove_data():
         backfill_report_details(report_urls)
         backfill_review_service_from_cache()
         backfill_published_date_from_cache()
+        backfill_report_line_breaks_from_cache()
         people_count = render_people_summary_file(RAW_HTML_PATH)
 
     print(
@@ -1596,6 +1634,7 @@ def refresh_shop_category_reviews(category):
         backfill_report_details(report_urls)
         backfill_review_service_from_cache()
         backfill_published_date_from_cache()
+        backfill_report_line_breaks_from_cache()
         people_count = render_people_summary_file(RAW_HTML_PATH)
 
     print(
