@@ -174,9 +174,9 @@
     const known = typeof cup === "string" && /^[A-Z]$/.test(cup);
     if (value === "unknown") return !known;
     if (!known) return false;
-    if (value === "c-or-less") return cup <= "C";
-    if (value === "d-to-g") return cup >= "D" && cup <= "G";
-    if (value === "h-or-more") return cup >= "H";
+    if (value === "d-or-less") return cup <= "D";
+    if (value === "e-to-h") return cup >= "E" && cup <= "H";
+    if (value === "i-or-more") return cup >= "I";
     return false;
   }
   function matches(person, days) {
