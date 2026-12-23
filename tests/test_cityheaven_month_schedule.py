@@ -20,6 +20,8 @@ class ScheduleDateTests(unittest.TestCase):
         html = render_index_html({date: [] for date in weekends})
         self.assertLess(html.index("12/27(日)"), html.index("1/2(土)"))
         self.assertNotIn("1/4(月)", html)
+        self.assertEqual(html.count("<h1>"), 1)
+        self.assertIn('<h2 class="calendar-title">土日出勤カレンダー</h2>', html)
 
     def test_same_year_order_and_leap_day(self):
         ordered, weekends = ordered_schedule_dates(

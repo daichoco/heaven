@@ -261,7 +261,7 @@ def render_index_html(weekend_map):
 :root {{ --page-pad: 20px; --bg: #f9f9f9; }}
 @media (prefers-color-scheme: dark) {{ :root {{ --bg: #15181b; }} }}
 body {{ font-family: sans-serif; max-width: 960px; line-height: 1.55; }}
-h1 {{ margin: 0 0 16px; font-size: 1.5rem; }}
+h1, .calendar-title {{ margin: 0 0 16px; font-size: 1.5rem; }}
 .page-header {{ margin-bottom: 20px; }}
 .page-header p {{ margin: 0; color: var(--muted); }}
 .report-links {{ margin-bottom: 28px; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-alt); }}
@@ -283,7 +283,7 @@ h1 {{ margin: 0 0 16px; font-size: 1.5rem; }}
 .reports a:hover {{ text-decoration: underline; }}
 @media (max-width: 600px) {{
     :root {{ --page-pad: 12px; }}
-    h1 {{ text-align: left; font-size: 1.25rem; margin-bottom: 18px; }}
+    h1, .calendar-title {{ text-align: left; font-size: 1.25rem; margin-bottom: 18px; }}
     .report-links {{ padding: 12px; }}
     .report-group {{ grid-template-columns: 1fr; gap: 4px; }}
     .calendar-grid {{ grid-template-columns: 1fr; gap: 10px; }}
@@ -306,7 +306,7 @@ h1 {{ margin: 0 0 16px; font-size: 1.5rem; }}
 </div>
 </section>
 
-<h1>土日出勤カレンダー</h1>
+<h2 class="calendar-title">土日出勤カレンダー</h2>
 <div class="calendar-grid">
 {day_cards}
 </div>
