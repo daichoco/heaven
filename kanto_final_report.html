@@ -89,6 +89,7 @@
                 const total = numericValue(article, "total");
                 const matches = ageMatches && article.dataset.search.includes(query)
                     && (typeof shopPriceMatches !== "function" || shopPriceMatches(entry))
+                    && (typeof reportLocationMatches !== "function" || reportLocationMatches(entry, article))
                     && (!shop || article.dataset.shop === shop)
                     && (!type || article.dataset.type === type)
                     && (!shopType || article.dataset.shopType === shopType)
