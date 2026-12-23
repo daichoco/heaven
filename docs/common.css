@@ -95,6 +95,53 @@ input, select, textarea { font-size: 16px; }
 .page-nav { margin: 0 0 8px; }
 .page-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; font-weight: 600; text-decoration: none; }
 
+/* 全レポート共通のドロワーメニュー */
+.report-menu-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: flex-end;
+  margin: calc(-1 * var(--page-pad)) calc(-1 * var(--page-pad)) 12px;
+  padding: 8px max(var(--page-pad), env(safe-area-inset-right)) 8px max(var(--page-pad), env(safe-area-inset-left));
+  background: var(--bg);
+}
+.report-menu-toggle, .report-menu-close {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.report-menu-toggle span { margin-right: 6px; }
+.report-menu-dialog {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(440px, 100%);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
+  overflow-y: auto;
+  border: 0;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: -8px 0 32px var(--shadow);
+}
+.report-menu-dialog::backdrop { background: rgb(0 0 0 / 45%); }
+.report-menu-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.report-menu-header h2 { margin: 0; font-size: 1.25rem; }
+.report-menu-close { background: var(--surface); color: var(--fg); }
+.report-menu-group { margin: 0 0 18px; }
+.report-menu-group h3 { margin: 0 0 8px; color: var(--muted); font-size: 0.9rem; }
+.report-menu-dialog nav a { display: flex; align-items: center; min-height: 44px; padding: 8px 10px; border-bottom: 1px solid var(--border-soft); text-decoration: none; }
+.report-menu-dialog nav a:hover { background: var(--surface-alt); text-decoration: underline; }
+.report-menu-dialog .report-menu-home { margin-top: 18px; border: 1px solid var(--border); border-radius: 6px; font-weight: 600; }
+
 /* 狭い画面では「開いた本文を閉じる」を「先頭へ」の左隣に並べ、本文との重なりを減らす */
 @media (max-width: 600px) {
   #closeOpen { right: calc(112px + env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); }
