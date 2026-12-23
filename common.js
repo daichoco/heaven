@@ -209,7 +209,8 @@
     if (!matchMedia("(max-width: 760px)").matches) return;
     if (document.getElementById("filterToggle")) return;
     const selector = "#shopPriceFilters, section.filters, .filter-group, label[for=personSearch], #personSearch, label.age-filter";
-    const targets = [...document.querySelectorAll(selector)];
+    const dateControls = document.querySelector('.filter-group input[name="dateMode"]')?.closest(".filter-group");
+    const targets = [...document.querySelectorAll(selector)].filter(node => node !== dateControls);
     const weekly = document.querySelector("#toolbar #weeklySearch")?.closest("#toolbar");
     if (weekly) targets.push(weekly);
     if (!targets.length) return;
