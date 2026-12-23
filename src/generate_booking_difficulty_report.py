@@ -930,6 +930,7 @@ def render_html(people, source_counts, views=None):
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="color-scheme" content="light dark">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="stylesheet" href="common.css">
     <script src="common.js" defer></script>
     <title>予約困難・完売・人気の人物候補</title>

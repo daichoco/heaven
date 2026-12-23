@@ -7,6 +7,7 @@
 HEAD_COMMON = (
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
     '<meta name="color-scheme" content="light dark">\n'
+    '<link rel="icon" type="image/svg+xml" href="favicon.svg">\n'
     '<link rel="stylesheet" href="common.css">\n'
     '<script src="common.js" defer></script>'
 )
