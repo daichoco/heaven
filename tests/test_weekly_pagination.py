@@ -100,6 +100,8 @@ class WeeklyPaginationTests(unittest.TestCase):
                 rows.update(json.loads(payload)["rows"])
         self.assertEqual(list(rows), [item["id"] for item in index])
         for i, item in enumerate(index):
+            self.assertEqual(item["shops"], self.people[i]["shops"])
+            self.assertEqual(item["profileUrl"], self.people[i]["profile_url"])
             row = BeautifulSoup(rows[item["id"]], "html.parser").tr
             payload = json.loads(self.assets[row["data-body-url"].split("/")[-1]])
             self.assertEqual(payload["id"], item["id"])
@@ -168,6 +170,36 @@ class WeeklyPaginationTests(unittest.TestCase):
                 page.select_option("#cupFilter", "unknown")
                 expect(page.locator("#dayCount")).to_contain_text("表示 115名")
                 page.select_option("#cupFilter", "")
+                expect(page.locator("#dayCount")).to_contain_text("表示 125名")
+            finally:
+                browser.close()
+
+    def test_drawer_filters_all_pages_by_region_price_and_shop(self):
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch()
+            try:
+                page = browser.new_page()
+                page.clock.install(time=self.now)
+                page.goto(self.url)
+                page.get_by_role("button", name="レポートメニュー").click()
+                page.select_option("#report-region", "aichi")
+                page.select_option("#report-price", "unknown")
+                page.select_option("#report-shop", "Shop1")
+                expect(page.locator("#dayCount")).to_contain_text("表示 42名")
+                self.assertEqual(page.locator("#report-shop").input_value(), "Shop1")
+                self.assertTrue(page.locator('#report-price option[value="1"]').is_disabled())
+                matches = page.evaluate("""() => {
+                    const select = document.querySelector('#report-price');
+                    document.querySelector('#report-shop').value = '';
+                    return [9999, 10000, 19999, 20000, 29999, 30000, null].map(price => {
+                        select.value = '1';
+                        return reportLocationMatches({locationData: {
+                            shops: ['Shop1'], region: 'aichi', price,
+                        }});
+                    });
+                }""")
+                self.assertEqual(matches, [False, True, True, False, False, False, False])
+                page.get_by_role("button", name="地域・価格帯・店舗を解除").click()
                 expect(page.locator("#dayCount")).to_contain_text("表示 125名")
             finally:
                 browser.close()

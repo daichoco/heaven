@@ -443,6 +443,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
                 const total = numericValue(article, "total");
                 const matches = AGE_FILTER_ARTICLEarticle.dataset.search.includes(query)
                     && (typeof shopPriceMatches !== "function" || shopPriceMatches(entry))
+                    && (typeof reportLocationMatches !== "function" || reportLocationMatches(entry, article))
                     && (!shop || article.dataset.shop === shop)
                     && (!type || article.dataset.type === type)
                     && (!shopType || article.dataset.shopType === shopType)GROUP_FILTER_ARTICLE

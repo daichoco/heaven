@@ -1021,7 +1021,7 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
         )
         listing_index.append({
             "id": person_id, "working": working_days, "ages": ages, "sp": sp_flags(person),
-            "cup": cup,
+            "cup": cup, "shops": person["shops"], "profileUrl": profile_url,
             "price": price_amount, "priceStatus": price_entry.get("status", "not_fetched"),
             "search": " ".join(
                 person["names"] + person["shops"] + [person["profile_url"], profile_url]
