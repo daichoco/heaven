@@ -189,6 +189,9 @@
       (!spSelect.value || spMatches(person.sp || [], spSelect.value)) &&
       (typeof shopPriceMatches !== "function" || shopPriceMatches({dataset: {
         shopPrice: String(person.price), shopPriceStatus: person.priceStatus,
+      }, locationData: {
+        shops: person.shops || [], region: window.reportProfileRegion?.(person.profileUrl) || "unknown",
+        price: person.priceStatus === "ok" && Number(person.price) > 0 ? Number(person.price) : null,
       }})) && terms.every(term => person.search.includes(term)) &&
       (select.value === "all" || days.some(day => person.working.includes(day)));
   }
