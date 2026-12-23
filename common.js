@@ -15,6 +15,71 @@
     document.body.prepend(skipLink);
   }
 
+  const menuBar = document.createElement("div");
+  menuBar.className = "report-menu-bar";
+  menuBar.innerHTML = `
+    <button class="report-menu-toggle" type="button" aria-haspopup="dialog"
+      aria-controls="report-menu-dialog" aria-expanded="false">
+      <span aria-hidden="true">☰</span> レポートメニュー
+    </button>
+  `;
+  const menuButton = menuBar.querySelector("button");
+  const menuDialog = document.createElement("dialog");
+  menuDialog.className = "report-menu-dialog";
+  menuDialog.id = "report-menu-dialog";
+  menuDialog.setAttribute("aria-labelledby", "report-menu-title");
+  menuDialog.innerHTML = `
+    <div class="report-menu-header">
+      <h2 id="report-menu-title">レポートメニュー</h2>
+      <button class="report-menu-close" type="button" aria-label="メニューを閉じる">閉じる</button>
+    </div>
+    <nav aria-label="レポート">
+      <section class="report-menu-group">
+        <h3>出勤カレンダー</h3>
+        <a href="weekly_schedule_okinilove.html">オキニラブ・7日間出勤カレンダー</a>
+        <a href="weekly_schedule_tokai_ns.html">東海風俗・NS専門・7日間出勤カレンダー</a>
+        <a href="calendar_report.html">カレンダー形式レポート</a>
+      </section>
+      <section class="report-menu-group">
+        <h3>サイト別レポート</h3>
+        <a href="tokai_final_report.html">東海風俗レポート</a>
+        <a href="kanto_final_report.html">関東風俗レポート</a>
+        <a href="ns_senmon_report.html">NS専門レポート</a>
+        <a href="okinilove_remove_unknown.html">オキニラブレポート</a>
+      </section>
+      <section class="report-menu-group">
+        <h3>分析</h3>
+        <a href="reservation_difficulty.html">予約困難な人物</a>
+      </section>
+      <a class="report-menu-home" href="index.html">レポート一覧・ホーム</a>
+    </nav>
+  `;
+  const closeMenuButton = menuDialog.querySelector(".report-menu-close");
+  menuButton.addEventListener("click", () => {
+    menuButton.setAttribute("aria-expanded", "true");
+    menuDialog.showModal();
+  });
+  closeMenuButton.addEventListener("click", () => menuDialog.close());
+  menuDialog.addEventListener("click", event => {
+    const bounds = menuDialog.getBoundingClientRect();
+    if (
+      event.target === menuDialog &&
+      (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom)
+    ) {
+      menuDialog.close();
+    }
+  });
+  menuDialog.addEventListener("close", () => {
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.focus();
+  });
+  menuDialog.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => menuDialog.close());
+  });
+  document.body.insertBefore(menuBar, document.querySelector("main"));
+  document.body.append(menuDialog);
+
   document.querySelectorAll('input[type="search"]').forEach(search => {
     search.addEventListener("keydown", event => {
       if (event.key !== "Escape" || !search.value) return;
