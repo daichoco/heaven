@@ -612,12 +612,56 @@ def _face_tokens(text):
     return [token for token in re.split(r"[\s　]+", text or "") if token and "■" not in token]
 
 
+EXTERNAL_SOURCES = (("NS専門", "ns"), ("東海風俗", "tokai"))
+
+
+def _article_key(url):
+    parsed = urlparse(url or "")
+    return parsed.netloc.casefold(), parsed.path, parsed.query, parsed.fragment
+
+
+def load_external_ratings():
+    """NS専門・東海風俗の相対スコアを、CityHeavenプロフィールとオキニラブ記事から引けるようにする。"""
+    from generate_weekly_schedule_report import load_ranking
+
+    people, _ = load_ranking()
+    by_profile, by_article = {}, {}
+    for person in people:
+        profile = person["profile_url"]
+        if not profile:
+            continue
+        ratings = {label: person["ratings"][label] for label, _ in EXTERNAL_SOURCES if label in person["ratings"]}
+        if ratings:
+            by_profile[profile] = ratings
+        for report in person["reports"]:
+            if report["database"] == "オキニラブ" and report["source"]:
+                by_article.setdefault(_article_key(report["source"]), set()).add(profile)
+    return {"by_profile": by_profile, "by_article": by_article}
+
+
+def _external_ratings_for(person, external):
+    """人物を一意なCityHeavenプロフィールに解決できた場合だけ、他サイトの評価を返す（片側結合）。"""
+    if not external:
+        return {}
+    from generate_weekly_schedule_report import cityheaven_profile_url
+
+    profiles = set()
+    for report in person["reports"]:
+        profiles |= external["by_article"].get(_article_key(report["url"].replace("http://", "https://", 1)), set())
+    if direct := cityheaven_profile_url(person["profile_url"]):
+        profiles.add(direct)
+    return external["by_profile"].get(next(iter(profiles)), {}) if len(profiles) == 1 else {}
+
+
 def build_people_summary_html(source_html, profile_images=None):
     return build_people_summary(source_html, profile_images)[0]
 
 
-def build_people_summary(source_html, profile_images=None, fetch_missing_industries=True):
-    """人物別ページ (BeautifulSoup) と、レビュー本文 JSON の文字列を返す。"""
+def build_people_summary(source_html, profile_images=None, fetch_missing_industries=True, external_ratings=None):
+    """人物別ページ (BeautifulSoup) と、レビュー本文 JSON の文字列を返す。
+
+    external_ratings は load_external_ratings() の結果。省略時は他サイト評価を結合しない。
+    """
     source_soup = BeautifulSoup(source_html, "html.parser")
     review_bodies = []
     people = list(_person_groups(_extract_rows(source_soup)))
@@ -757,6 +801,18 @@ def build_people_summary(source_html, profile_images=None, fetch_missing_industr
         )
         data_gaps = "|".join(gap_counts)
         data_faces = "|".join(face_counts)
+        external = _external_ratings_for(person, external_ratings)
+        external_attrs = "".join(
+            f' data-ext-{key}="{external[label]["score"]:.2f}"'
+            for label, key in EXTERNAL_SOURCES if label in external
+        )
+        external_html = "".join(
+            f"<span class='age ext-rating'>{label} {external[label]['mean']:.0f}/100（{external[label]['count']}件）"
+            f"・相対{external[label]['score']:.0f}</span>"
+            for label, _ in EXTERNAL_SOURCES if label in external
+        )
+        if external_html:
+            external_html = f"<span class='age combined-score'></span>{external_html}"
         rows_html.append(
             f'<tr class="person-row" data-shop="{html.escape(person["shop"], quote=True)}" '
             f'data-search="{html.escape(search_text, quote=True)}" '
@@ -767,10 +823,10 @@ def build_people_summary(source_html, profile_images=None, fetch_missing_industr
             f'data-neg="{neg_ratio if neg_ratio is not None else 2:.4f}" '
             f'data-posn="{pos_total}" data-rated="{rated_count}" '
             f'data-negn="{neg_total}" data-vals="{value_total}" data-reports="{len(person["reports"])}" '
-            f'data-latest="{latest_entry}" '
+            f'data-latest="{latest_entry}"{external_attrs} '
             f'data-average="{average if average is not None else 0:.3f}">'
             f"<td>{html.escape(person['shop'])}</td><td>{profile_link}{age_html}</td>"
-            f"<td class='average-cell'><strong>{average_text}</strong></td>"
+            f"<td class='average-cell'><strong>{average_text}</strong>{external_html}</td>"
             f"<td class='tally-cell'><div><span class='review-label'>顔</span>{chips(face_counts, 'face') or '-'}</div>"
             f"<div><span class='review-label'>ギャップ</span>{chips(gap_counts, 'gap') or '-'}</div>{neg_html}</td>"
             f"<td>{rated_count} / {len(person['reports'])} <span class='toggle'>▼</span></td></tr>"
@@ -908,11 +964,12 @@ thead {{ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; 
 <label class="filter-field"><span>評価数</span><select id="reports"><option value="0">指定なし</option><option value="2">2件以上</option><option value="3">3件以上</option><option value="5">5件以上</option></select></label>
 <label class="filter-field"><span>年齢</span><select id="age" aria-label="年齢区分"><option value="">指定なし</option><option value="under30">30歳未満</option><option value="30plus">30歳以上</option><option value="unknown">年齢不明</option></select></label>
 <label class="filter-field"><span>SPサービス</span><select id="service-type"><option value="">指定なし</option><option value="sp">SPあり</option><option value="super-sp">超SPあり</option><option value="either">SPまたは超SPあり</option><option value="sp-clean">SPあり（追銭の記載なし）</option><option value="super-sp-clean">超SPあり（追銭の記載なし）</option><option value="either-clean">SPまたは超SPあり（追銭の記載なし）</option></select></label>
-<label class="filter-field"><span>並び順</span><select id="sort"><option value="score">おすすめ順</option><option value="pos">ポジ含有率が高い順</option><option value="neg">ネガ含有率が低い順</option><option value="average">平均星が高い順</option><option value="count">判定可能レビュー数が多い順</option><option value="latest">新着順</option></select></label></div>
+<label class="filter-field"><span>並び順</span><select id="sort"><option value="combined">総合おすすめ順（NS専門・東海風俗も加味）</option><option value="score">オキニラブのみのおすすめ順</option><option value="pos">ポジ含有率が高い順</option><option value="neg">ネガ含有率が低い順</option><option value="average">平均星が高い順</option><option value="count">判定可能レビュー数が多い順</option><option value="latest">新着順</option></select></label></div>
 </div>
 <div class="filter-footer"><p class="result-count" aria-live="polite">表示 <strong id="visible-count">{len(people)}</strong> / {len(people)} 人</p><label class="chubby-toggle"><input id="include-chubby" type="checkbox">ぽっちゃり系店舗も表示</label><button class="reset-filters" id="reset-filters" type="button">条件をクリア</button></div>
 </section>
-<p class="age">ポジ・ネガ含有率は顔・写真との差・スタイル・サービスをレビュー単位で集計します。おすすめ順は補正平均星（小数1桁）が高い順 →（星同点なら）判定可能レビューがある人 → 補正ネガ率が低い順 → 補正ポジ率が高い順 → 判定可能レビュー数が多い順です。星・率は全体平均1件分で補正します。判定不能・未分類のみのレビューは率の集計対象外です。</p>
+<p class="age">ポジ・ネガ含有率は顔・写真との差・スタイル・サービスをレビュー単位で集計します。オキニラブのみのおすすめ順は補正平均星（小数1桁）が高い順 →（星同点なら）判定可能レビューがある人 → 補正ネガ率が低い順 → 補正ポジ率が高い順 → 判定可能レビュー数が多い順です。星・率は全体平均1件分で補正します。判定不能・未分類のみのレビューは率の集計対象外です。</p>
+<p class="age">総合おすすめ順は、オキニラブのみのおすすめ順を0〜100の相対位置にした値と、同じCityHeavenプロフィールに一意に結び付いたNS専門・東海風俗の相対スコア（週間カレンダーと同じ値）の平均が高い順です。他サイトの評価がない人はオキニラブの相対位置だけで比べます。</p>
 <div class="table-wrap"><table id="reviews"><thead><tr><th>店舗</th><th>女の子</th><th>平均評価</th><th>顔 / ギャップ集計</th><th>評価数</th></tr></thead><tbody>{''.join(rows_html)}</tbody></table>
 <p id="empty" class="empty" hidden>該当する人はいません</p></div>
 <script>
@@ -930,20 +987,38 @@ const correctedRate=(r,key,baseline)=>(Number(r.dataset[key])+baseline)/(count(r
 const rate=(r,key)=>Number(r.dataset[key])/count(r);
 const evidenceTie=(a,b)=>count(b)-count(a)||stars(b)-stars(a);
 const reportsFilter=document.getElementById('reports');reportsFilter.addEventListener('change',applyFilters);ageFilter.addEventListener('change',applyFilters);industryFilter.addEventListener('change',applyFilters);
+function okiniCompare(a,b) {{
+  const missing=Number(rated(a)===0)-Number(rated(b)===0);
+  if(missing)return missing;
+  const starDifference=correctedStar(b)-correctedStar(a);
+  if(starDifference)return starDifference;
+  const missingEvaluation=Number(count(a)===0)-Number(count(b)===0);
+  if(missingEvaluation)return missingEvaluation;
+  return correctedRate(a,'negn',priorNeg)-correctedRate(b,'negn',priorNeg)
+    ||correctedRate(b,'posn',priorPos)-correctedRate(a,'posn',priorPos)
+    ||count(b)-count(a);
+}}
+const okiniPercentile=new Map();
+{{
+  const ranked=originalPairs.map(p=>p[0]).filter(r=>rated(r)>0).sort(okiniCompare);
+  for(let start=0;start<ranked.length;) {{
+    let end=start;
+    while(end+1<ranked.length&&okiniCompare(ranked[start],ranked[end+1])===0)end++;
+    const position=(start+end)/2;
+    for(let i=start;i<=end;i++)okiniPercentile.set(ranked[i],ranked.length>1?100*(ranked.length-1-position)/(ranked.length-1):50);
+    start=end+1;
+  }}
+}}
+const combinedScore=r=>{{
+  const parts=[okiniPercentile.get(r),r.dataset.extNs,r.dataset.extTokai].filter(v=>v!==undefined).map(Number);
+  return parts.length?parts.reduce((s,v)=>s+v,0)/parts.length:-1;
+}};
+originalPairs.forEach(([r])=>{{const target=r.querySelector?.('.combined-score');if(target)target.textContent=`総合 ${{combinedScore(r).toFixed(0)}} / 100`;}});
 function applySort() {{
   const mode=sortSelect.value, pairs=originalPairs.slice();
   pairs.sort(([a],[b])=>{{
-    if(mode==='score') {{
-      const missing=Number(rated(a)===0)-Number(rated(b)===0);
-      if(missing)return missing;
-      const starDifference=correctedStar(b)-correctedStar(a);
-      if(starDifference)return starDifference;
-      const missingEvaluation=Number(count(a)===0)-Number(count(b)===0);
-      if(missingEvaluation)return missingEvaluation;
-      return correctedRate(a,'negn',priorNeg)-correctedRate(b,'negn',priorNeg)
-        ||correctedRate(b,'posn',priorPos)-correctedRate(a,'posn',priorPos)
-        ||count(b)-count(a);
-    }}
+    if(mode==='combined')return combinedScore(b)-combinedScore(a)||okiniCompare(a,b);
+    if(mode==='score')return okiniCompare(a,b);
     if(['pos','neg'].includes(mode)) {{
       const missing=Number(count(a)===0)-Number(count(b)===0);
       if(missing)return missing;
@@ -1007,6 +1082,7 @@ def render_people_summary_file(
     profile_images=None,
     fetch_missing_images=True,
     fetch_missing_industries=True,
+    external_ratings=None,
 ):
     path = Path(path)
     raw_html = path.read_text(encoding="utf-8")
@@ -1016,10 +1092,13 @@ def render_people_summary_file(
         profile_images = _fetch_profile_images(people)
     elif fetch_missing_images:
         profile_images = {**_fetch_profile_images(people), **profile_images}
+    if external_ratings is None:
+        external_ratings = load_external_ratings()
     page, bodies_json = build_people_summary(
         raw_html,
         profile_images,
         fetch_missing_industries=fetch_missing_industries,
+        external_ratings=external_ratings,
     )
     (path.parent / REVIEW_BODIES_NAME).write_text(bodies_json, encoding="utf-8")
     write_html(path, str(page))

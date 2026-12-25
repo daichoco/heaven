@@ -125,7 +125,8 @@ class GeneratedHtmlFormatTests(unittest.TestCase):
             path = Path(directory) / "okinilove_remove_unknown.html"
             path.write_text("<html><body><table><tbody></tbody></table></body></html>", encoding="utf-8")
             count = render_people_summary_file(
-                path, profile_images={}, fetch_missing_images=False, fetch_missing_industries=False
+                path, profile_images={}, fetch_missing_images=False, fetch_missing_industries=False,
+                external_ratings={},
             )
             self.assertEqual(count, 0)
             self.assert_formatted(path)

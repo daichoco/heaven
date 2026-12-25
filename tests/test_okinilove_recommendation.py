@@ -15,6 +15,7 @@ from okinilove.render_people_summary import (
     NEGATIVE,
     NEUTRAL,
     POSITIVE,
+    _article_key,
     _tone,
     build_people_summary,
 )
@@ -254,6 +255,44 @@ class RecommendationTests(unittest.TestCase):
                 self.assertEqual(result["order"], order)
                 self.assertEqual(result["order"], result["oldOrder"])
             self.run_scripts(data, check, mode=mode)
+
+    def test_combined_order_uses_other_sites_only_when_present(self):
+        # Like ラブミサイル なの: high Okinilove stars, but bottom NS/Tokai scores.
+        data = [
+            person(5, 2, posn=2, extNs="1", extTokai="1"),
+            person(4.5, 2, posn=2),
+            person(4, 2, posn=2),
+        ]
+        self.run_scripts(data, lambda r: self.assertEqual(r["order"], [0, 1, 2]), mode="score")
+        self.run_scripts(data, lambda r: self.assertEqual(r["order"], [1, 0, 2]), mode="combined")
+        # Without other-site data the combined order equals the Okinilove-only order.
+        plain = [person(4, 2), person(5, 1), person(3, 4, negn=1)]
+        self.run_scripts(plain, lambda r: self.assertEqual(r["order"], [1, 0, 2]), mode="combined")
+
+    def test_external_ratings_join_only_unambiguous_profiles(self):
+        profile = "https://www.cityheaven.net/gifu/A2101/A210101/shop/girlid-1/"
+        other = "https://www.cityheaven.net/gifu/A2101/A210101/shop/girlid-2/"
+        external = {
+            "by_profile": {profile: {"NS専門": {"score": 10.0, "mean": 50.0, "count": 1}}},
+            "by_article": {
+                _article_key("https://okinilove.com/blog-entry-1.html"): {profile},
+                _article_key("https://okinilove.com/blog-entry-2.html"): {other},
+            },
+        }
+        source = '<table id="girlsTable"><tbody>' + "".join(
+            f'<tr><td>店舗</td><td><a href="http://okinilove.com/blog-entry-{number}.html">記事</a></td>'
+            f'<td><a href="https://example.invalid/{name}">{name}</a></td><td></td><td>★★★★☆</td></tr>'
+            for number, name in ((1, "一致"), (1, "曖昧"), (2, "曖昧"))
+        ) + '</tbody></table>'
+        with patch("requests.get", side_effect=AssertionError("Unexpected network request")):
+            page, _ = build_people_summary(
+                source, {}, fetch_missing_industries=False, external_ratings=external
+            )
+        rows = {row.select_one("td:nth-of-type(2)").get_text(strip=True): row for row in page.select(".person-row")}
+        self.assertEqual(rows["一致"].get("data-ext-ns"), "10.00")
+        self.assertIn("NS専門 50/100（1件）・相対10", rows["一致"].get_text())
+        self.assertIsNone(rows["曖昧"].get("data-ext-ns"))
+        self.assertEqual(page.select_one("#sort option")["value"], "combined")
 
     def test_filters_do_not_change_global_baseline(self):
         data = [person(5, 1, posn=1), person(3, 9, posn=3, negn=4, chubby="true")]
