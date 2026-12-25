@@ -182,24 +182,23 @@ class WeeklyPaginationTests(unittest.TestCase):
                 page.clock.install(time=self.now)
                 page.goto(self.url)
                 page.get_by_role("button", name="レポートメニュー").click()
-                page.select_option("#report-region", "aichi")
-                page.select_option("#report-price", "unknown")
-                page.select_option("#report-shop", "Shop1")
+                tree = page.locator("#report-location-tree")
+                aichi = tree.get_by_text("愛知県", exact=True).locator("..")
+                aichi.locator(":scope > summary").click()
+                aichi.get_by_text("料金不明", exact=True).click()
+                expect(page.locator("#dayCount")).to_contain_text("表示 125名")
+                tree.get_by_role("button", name="Shop1", exact=True).click()
                 expect(page.locator("#dayCount")).to_contain_text("表示 42名")
-                self.assertEqual(page.locator("#report-shop").input_value(), "Shop1")
-                self.assertTrue(page.locator('#report-price option[value="1"]').is_disabled())
                 matches = page.evaluate("""() => {
-                    const select = document.querySelector('#report-price');
-                    document.querySelector('#report-shop').value = '';
                     return [9999, 10000, 19999, 20000, 29999, 30000, null].map(price => {
-                        select.value = '1';
                         return reportLocationMatches({locationData: {
                             shops: ['Shop1'], region: 'aichi', price,
                         }});
                     });
                 }""")
-                self.assertEqual(matches, [False, True, True, False, False, False, False])
-                page.get_by_role("button", name="地域・価格帯・店舗を解除").click()
+                self.assertEqual(matches, [True, True, True, True, True, True, True])
+                page.get_by_role("button", name="レポートメニュー").click()
+                page.get_by_role("button", name="店舗の絞り込みを解除").click()
                 expect(page.locator("#dayCount")).to_contain_text("表示 125名")
             finally:
                 browser.close()

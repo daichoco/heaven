@@ -139,8 +139,11 @@ input, select, textarea { font-size: 16px; }
 .report-location-filters { display: grid; gap: 10px; margin-bottom: 24px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
 .report-location-filters[hidden] { display: none; }
 .report-location-filters h3, .report-location-filters p { margin: 0; }
-.report-location-filters label { display: grid; gap: 4px; font-weight: 600; }
-.report-location-filters select { width: 100%; min-height: 44px; padding: 6px 8px; border: 1px solid var(--input-border); border-radius: 4px; background: var(--input-bg); color: var(--fg); }
+.report-location-filters details { margin: 0; }
+.report-location-filters summary { min-height: 44px; padding: 12px 8px; border-bottom: 1px solid var(--border-soft); cursor: pointer; font-weight: 600; }
+.report-location-filters details details { margin-left: 16px; }
+.report-location-filters details button { display: block; width: calc(100% - 16px); margin-left: 16px; text-align: left; }
+.report-location-filters details button[aria-pressed="true"] { border-color: var(--accent); font-weight: 700; }
 .report-location-filters button { min-height: 44px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface-alt); color: var(--fg); cursor: pointer; }
 .report-location-filters p { color: var(--muted); font-size: 0.85rem; }
 .calendar-grid .member[hidden] { display: none; }
