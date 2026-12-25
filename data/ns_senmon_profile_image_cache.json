@@ -116,6 +116,15 @@
   "shop_kind": "ソープ(高級/金津園)",
   "price_class": "高級"
  },
+ "https://www.cityheaven.net/gifu/A2101/A210101/candy/girlid-40289063/": {
+  "checked_at": "2026-12-25T00:27:33.298683+00:00",
+  "status": "ok",
+  "image_url": "https://img2.cityheaven.net/img/girls/t/candy/la_grpb0040289063_0000000000pc.jpg?cache02=1784976603&imgopt=y",
+  "shop_checked": true,
+  "resolved_profile_url": "https://www.cityheaven.net/gifu/A2101/A210101/candy/girlid-40289063/",
+  "shop_kind": "ソープ(大衆/金津園)",
+  "price_class": "大衆"
+ },
  "https://www.cityheaven.net/gifu/A2101/A210101/candy/girlid-59000180/": {
   "checked_at": "2026-12-03T00:23:48.665472+00:00",
   "status": "ok",
@@ -629,7 +638,7 @@
   "price_class": "大衆"
  },
  "https://www.cityheaven.net/gifu/A2101/A210101/lovetiffany/girlid-59230507/": {
-  "checked_at": "2026-12-18T00:27:15.337361+00:00",
+  "checked_at": "2026-12-25T00:27:33.298683+00:00",
   "status": "error",
   "image_url": "",
   "error": "別ページに転送されました（認証・掲載状況を確認）",
