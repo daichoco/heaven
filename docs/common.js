@@ -163,16 +163,18 @@
     };
   }
 
-  function priceBand(amount) {
-    if (amount == null) return "unknown";
-    return priceBands.find(({ceiling}) => amount <= ceiling)?.key || "over30000";
+  function priceBandsFor(amount) {
+    if (amount == null) return ["unknown"];
+    const matches = priceBands.filter(({key, ceiling}) =>
+      key === "over30000" ? amount > 30000 : amount <= ceiling).map(({key}) => key);
+    return matches;
   }
 
   function locationMatches(record) {
     if (!selectedLocation) return true;
     if (selectedLocation.shop === null) {
       return record.shops.length === 0 && selectedLocation.region === record.region &&
-        selectedLocation.price === priceBand(record.price);
+        priceBandsFor(record.price).includes(selectedLocation.price);
     }
     if (!record.shops.includes(selectedLocation.shop)) return false;
     if (record.shopKey && selectedLocation.keys.has(record.shopKey)) return true;
@@ -219,9 +221,11 @@
     locationRecords.forEach(record => {
       if (!groups.has(record.region)) groups.set(record.region, new Map());
       const prices = groups.get(record.region);
-      const band = priceBand(record.price);
-      if (!prices.has(band)) prices.set(band, new Set());
-      (record.shops.length ? record.shops : [null]).forEach(shop => prices.get(band).add(shop));
+      const bands = priceBandsFor(record.price);
+      (record.shops.length ? record.shops : [null]).forEach(shop => bands.forEach(band => {
+        if (!prices.has(band)) prices.set(band, new Set());
+        prices.get(band).add(shop);
+      }));
     });
     const regions = [...groups.keys()].sort((a, b) =>
       a === "unknown" ? 1 : b === "unknown" ? -1 : prefectures[a].localeCompare(prefectures[b], "ja"));
@@ -248,7 +252,8 @@
           button.setAttribute("aria-pressed", "false");
           button.addEventListener("click", () => {
             const sameName = locationRecords.filter(record => record.shops.includes(shop));
-            const candidates = sameName.filter(record => record.region === region && priceBand(record.price) === price);
+            const candidates = sameName.filter(record =>
+              record.region === region && priceBandsFor(record.price).includes(price));
             const keys = new Set(candidates.map(record => record.shopKey).filter(Boolean));
             const allKeys = new Set(sameName.map(record => record.shopKey).filter(Boolean));
             const knownRegions = new Set(sameName.map(record => record.region).filter(value => value !== "unknown"));
