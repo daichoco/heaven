@@ -34,20 +34,10 @@
       <button class="report-menu-close" type="button" aria-label="メニューを閉じる">閉じる</button>
     </div>
     <section class="report-location-filters" aria-labelledby="report-location-title">
-      <h3 id="report-location-title">表示中のレポートを絞り込む</h3>
-      <label>地域 <select id="report-region"><option value="">すべての地域</option></select></label>
-      <label>価格帯（60分換算）
-        <select id="report-price">
-          <option value="">すべての価格帯</option>
-          <option value="0">1万円未満</option>
-          <option value="1">1万円以上2万円未満</option>
-          <option value="2">2万円以上3万円未満</option>
-          <option value="3">3万円以上</option>
-          <option value="unknown">料金不明</option>
-        </select>
-      </label>
-      <label>店舗 <select id="report-shop"><option value="">すべての店舗</option></select></label>
-      <button type="button" id="report-location-reset">地域・価格帯・店舗を解除</button>
+      <h3 id="report-location-title">地域 → 価格帯 → 店舗</h3>
+      <p id="report-location-current" role="status">店舗の絞り込みなし</p>
+      <div id="report-location-tree"></div>
+      <button type="button" id="report-location-reset">店舗の絞り込みを解除</button>
       <p>地域はプロフィールURL、料金は保存済みの60分換算額を使用します。</p>
     </section>
     <nav aria-label="レポート">
@@ -109,9 +99,23 @@
     ehime: "愛媛県", kochi: "高知県", fukuoka: "福岡県", saga: "佐賀県", nagasaki: "長崎県",
     kumamoto: "熊本県", oita: "大分県", miyazaki: "宮崎県", kagoshima: "鹿児島県", okinawa: "沖縄県",
   };
-  const regionSelect = menuDialog.querySelector("#report-region");
-  const priceSelect = menuDialog.querySelector("#report-price");
-  const shopSelect = menuDialog.querySelector("#report-shop");
+  const tree = menuDialog.querySelector("#report-location-tree");
+  const currentLocation = menuDialog.querySelector("#report-location-current");
+  const resetLocation = menuDialog.querySelector("#report-location-reset");
+  const priceBands = [
+    {key: "max10000", ceiling: 10000, label: "1万円以下"},
+    {key: "max12000", ceiling: 12000, label: "1.2万円以下"},
+    {key: "max15000", ceiling: 15000, label: "1.5万円以下"},
+    {key: "max20000", ceiling: 20000, label: "2万円以下"},
+    {key: "max25000", ceiling: 25000, label: "2.5万円以下"},
+    {key: "max30000", ceiling: 30000, label: "3万円以下"},
+    {key: "over30000", ceiling: Infinity, label: "3万円超"},
+  ];
+  const priceLabels = {
+    ...Object.fromEntries(priceBands.map(({key, label}) => [key, label])),
+    unknown: "料金不明",
+  };
+  let selectedLocation = null;
 
   function profileRegion(value) {
     try {
@@ -119,13 +123,25 @@
       if (!/^(?:www\.)?cityheaven\.net$/i.test(url.hostname) || !/\/girlid-\d+/i.test(url.pathname)) {
         return "unknown";
       }
-      window.reportProfileRegion = profileRegion;
       const region = url.pathname.split("/")[1].toLowerCase();
       return prefectures[region] ? region : "unknown";
     } catch {
       return "unknown";
     }
   }
+  window.reportProfileRegion = profileRegion;
+
+  function profileShopKey(value) {
+    try {
+      const url = new URL(value);
+      if (!/^(?:www\.)?cityheaven\.net$/i.test(url.hostname)) return "";
+      const match = url.pathname.match(/^\/([a-z]+\/a\d+\/a\d+\/[^/]+)\/girlid-\d+(?:\/|$)/i);
+      return match ? match[1].toLowerCase() : "";
+    } catch {
+      return "";
+    }
+  }
+  window.reportProfileShopKey = profileShopKey;
 
   function locationRecord(row, article) {
     if (row.locationData) return row.locationData;
@@ -142,19 +158,27 @@
     const raw = row.dataset.shopPrice;
     const amount = raw ? Number(raw) : NaN;
     return {
-      shops, region: profileRegion(link?.href),
+      shops, region: profileRegion(link?.href), shopKey: profileShopKey(link?.href),
       price: row.dataset.shopPriceStatus === "ok" && Number.isFinite(amount) && amount > 0 ? amount : null,
     };
   }
 
   function priceBand(amount) {
-    return amount == null ? "unknown" : String(Math.min(3, Math.floor(amount / 10000)));
+    if (amount == null) return "unknown";
+    return priceBands.find(({ceiling}) => amount <= ceiling)?.key || "over30000";
   }
 
   function locationMatches(record) {
-    return (!regionSelect.value || regionSelect.value === record.region) &&
-      (!priceSelect.value || priceSelect.value === priceBand(record.price)) &&
-      (!shopSelect.value || record.shops.includes(shopSelect.value));
+    if (!selectedLocation) return true;
+    if (selectedLocation.shop === null) {
+      return record.shops.length === 0 && selectedLocation.region === record.region &&
+        selectedLocation.price === priceBand(record.price);
+    }
+    if (!record.shops.includes(selectedLocation.shop)) return false;
+    if (record.shopKey && selectedLocation.keys.has(record.shopKey)) return true;
+    if (record.shopKey && selectedLocation.keys.size) return false;
+    return selectedLocation.unambiguous &&
+      (record.region === "unknown" || selectedLocation.region === "unknown" || record.region === selectedLocation.region);
   }
 
   const weeklyIndex = document.getElementById("weeklyIndex");
@@ -163,6 +187,7 @@
     locationRecords = JSON.parse(weeklyIndex.textContent).people.map(person => ({
       shops: person.shops || [],
       region: profileRegion(person.profileUrl),
+      shopKey: profileShopKey(person.profileUrl),
       price: person.priceStatus === "ok" && Number(person.price) > 0 ? Number(person.price) : null,
     }));
   } else {
@@ -175,28 +200,68 @@
       ? locationRecord(row.closest(".report-entry"), row) : locationRecord(row));
   }
 
-  function replaceOptions(select, entries, allLabel) {
-    const selected = select.value;
-    select.replaceChildren(new Option(allLabel, ""), ...entries.map(([value, label]) => new Option(label, value)));
-    select.value = [...select.options].some(option => option.value === selected) ? selected : "";
+  function updateSelectedLocation() {
+    currentLocation.textContent = selectedLocation
+      ? `選択中: ${prefectures[selectedLocation.region] || "地域不明"} → ${priceLabels[selectedLocation.price]} → ${selectedLocation.shop ?? "店舗不明"}`
+      : "店舗の絞り込みなし";
+    tree.querySelectorAll("button[data-region]").forEach(button => {
+      button.setAttribute("aria-pressed", String(
+        selectedLocation !== null &&
+        selectedLocation.region === button.dataset.region &&
+        selectedLocation.price === button.dataset.price &&
+        selectedLocation.shop === (button.dataset.unknown === "true" ? null : button.dataset.shop)
+      ));
+    });
   }
 
-  function updateLocationOptions() {
-    const regions = [...new Set(locationRecords.map(record => record.region))]
-      .sort((a, b) => a === "unknown" ? 1 : b === "unknown" ? -1 : prefectures[a].localeCompare(prefectures[b], "ja"))
-      .map(region => [region, prefectures[region] || "地域不明"]);
-    replaceOptions(regionSelect, regions, "すべての地域");
-    const regionRecords = locationRecords.filter(record => !regionSelect.value || record.region === regionSelect.value);
-    const availablePrices = new Set(regionRecords.map(record => priceBand(record.price)));
-    [...priceSelect.options].forEach(option => {
-      option.disabled = Boolean(option.value) && !availablePrices.has(option.value);
+  function buildLocationTree() {
+    const groups = new Map();
+    locationRecords.forEach(record => {
+      if (!groups.has(record.region)) groups.set(record.region, new Map());
+      const prices = groups.get(record.region);
+      const band = priceBand(record.price);
+      if (!prices.has(band)) prices.set(band, new Set());
+      (record.shops.length ? record.shops : [null]).forEach(shop => prices.get(band).add(shop));
     });
-    if (priceSelect.selectedOptions[0]?.disabled) priceSelect.value = "";
-    const shops = [...new Set(locationRecords
-      .filter(record => (!regionSelect.value || record.region === regionSelect.value) &&
-        (!priceSelect.value || priceBand(record.price) === priceSelect.value))
-      .flatMap(record => record.shops))].sort((a, b) => a.localeCompare(b, "ja"));
-    replaceOptions(shopSelect, shops.map(shop => [shop, shop]), "すべての店舗");
+    const regions = [...groups.keys()].sort((a, b) =>
+      a === "unknown" ? 1 : b === "unknown" ? -1 : prefectures[a].localeCompare(prefectures[b], "ja"));
+    regions.forEach(region => {
+      const regionDetails = document.createElement("details");
+      const regionSummary = document.createElement("summary");
+      regionSummary.textContent = prefectures[region] || "地域不明";
+      regionDetails.append(regionSummary);
+      [...priceBands.map(({key}) => key), "unknown"].forEach(price => {
+        const shops = groups.get(region).get(price);
+        if (!shops) return;
+        const priceDetails = document.createElement("details");
+        const priceSummary = document.createElement("summary");
+        priceSummary.textContent = priceLabels[price];
+        priceDetails.append(priceSummary);
+        [...shops].sort((a, b) => a === null ? 1 : b === null ? -1 : a.localeCompare(b, "ja")).forEach(shop => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.region = region;
+          button.dataset.price = price;
+          if (shop === null) button.dataset.unknown = "true";
+          else button.dataset.shop = shop;
+          button.textContent = shop ?? "店舗不明";
+          button.setAttribute("aria-pressed", "false");
+          button.addEventListener("click", () => {
+            const sameName = locationRecords.filter(record => record.shops.includes(shop));
+            const candidates = sameName.filter(record => record.region === region && priceBand(record.price) === price);
+            const keys = new Set(candidates.map(record => record.shopKey).filter(Boolean));
+            const allKeys = new Set(sameName.map(record => record.shopKey).filter(Boolean));
+            const knownRegions = new Set(sameName.map(record => record.region).filter(value => value !== "unknown"));
+            selectedLocation = { region, price, shop, keys, unambiguous: allKeys.size <= 1 && knownRegions.size <= 1 };
+            applyLocationFilters();
+            menuDialog.close();
+          });
+          priceDetails.append(button);
+        });
+        regionDetails.append(priceDetails);
+      });
+      tree.append(regionDetails);
+    });
   }
 
   window.reportLocationMatches = (row, article) => locationMatches(locationRecord(row, article));
@@ -204,8 +269,8 @@
   if (originalPriceMatches) {
     window.shopPriceMatches = row => originalPriceMatches(row) && window.reportLocationMatches(row);
   } else if (!document.querySelector(".calendar-grid .member") && locationRecords.length) {
-    [regionSelect, priceSelect, shopSelect].forEach(select => { select.disabled = true; });
-    menuDialog.querySelector("#report-location-reset").disabled = true;
+    tree.hidden = true;
+    resetLocation.disabled = true;
     menuDialog.querySelector(".report-location-filters p").textContent =
       "絞り込みを読み込めませんでした。ページを再読み込みしてください。";
   }
@@ -213,12 +278,12 @@
   if (originalResetPrices) {
     window.resetShopPrices = () => {
       originalResetPrices();
-      regionSelect.value = priceSelect.value = shopSelect.value = "";
-      updateLocationOptions();
+      selectedLocation = null;
+      updateSelectedLocation();
     };
   }
   function applyLocationFilters() {
-    updateLocationOptions();
+    updateSelectedLocation();
     document.querySelectorAll(".calendar-grid .member").forEach(member => {
       member.hidden = !window.reportLocationMatches(member);
     });
@@ -227,15 +292,14 @@
     else if (typeof window.filterPeople === "function") window.filterPeople();
     else document.dispatchEvent(new Event("shop-prices-change"));
   }
-  [regionSelect, priceSelect, shopSelect].forEach(select => select.addEventListener("change", applyLocationFilters));
-  menuDialog.querySelector("#report-location-reset").addEventListener("click", () => {
-    regionSelect.value = priceSelect.value = shopSelect.value = "";
+  resetLocation.addEventListener("click", () => {
+    selectedLocation = null;
     applyLocationFilters();
   });
   if (!locationRecords.length) {
     menuDialog.querySelector(".report-location-filters").hidden = true;
   } else {
-    updateLocationOptions();
+    buildLocationTree();
   }
 
   document.querySelectorAll('input[type="search"]').forEach(search => {
@@ -467,6 +531,7 @@
 
     const summary = event.target.closest("summary");
     const details = summary?.parentElement;
+    if (summary?.closest(".report-location-filters")) return;
     if (summary && details?.closest('[data-details-scroll="native"]')) return;
     if (summary && details?.tagName === "DETAILS" && !event.target.closest(interactiveSelector)) {
       const wasOpen = details.open;
