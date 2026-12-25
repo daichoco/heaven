@@ -278,6 +278,10 @@ class RecommendationTests(unittest.TestCase):
                 _article_key("https://okinilove.com/blog-entry-1.html"): {profile},
                 _article_key("https://okinilove.com/blog-entry-2.html"): {other},
             },
+            "reports_by_profile": {profile: [{
+                "database": "NS専門", "date": "2026-05-01", "score": 50.0,
+                "source": "https://ns.example/1", "fields": [["総合コメント", "良かった"]],
+            }]},
         }
         source = '<table id="girlsTable"><tbody>' + "".join(
             f'<tr><td>店舗</td><td><a href="http://okinilove.com/blog-entry-{number}.html">記事</a></td>'
@@ -285,13 +289,21 @@ class RecommendationTests(unittest.TestCase):
             for number, name in ((1, "一致"), (1, "曖昧"), (2, "曖昧"))
         ) + '</tbody></table>'
         with patch("requests.get", side_effect=AssertionError("Unexpected network request")):
-            page, _ = build_people_summary(
+            page, bodies = build_people_summary(
                 source, {}, fetch_missing_industries=False, external_ratings=external
             )
         rows = {row.select_one("td:nth-of-type(2)").get_text(strip=True): row for row in page.select(".person-row")}
         self.assertEqual(rows["一致"].get("data-ext-ns"), "10.00")
         self.assertIn("NS専門 50/100（1件）・相対10", rows["一致"].get_text())
         self.assertIsNone(rows["曖昧"].get("data-ext-ns"))
+        matched_detail = rows["一致"].find_next_sibling("tr")
+        article = matched_detail.select_one(".ext-review")
+        self.assertIn("NS専門 / 2026-05-01 / 総合 50/100", article.get_text())
+        self.assertEqual(article.select_one("a")["href"], "https://ns.example/1")
+        self.assertEqual(json.loads(bodies)[int(article["data-rid"])], {"x": [["総合コメント", "良かった"]]})
+        self.assertIsNotNone(matched_detail.select_one(".review-item:not(.ext-review)"))
+        self.assertIsNone(rows["曖昧"].find_next_sibling("tr").select_one(".ext-review"))
+        self.assertEqual(rows["一致"]["data-reports"], "1")
         self.assertEqual(page.select_one("#sort option")["value"], "combined")
 
     def test_filters_do_not_change_global_baseline(self):

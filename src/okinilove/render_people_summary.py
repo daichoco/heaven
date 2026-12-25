@@ -620,12 +620,22 @@ def _article_key(url):
     return parsed.netloc.casefold(), parsed.path, parsed.query, parsed.fragment
 
 
+def _tokai_field_labels():
+    from tokai_fuzoku.report_store import COMMENT_COLUMNS, SCORE_COLUMNS
+
+    labels = {key: text.strip("◆：") for key, text in {**SCORE_COLUMNS, **COMMENT_COLUMNS}.items()}
+    labels["face_score"] = "姫の顔（点数）"
+    return labels
+
+
 def load_external_ratings():
-    """NS専門・東海風俗の相対スコアを、CityHeavenプロフィールとオキニラブ記事から引けるようにする。"""
+    """NS専門・東海風俗の相対スコアと記事を、CityHeavenプロフィールとオキニラブ記事から引けるようにする。"""
     from generate_weekly_schedule_report import load_ranking
 
     people, _ = load_ranking()
-    by_profile, by_article = {}, {}
+    tokai_labels = _tokai_field_labels()
+    labels = {label for label, _ in EXTERNAL_SOURCES}
+    by_profile, by_article, reports_by_profile = {}, {}, {}
     for person in people:
         profile = person["profile_url"]
         if not profile:
@@ -633,16 +643,30 @@ def load_external_ratings():
         ratings = {label: person["ratings"][label] for label, _ in EXTERNAL_SOURCES if label in person["ratings"]}
         if ratings:
             by_profile[profile] = ratings
+            reports_by_profile[profile] = sorted(
+                (
+                    {
+                        "database": report["database"], "date": report["date"],
+                        "score": report["score"], "source": report["source"],
+                        "fields": [
+                            [tokai_labels.get(key, key) if report["database"] == "東海風俗" else key, value]
+                            for key, value in report["fields"]
+                        ],
+                    }
+                    for report in person["reports"] if report["database"] in labels
+                ),
+                key=lambda report: report["date"], reverse=True,
+            )
         for report in person["reports"]:
             if report["database"] == "オキニラブ" and report["source"]:
                 by_article.setdefault(_article_key(report["source"]), set()).add(profile)
-    return {"by_profile": by_profile, "by_article": by_article}
+    return {"by_profile": by_profile, "by_article": by_article, "reports_by_profile": reports_by_profile}
 
 
-def _external_ratings_for(person, external):
-    """人物を一意なCityHeavenプロフィールに解決できた場合だけ、他サイトの評価を返す（片側結合）。"""
+def _external_profile_for(person, external):
+    """人物を一意なCityHeavenプロフィールに解決できた場合だけ、そのURLを返す（片側結合）。"""
     if not external:
-        return {}
+        return None
     from generate_weekly_schedule_report import cityheaven_profile_url
 
     profiles = set()
@@ -650,7 +674,33 @@ def _external_ratings_for(person, external):
         profiles |= external["by_article"].get(_article_key(report["url"].replace("http://", "https://", 1)), set())
     if direct := cityheaven_profile_url(person["profile_url"]):
         profiles.add(direct)
-    return external["by_profile"].get(next(iter(profiles)), {}) if len(profiles) == 1 else {}
+    return next(iter(profiles)) if len(profiles) == 1 else None
+
+
+def _external_reports_html(reports, review_bodies):
+    """NS専門・東海風俗の記事を参考表示する。項目本文は開いたときに読み込む。"""
+    if not reports:
+        return ""
+    items = []
+    for report in reports:
+        score = f"総合 {report['score']:.0f}/100" if report["score"] is not None else "未評価"
+        link = (
+            f'<a href="{html.escape(report["source"], quote=True)}" target="_blank" rel="noopener noreferrer">記事を読む</a>'
+            if report["source"] else "記事URLなし"
+        )
+        rid_attr = ""
+        if report["fields"]:
+            rid_attr = f" data-rid='{len(review_bodies)}'"
+            review_bodies.append({"x": report["fields"]})
+        items.append(
+            f"<li class='review-item ext-review'{rid_attr}><details class='review-body'>"
+            f"<summary class='review-rating'>{html.escape(report['database'])} / {html.escape(report['date'])} / {score}</summary>"
+            f"<div class='review-detail'><div class='review-meta'>{link}</div></div></details></li>"
+        )
+    return (
+        "<p class='review-label ext-heading'>NS専門・東海風俗のレポート（参考）</p>"
+        f"<ol class='report-list ext-report-list'>{''.join(items)}</ol>"
+    )
 
 
 def build_people_summary_html(source_html, profile_images=None):
@@ -801,7 +851,12 @@ def build_people_summary(source_html, profile_images=None, fetch_missing_industr
         )
         data_gaps = "|".join(gap_counts)
         data_faces = "|".join(face_counts)
-        external = _external_ratings_for(person, external_ratings)
+        external_profile = _external_profile_for(person, external_ratings)
+        external = external_ratings["by_profile"].get(external_profile, {}) if external_profile else {}
+        if external_profile:
+            reports_html += _external_reports_html(
+                external_ratings.get("reports_by_profile", {}).get(external_profile, []), review_bodies
+            )
         external_attrs = "".join(
             f' data-ext-{key}="{external[label]["score"]:.2f}"'
             for label, key in EXTERNAL_SOURCES if label in external
@@ -969,7 +1024,7 @@ thead {{ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; 
 <div class="filter-footer"><p class="result-count" aria-live="polite">表示 <strong id="visible-count">{len(people)}</strong> / {len(people)} 人</p><label class="chubby-toggle"><input id="include-chubby" type="checkbox">ぽっちゃり系店舗も表示</label><button class="reset-filters" id="reset-filters" type="button">条件をクリア</button></div>
 </section>
 <p class="age">ポジ・ネガ含有率は顔・写真との差・スタイル・サービスをレビュー単位で集計します。オキニラブのみのおすすめ順は補正平均星（小数1桁）が高い順 →（星同点なら）判定可能レビューがある人 → 補正ネガ率が低い順 → 補正ポジ率が高い順 → 判定可能レビュー数が多い順です。星・率は全体平均1件分で補正します。判定不能・未分類のみのレビューは率の集計対象外です。</p>
-<p class="age">総合おすすめ順は、オキニラブのみのおすすめ順を0〜100の相対位置にした値と、同じCityHeavenプロフィールに一意に結び付いたNS専門・東海風俗の相対スコア（週間カレンダーと同じ値）の平均が高い順です。他サイトの評価がない人はオキニラブの相対位置だけで比べます。</p>
+<p class="age">総合おすすめ順は、オキニラブのみのおすすめ順を0〜100の相対位置にした値と、同じCityHeavenプロフィールに一意に結び付いたNS専門・東海風俗の相対スコア（週間カレンダーと同じ値）の平均が高い順です。他サイトの評価がない人はオキニラブの相対位置だけで比べます。結び付いた人は、行を開くとNS専門・東海風俗のレポートも参考表示します（評価数・ポジネガ集計には含めません）。</p>
 <div class="table-wrap"><table id="reviews"><thead><tr><th>店舗</th><th>女の子</th><th>平均評価</th><th>顔 / ギャップ集計</th><th>評価数</th></tr></thead><tbody>{''.join(rows_html)}</tbody></table>
 <p id="empty" class="empty" hidden>該当する人はいません</p></div>
 <script>
@@ -1047,12 +1102,13 @@ function fillBodies(detailRow) {{
   loadBodies().then(bodies=>{{
     status.remove();
     items.forEach(li=>{{
-      const b=bodies[Number(li.dataset.rid)]||{{}}, params=li.querySelector('.review-params'), gap=params.firstElementChild, nodes=[];
+      const b=bodies[Number(li.dataset.rid)]||{{}}, params=li.querySelector('.review-params'), gap=params?.firstElementChild, nodes=[];
       if(b.f)nodes.push(param('顔',b.f.map(([t,tone])=>el('span','chip '+tone,t))));
       if(b.s)nodes.push(param('スタイル',typeof b.s==='string'?b.s:b.s.map(([t,tone])=>el('span','chip '+tone,t))));
       if(b.v)nodes.push(param('サービス',typeof b.v==='string'?b.v:b.v.map(([t,tone])=>el('span','chip '+tone,t))));
       nodes.forEach(n=>params.insertBefore(n,gap));
       if(b.t)li.querySelector('.review-detail').prepend(el('p','review-text',b.t));
+      if(b.x)li.querySelector('.review-detail').prepend(...b.x.map(([k,v])=>param(k,v)));
       li.dataset.filled='1';
     }});
   }}).catch(()=>{{
