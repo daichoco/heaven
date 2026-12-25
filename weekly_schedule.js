@@ -191,6 +191,7 @@
         shopPrice: String(person.price), shopPriceStatus: person.priceStatus,
       }, locationData: {
         shops: person.shops || [], region: window.reportProfileRegion?.(person.profileUrl) || "unknown",
+        shopKey: window.reportProfileShopKey?.(person.profileUrl) || "",
         price: person.priceStatus === "ok" && Number(person.price) > 0 ? Number(person.price) : null,
       }})) && terms.every(term => person.search.includes(term)) &&
       (select.value === "all" || days.some(day => person.working.includes(day)));
