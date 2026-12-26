@@ -611,6 +611,15 @@
   "shop_kind": "ソープ(大衆/金津園)",
   "price_class": "大衆"
  },
+ "https://www.cityheaven.net/gifu/A2101/A210101/lovemissile/girlid-61435473/": {
+  "checked_at": "2026-12-26T00:29:33.218170+00:00",
+  "status": "ok",
+  "image_url": "https://img2.cityheaven.net/img/girls/t/lovemissile/la_grpb0061435473_0000000000pc.jpg?cache02=1796172009&imgopt=y",
+  "shop_checked": true,
+  "resolved_profile_url": "https://www.cityheaven.net/gifu/A2101/A210101/lovemissile/girlid-61435473/",
+  "shop_kind": "ソープ(大衆/金津園)",
+  "price_class": "大衆"
+ },
  "https://www.cityheaven.net/gifu/A2101/A210101/lovemissile/girlid-64479088/": {
   "checked_at": "2026-10-13T15:44:19.885787+00:00",
   "status": "ok",
@@ -955,6 +964,11 @@
   "shop_kind": "ソープ(高級/金津園)",
   "price_class": "高級"
  },
+ "https://www.cityheaven.net/gifu/A2101/A210101/sabbat/girlid-26710357/": {
+  "checked_at": "2026-12-26T00:29:33.218170+00:00",
+  "status": "not_found",
+  "image_url": ""
+ },
  "https://www.cityheaven.net/gifu/A2101/A210101/sabbat/girlid-41709102/": {
   "checked_at": "2026-10-13T15:44:19.885787+00:00",
   "status": "ok",
@@ -994,6 +1008,15 @@
   "image_url": "https://img2.cityheaven.net/img/girls/t/sabbat/la_grpb0068860267_0000000000pc.jpeg?cache02=1796091040&imgopt=y",
   "shop_checked": true,
   "resolved_profile_url": "https://www.cityheaven.net/gifu/A2101/A210101/sabbat/girlid-68860267/",
+  "shop_kind": "ソープ(大衆/金津園)",
+  "price_class": "大衆"
+ },
+ "https://www.cityheaven.net/gifu/A2101/A210101/sabbat/girlid-68963674/": {
+  "checked_at": "2026-12-26T00:29:33.218170+00:00",
+  "status": "ok",
+  "image_url": "https://img2.cityheaven.net/img/girls/t/sabbat/la_grpb0068963674_0000000000pc.jpg?cache02=1796364075&imgopt=y",
+  "shop_checked": true,
+  "resolved_profile_url": "https://www.cityheaven.net/gifu/A2101/A210101/sabbat/girlid-68963674/",
   "shop_kind": "ソープ(大衆/金津園)",
   "price_class": "大衆"
  },

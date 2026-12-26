@@ -72389,19 +72389,19 @@
   "published_date": "2026-11-19"
  },
  "https://okinilove.com/blog-entry-3238.html#dama": {
-  "checked_at": "2026-11-25T00:03:01.998671+00:00",
+  "checked_at": "2026-12-26T00:03:09.284907+00:00",
   "published_date": "2026-11-14"
  },
  "https://okinilove.com/blog-entry-3238.html#dama2": {
-  "checked_at": "2026-11-25T00:03:02.782104+00:00",
+  "checked_at": "2026-12-26T00:03:10.066209+00:00",
   "published_date": "2026-11-14"
  },
  "https://okinilove.com/blog-entry-3133.html#sikin": {
-  "checked_at": "2026-11-25T00:16:38.974924+00:00",
+  "checked_at": "2026-12-26T00:20:09.338252+00:00",
   "published_date": "2026-11-21"
  },
  "https://okinilove.com/blog-entry-2502.html#pirosiki": {
-  "checked_at": "2026-11-25T00:18:23.680608+00:00",
+  "checked_at": "2026-12-26T00:21:51.661688+00:00",
   "published_date": "2026-11-21"
  },
  "https://okinilove.com/blog-entry-1384.html#jinowa": {
@@ -72421,7 +72421,7 @@
   "published_date": "2021-03-14"
  },
  "https://okinilove.com/blog-entry-1384.html#turi": {
-  "checked_at": "2026-11-26T00:03:04.941862+00:00",
+  "checked_at": "2026-12-26T00:06:22.996628+00:00",
   "published_date": "2025-03-16"
  },
  "https://okinilove.com/blog-entry-2568.html#hibuso": {
@@ -73658,5 +73658,81 @@
  "https://okinilove.com/blog-entry-3056.html#dorakiti": {
   "checked_at": "2026-12-25T00:22:11.964867+00:00",
   "published_date": "2026-12-20"
+ },
+ "https://okinilove.com/blog-entry-1491.html#dame": {
+  "checked_at": "2026-12-26T00:05:26.203127+00:00",
+  "published_date": "2022-05-18"
+ },
+ "https://okinilove.com/blog-entry-1491.html#dame2": {
+  "checked_at": "2026-12-26T00:05:27.329168+00:00",
+  "published_date": "2022-11-20"
+ },
+ "https://okinilove.com/blog-entry-1491.html#dame3": {
+  "checked_at": "2026-12-26T00:05:28.439258+00:00",
+  "published_date": "2022-11-20"
+ },
+ "https://okinilove.com/blog-entry-1491.html#hosokawa": {
+  "checked_at": "2026-12-26T00:05:29.518299+00:00",
+  "published_date": "2023-07-16"
+ },
+ "https://okinilove.com/blog-entry-1491.html#jyoze": {
+  "checked_at": "2026-12-26T00:05:30.641686+00:00",
+  "published_date": "2022-08-13"
+ },
+ "https://okinilove.com/blog-entry-1491.html#jyoze2": {
+  "checked_at": "2026-12-26T00:05:31.596392+00:00",
+  "published_date": "2022-08-24"
+ },
+ "https://okinilove.com/blog-entry-1491.html#kairaku": {
+  "checked_at": "2026-12-26T00:05:32.547581+00:00",
+  "published_date": "2024-02-06"
+ },
+ "https://okinilove.com/blog-entry-1491.html#kuniyasu": {
+  "checked_at": "2026-12-26T00:05:50.342079+00:00",
+  "published_date": "2022-04-18"
+ },
+ "https://okinilove.com/blog-entry-1491.html#manten": {
+  "checked_at": "2026-12-26T00:05:51.601789+00:00",
+  "published_date": "2022-12-31"
+ },
+ "https://okinilove.com/blog-entry-1491.html#nyowa": {
+  "checked_at": "2026-12-26T00:05:52.724472+00:00",
+  "published_date": "2023-09-26"
+ },
+ "https://okinilove.com/blog-entry-1491.html#pikusi": {
+  "checked_at": "2026-12-26T00:05:54.076721+00:00",
+  "published_date": "2023-06-27"
+ },
+ "https://okinilove.com/blog-entry-1491.html#samura": {
+  "checked_at": "2026-12-26T00:05:55.031539+00:00",
+  "published_date": "2022-01-07"
+ },
+ "https://okinilove.com/blog-entry-1491.html#sanno": {
+  "checked_at": "2026-12-26T00:05:56.158525+00:00",
+  "published_date": "2023-03-14"
+ },
+ "https://okinilove.com/blog-entry-1491.html#tokumeik": {
+  "checked_at": "2026-12-26T00:05:58.085444+00:00",
+  "published_date": "2022-08-02"
+ },
+ "https://okinilove.com/blog-entry-1491.html#tokumeik2": {
+  "checked_at": "2026-12-26T00:05:59.315316+00:00",
+  "published_date": "2022-11-26"
+ },
+ "https://okinilove.com/blog-entry-1491.html#tokumeik3": {
+  "checked_at": "2026-12-26T00:06:00.264515+00:00",
+  "published_date": "2024-01-26"
+ },
+ "https://okinilove.com/blog-entry-1491.html#ttt": {
+  "checked_at": "2026-12-26T00:06:01.356700+00:00",
+  "published_date": "2023-01-28"
+ },
+ "https://okinilove.com/blog-entry-2541.html#nabe": {
+  "checked_at": "2026-12-26T00:06:03.896265+00:00",
+  "published_date": "2024-12-04"
+ },
+ "https://okinilove.com/blog-entry-390.html#jun": {
+  "checked_at": "2026-12-26T00:13:50.369594+00:00",
+  "published_date": "2017-07-05"
  }
 }
