@@ -237,6 +237,15 @@
   "shop_kind": "ソープ(スタンダード/金津園)",
   "price_class": "スタンダード"
  },
+ "https://www.cityheaven.net/gifu/A2101/A210101/cosplayacademy/girlid-63276263/": {
+  "checked_at": "2026-12-29T00:24:15.292211+00:00",
+  "status": "ok",
+  "image_url": "https://img2.cityheaven.net/img/girls/t/cosplayacademy/la_grpb0063276263_0000000000pc.jpg?cache02=1798431588&imgopt=y",
+  "shop_checked": true,
+  "resolved_profile_url": "https://www.cityheaven.net/gifu/A2101/A210101/cosplayacademy/girlid-63276263/",
+  "shop_kind": "ソープ(スタンダード/金津園)",
+  "price_class": "スタンダード"
+ },
  "https://www.cityheaven.net/gifu/A2101/A210101/cosplayacademy/girlid-64224829/": {
   "checked_at": "2026-10-13T15:44:19.885787+00:00",
   "status": "ok",
