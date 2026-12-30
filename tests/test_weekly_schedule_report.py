@@ -546,6 +546,43 @@ class OkiniYoungTests(unittest.TestCase):
         chosen = weekly.okini_young_people([single, flawed, steady])
         self.assertEqual([p["key"] for p in chosen], ["steady", "single", "flawed"])
 
+    def test_blends_unambiguous_ns_and_tokai_scores(self):
+        def report(source, database="オキニラブ", score=5):
+            return {"identity": (database, source), "database": database, "source": source,
+                    "score": score, "date": "2026-09-01"}
+        def people():
+            def person(key, reports):
+                return {"key": key, "reported_ages": [25], "score": 0, "tier": "", "provisional": True,
+                        "ratings": {"オキニラブ": {"mean": 5.0, "count": len(reports), "score": 0}},
+                        "reports": reports}
+            # Okinilove-only order: top (100), second (50), last (0).
+            return [person("top", [report("a"), report("a2")]),
+                    person("second", [report("c1", score=5), report("c2", score=4)]),
+                    person("last", [report("b", score=3)])]
+        ns_report = report("ns", "NS専門", 10)
+        full = [
+            {"key": "full-top", "ratings": {"NS専門": {"score": 0.0, "count": 1, "mean": 10}},
+             "reports": [report("a"), report("a2"), ns_report]},
+            {"key": "full-second", "ratings": {"東海風俗": {"score": 100.0, "count": 1, "mean": 90}},
+             "reports": [report("c1"), report("c2")]},
+        ]
+        self.assertEqual([p["key"] for p in weekly.okini_young_people(people())], ["top", "second", "last"])
+        chosen = weekly.okini_young_people(people(), full)
+        self.assertEqual([p["key"] for p in chosen], ["second", "top", "last"])
+        self.assertEqual([p["score"] for p in chosen], [75.0, 50.0, 0.0])
+        self.assertEqual([p["rank"] for p in chosen], [1, 2, 3])
+        top = chosen[1]
+        self.assertIn(ns_report, top["reports"])
+        self.assertEqual((top["source_count"], top["review_count"]), (2, 3))
+        # Articles split across two people in the full ranking: no join.
+        full[1]["reports"] = [report("c1")]
+        full.append({"key": "full-c2", "ratings": {}, "reports": [report("c2")]})
+        chosen = weekly.okini_young_people(people(), full)
+        self.assertEqual([p["key"] for p in chosen], ["top", "second", "last"])
+        self.assertEqual([p["score"] for p in chosen], [50.0, 50.0, 0.0])
+        self.assertEqual([p["rank"] for p in chosen], [1, 1, 3])
+        self.assertNotIn("東海風俗", chosen[1]["ratings"])
+
     def test_ranking_penalizes_bad_tags(self):
         def person(key, tags):
             return {"key": key, "reported_ages": [25], "score": 0, "tier": "", "provisional": True,

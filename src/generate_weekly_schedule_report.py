@@ -388,8 +388,38 @@ OKINI_BAD_TAGS = frozenset(token for kind in OKINI_TONE_KINDS.values() for token
 OKINI_BAD_TAG_PENALTY = 0.25
 
 
-def okini_young_people(people):
-    """オキニラブで30歳未満・平均星が閾値以上の人だけに絞り、順位を振り直す。"""
+OKINI_EXTERNAL_LABELS = ("NS専門", "東海風俗")
+
+
+def attach_external_ratings(person, full_people_by_article):
+    """オキニラブ記事が3レポート全体の1人だけに結び付く場合、NS専門・東海の評価とレポートを加える（片側結合）。"""
+    matches = {
+        other["key"]: other
+        for report in person["reports"] if report.get("database") == OKINI_LABEL
+        for other in full_people_by_article.get(report.get("identity"), ())
+    }
+    if len(matches) != 1:
+        return
+    other = next(iter(matches.values()))
+    known = {report.get("identity") for report in person["reports"]}
+    for label in OKINI_EXTERNAL_LABELS:
+        if label not in other["ratings"]:
+            continue
+        person["ratings"][label] = other["ratings"][label]
+        person["reports"] += [
+            report for report in other["reports"]
+            if report["database"] == label and report["identity"] not in known
+        ]
+    person["source_count"] = len(person["ratings"])
+    person["review_count"] = sum(item["count"] for item in person["ratings"].values())
+
+
+def okini_young_people(people, full_people=None):
+    """オキニラブで30歳未満・平均星が閾値以上の人だけに絞り、順位を振り直す。
+
+    full_people（3レポート全体の load_ranking 結果）を渡すと、対象者内のオキニラブ順位
+    （0〜100）と、結び付いたNS専門・東海の相対スコアの平均で順位付けする。
+    """
     chosen = [
         person for person in people
         if person["reported_ages"] and min(person["reported_ages"]) < OKINI_MAX_AGE
@@ -400,17 +430,38 @@ def okini_young_people(people):
         ((okini_adjusted_value(person, prior=prior), person) for person in chosen),
         key=lambda item: (-item[0], item[1]["key"]),
     )
-    rank = 0
+    okini_rank = 0
     previous = None
     for index, (value, person) in enumerate(values, start=1):
         if value != previous:
-            rank = index
+            okini_rank = index
         previous = value
-        person["rank"] = rank
-        person["score"] = 100 * (len(values) - rank) / (len(values) - 1) if len(values) > 1 else 50
+        okini_score = 100 * (len(values) - okini_rank) / (len(values) - 1) if len(values) > 1 else 50
+        person["ratings"][OKINI_LABEL] = {**person["ratings"][OKINI_LABEL], "score": okini_score}
+        person["score"] = okini_score
         person["tier"] = OKINI_TIER
         person["provisional"] = False
-    return [person for _, person in values]
+    if full_people:
+        by_article = {}
+        for other in full_people:
+            for report in other["reports"]:
+                if report["database"] == OKINI_LABEL:
+                    by_article.setdefault(report["identity"], []).append(other)
+        for _, person in values:
+            attach_external_ratings(person, by_article)
+            scores = [rating["score"] for rating in person["ratings"].values()]
+            person["score"] = sum(scores) / len(scores)
+    ordered = [item for _, item in sorted(
+        enumerate(values), key=lambda item: (-item[1][1]["score"], item[0]),
+    )]
+    rank = 0
+    previous = None
+    for index, (_, person) in enumerate(ordered, start=1):
+        if person["score"] != previous:
+            rank = index
+        previous = person["score"]
+        person["rank"] = rank
+    return [person for _, person in ordered]
 
 
 def okini_prior_mean(people):
@@ -1073,7 +1124,11 @@ def render_html(people, dates, schedules, removed, now=None, images=None, assets
         '「対象」とします。口コミ件数は問わず1件でも対象です。年齢不明は除外します。'
         f'順位・スコアは対象者内の相対値で、元評価を{OKINI_PRIOR_REPORTS}件分の全体平均で補正し、'
         f'古いレポートほど軽く（半減期{OKINI_HALF_LIFE_YEARS}年）、★2以下と悪いタグ'
-        f'（{"・".join(sorted(OKINI_BAD_TAGS))}）を含むレポートの割合を減点して算出します。</p>'
+        f'（{"・".join(sorted(OKINI_BAD_TAGS))}）を含むレポートの割合を減点して算出します。'
+        'このオキニラブ順位を対象者内で0〜100にした値と、同じ人物に一意に結び付いたNS専門・東海風俗の'
+        '相対スコア（3レポート横断と同じ値）を等重み平均した値で最終順位を付けます。'
+        '結び付けはオキニラブ記事が3レポート横断の1人だけに対応する場合に限り、名前だけでは照合しません。'
+        '他サイトの評価がない人はオキニラブ順位の値だけで比べます。対象者の選定は変わりません。</p>'
     )
     supplement_note = (
         "<p>同じ人物のオキニラブ記事は参考表示のみで、母集団・順位・評価件数には含めません。"
@@ -1250,7 +1305,8 @@ def main(argv=None):
         people, removed = load_ranking(args.display_sources)
     all_people = load_ranking(None)[0] if (args.collect or args.notify_only) else people
     if args.okini_young:
-        people = okini_young_people(people)
+        full_people = load_ranking(None)[0] if all_people is people else all_people
+        people = okini_young_people(people, full_people)
     cache = load_cache()
     if args.window_start:
         try:
