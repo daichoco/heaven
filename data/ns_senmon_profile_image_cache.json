@@ -464,6 +464,15 @@
   "shop_kind": "ソープ(大衆/金津園)",
   "price_class": "大衆"
  },
+ "https://www.cityheaven.net/gifu/A2101/A210101/idol_lab/girlid-62872359/": {
+  "checked_at": "2026-12-30T00:23:20.483553+00:00",
+  "status": "ok",
+  "image_url": "https://img2.cityheaven.net/img/girls/t/idol_lab/la_grpb0062872359_0000000000pc.jpg?cache02=1798386000&imgopt=y",
+  "shop_checked": true,
+  "resolved_profile_url": "https://www.cityheaven.net/gifu/A2101/A210101/idol_lab/girlid-62872359/",
+  "shop_kind": "ソープ(大衆/金津園)",
+  "price_class": "大衆"
+ },
  "https://www.cityheaven.net/gifu/A2101/A210101/idol_lab/girlid-65029847/": {
   "checked_at": "2026-11-04T14:27:12.917375+00:00",
   "status": "ok",
