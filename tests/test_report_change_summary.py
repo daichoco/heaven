@@ -39,9 +39,40 @@ class ReportChangeSummaryTest(unittest.TestCase):
         self.assertEqual(high, [visible])
 
     def test_ns_total_threshold(self):
-        self.assertTrue(rcs.ns_high({"details": {rcs.NS_TOTAL_KEY: "90点"}}))
-        self.assertFalse(rcs.ns_high({"details": {rcs.NS_TOTAL_KEY: "85点"}}))
+        self.assertTrue(rcs.ns_high({"details": {rcs.NS_TOTAL_KEY: "80点"}}))
+        self.assertFalse(rcs.ns_high({"details": {rcs.NS_TOTAL_KEY: "75点"}}))
         self.assertFalse(rcs.ns_high({"details": {}}))
+
+    def test_ns_high_individual_person_or_play_score_qualifies(self):
+        for key, _ in rcs.NS_PERSON_PLAY_SCORE_KEYS:
+            with self.subTest(key=key):
+                self.assertTrue(rcs.ns_high({"details": {key: "90点"}}))
+                self.assertFalse(rcs.ns_high({"details": {key: "89点"}}))
+
+    def test_ns_repeat_visit_qualifies_from_second_visit(self):
+        self.assertTrue(rcs.ns_high({"details": {rcs.NS_REPEAT_KEY: "2回目"}}))
+        self.assertTrue(rcs.ns_high({"details": {rcs.NS_REPEAT_KEY: "4回以上"}}))
+        self.assertFalse(rcs.ns_high({"details": {rcs.NS_REPEAT_KEY: "初めて"}}))
+
+    def test_ns_high_handles_missing_or_malformed_details(self):
+        self.assertFalse(rcs.ns_high({}))
+        self.assertFalse(rcs.ns_high({"details": None}))
+        self.assertFalse(rcs.ns_high({"details": "invalid"}))
+
+    def test_ns_label_shows_matching_score_evidence(self):
+        label = rcs.ns_label({
+            "shop_name": "アイドルラボ",
+            "name": "のあ",
+            "url": "https://example.invalid/report",
+            "details": {
+                rcs.NS_TOTAL_KEY: "総合満足度80点",
+                "プレイルーム（点数）": "95点",
+                "膣の具合（点数）": "100点",
+                rcs.NS_REPEAT_KEY: "2回目",
+            },
+        })
+        self.assertIn("アイドルラボ のあ 総合80点 / 膣100点 / リピート2回目", label)
+        self.assertNotIn("プレイルーム", label)
 
     def test_okinilove_stars(self):
         self.assertTrue(rcs.okinilove_high({"evaluations": "評価 ★★★★☆ →記事リンク", "age": "30"}))
