@@ -1,4 +1,5 @@
 import asyncio
+import json
 import os
 import re
 import ast
@@ -32,9 +33,33 @@ async def safe_evaluate(page, script):
 
 
 ALL_DAYS_MAP = {}  # 平日を含む全日付の出勤者(通知用)
+TOYOTA_CALENDAR_PATH = ROOT_DIR / "data" / "toyota_calendar.json"
 
 
-def ordered_schedule_dates(all_dates, today):
+def load_toyota_calendar():
+    with TOYOTA_CALENDAR_PATH.open(encoding="utf-8") as calendar_file:
+        return json.load(calendar_file)["fiscal_years"]
+
+
+def is_toyota_holiday(date_value, fiscal_years):
+    fiscal_year = date_value.year if date_value.month >= 4 else date_value.year - 1
+    try:
+        schedule = fiscal_years[str(fiscal_year)]
+    except KeyError as exc:
+        raise ValueError(
+            f"Toyota calendar data for FY{fiscal_year} is missing from {TOYOTA_CALENDAR_PATH}"
+        ) from exc
+
+    date_key = date_value.strftime("%Y-%m-%d")
+    if date_key in schedule["working_days"]:
+        return False
+    return date_value.weekday() >= 5 or date_key in schedule["additional_weekday_holidays"]
+
+
+def ordered_schedule_dates(all_dates, today, fiscal_years=None):
+    if fiscal_years is None:
+        fiscal_years = load_toyota_calendar()
+
     def parse_date(date_str):
         try:
             month, day = map(int, date_str.split("(")[0].split("/"))
@@ -45,7 +70,9 @@ def ordered_schedule_dates(all_dates, today):
 
     dated = [(date, parse_date(date)) for date in all_dates]
     dated = sorted(((date, dt) for date, dt in dated if dt is not None), key=lambda item: item[1])
-    return [date for date, _ in dated], [date for date, dt in dated if dt.weekday() >= 5]
+    return [date for date, _ in dated], [
+        date for date, dt in dated if is_toyota_holiday(dt, fiscal_years)
+    ]
 
 
 async def scrape_cityheaven():
@@ -165,16 +192,16 @@ async def scrape_cityheaven():
         for cal in calendar_df["calendar_dict"]:
             all_dates.update(cal.keys())
 
-        # --- 土日だけ抽出 ---
-        ordered_dates, weekend_dates = ordered_schedule_dates(all_dates, datetime.now())
-        weekend_map = {d: [] for d in weekend_dates}
+        # --- トヨタカレンダー休日を抽出 ---
+        ordered_dates, holiday_dates = ordered_schedule_dates(all_dates, datetime.now())
+        holiday_map = {d: [] for d in holiday_dates}
         ALL_DAYS_MAP.clear()
         ALL_DAYS_MAP.update({d: [] for d in ordered_dates})
 
         # --- 時刻形式 ---
         time_pattern = re.compile(r"^\d{1,2}:\d{2}\s*[-~]\s*\d{1,2}:\d{2}$")
 
-        # --- weekend_map 格納（HTML と完全互換） ---
+        # --- holiday_map 格納 ---
         for _, row in calendar_df.iterrows():
             name = row["name"]
             shop = row["shop"]
@@ -188,7 +215,7 @@ async def scrape_cityheaven():
                         {"name": name, "shop": shop, "image": image, "status": cal[date], "url": url}
                     )
 
-            for date in weekend_dates:
+            for date in holiday_dates:
                 if date not in cal:
                     continue
 
@@ -197,7 +224,7 @@ async def scrape_cityheaven():
                 if not time_pattern.match(status):
                     continue
 
-                weekend_map[date].append({
+                holiday_map[date].append({
                     "name": name,
                     "shop": shop,
                     "image": image,
@@ -205,7 +232,7 @@ async def scrape_cityheaven():
                     "url": url
                 })
 
-        return weekend_map
+        return holiday_map
 
 
 REPORT_GROUPS = [
@@ -227,7 +254,7 @@ REPORT_GROUPS = [
 REPORT_LINKS = [link for _, links in REPORT_GROUPS for link in links]
 
 
-def render_index_html(weekend_map):
+def render_index_html(holiday_map):
     report_items = "".join(
         f"<section><h3>{title}</h3><ul class=\"reports\">"
         + "".join(f'<li><a href="{href}">{label}</a></li>' for href, label in links)
@@ -235,7 +262,7 @@ def render_index_html(weekend_map):
         for title, links in REPORT_GROUPS
     )
     day_cards = ""
-    for date, members in weekend_map.items():
+    for date, members in holiday_map.items():
         day_cards += f'<div class="day-card"><h2>{escape(date)}</h2>'
         if not members:
             day_cards += "<p>出勤なし</p>"
@@ -256,7 +283,7 @@ def render_index_html(weekend_map):
 <head>
 <meta charset="UTF-8">
 {HEAD_COMMON}
-<title>土日出勤カレンダー</title>
+<title>トヨタカレンダー休日出勤カレンダー</title>
 <style>
 :root {{ --page-pad: 20px; --bg: #f9f9f9; }}
 @media (prefers-color-scheme: dark) {{ :root {{ --bg: #15181b; }} }}
@@ -306,7 +333,7 @@ h1, .calendar-title {{ margin: 0 0 16px; font-size: 1.5rem; }}
 </div>
 </section>
 
-<h2 class="calendar-title">土日出勤カレンダー</h2>
+<h2 class="calendar-title">トヨタカレンダー休日の出勤</h2>
 <div class="calendar-grid">
 {day_cards}
 </div>
@@ -316,15 +343,15 @@ h1, .calendar-title {{ margin: 0 0 16px; font-size: 1.5rem; }}
 """
 
 
-def write_index_html(weekend_map, path=None):
-    write_html(path or ROOT_DIR / "docs" / "index.html", render_index_html(weekend_map))
+def write_index_html(holiday_map, path=None):
+    write_html(path or ROOT_DIR / "docs" / "index.html", render_index_html(holiday_map))
 
 
 # --- 実行 ---
 if __name__ == "__main__":
-    weekend_map = asyncio.run(scrape_cityheaven())
-    print("weekend_map:", weekend_map)
-    write_index_html(weekend_map)
+    holiday_map = asyncio.run(scrape_cityheaven())
+    print("holiday_map:", holiday_map)
+    write_index_html(holiday_map)
     import weekend_alerts
     for line in weekend_alerts.record_month_alerts(ALL_DAYS_MAP, datetime.now().date()):
         print("通知対象の出勤:", line)
