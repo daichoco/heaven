@@ -1000,12 +1000,12 @@ class WeeklyCalendarTests(unittest.TestCase):
                 self.assertIn(expected.casefold(), index["people"][0]["search"])
                 self.assertEqual(people[0]["profile_url"], original)
 
-    def test_report_navigation_template_preserves_weekend_content(self):
+    def test_report_navigation_template_preserves_calendar_holiday_content(self):
         from cityheaven.cityheaven_month_schedule import render_index_html
 
         html = render_index_html({"10/24(土)": []})
         self.assertIn('href="weekly_schedule_okinilove.html"', html)
-        self.assertIn("土日出勤カレンダー", html)
+        self.assertIn("トヨタカレンダー休日の出勤", html)
         self.assertIn("10/24(土)", html)
 
     def test_saved_images_reuse_and_old_snapshot_compatibility(self):
