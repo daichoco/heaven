@@ -13,10 +13,22 @@ ROOT = Path(__file__).resolve().parents[1]
 MAX_HIGHLIGHTS = 10
 PAGES_BASE = "https://daichoco.github.io/heaven/"
 TOKAI_MIN_TOTAL = 80
-NS_MIN_TOTAL = 90
+NS_MIN_TOTAL = 80
+NS_MIN_DIMENSION = 90
+NS_MIN_REPEAT = 2
 OKINILOVE_MIN_STARS = 4
 OKINILOVE_MAX_AGE = 30
 NS_TOTAL_KEY = "総合満足度（点数）"
+NS_REPEAT_KEY = "姫のリピート"
+NS_PERSON_PLAY_SCORE_KEYS = (
+    ("姫の顔（点数）", "顔"),
+    ("スタイル（点数）", "スタイル"),
+    ("姫の性格・接客（点数）", "接客"),
+    ("おっぱい（点数）", "おっぱい"),
+    ("膣の具合（点数）", "膣"),
+    ("姫の感度（点数）", "感度"),
+    ("プレイ満足度（点数）", "プレイ"),
+)
 
 
 def tokai_key(r):
@@ -50,8 +62,30 @@ def tokai_highlight(r, report_urls):
 
 
 def ns_high(r):
-    match = re.search(r"\d+", str(r.get("details", {}).get(NS_TOTAL_KEY, "")))
-    return bool(match) and int(match.group()) >= NS_MIN_TOTAL
+    details = r.get("details")
+    if not isinstance(details, dict):
+        details = {}
+    total = ns_score(details.get(NS_TOTAL_KEY))
+    repeat = ns_repeat_count(details.get(NS_REPEAT_KEY))
+    return (
+        (total is not None and total >= NS_MIN_TOTAL)
+        or any(
+            (dimension := ns_score(details.get(key))) is not None
+            and dimension >= NS_MIN_DIMENSION
+            for key, _ in NS_PERSON_PLAY_SCORE_KEYS
+        )
+        or (repeat is not None and repeat >= NS_MIN_REPEAT)
+    )
+
+
+def ns_score(value):
+    match = re.search(r"\d+", str(value or ""))
+    return int(match.group()) if match else None
+
+
+def ns_repeat_count(value):
+    match = re.match(r"\s*(\d+)\s*回", str(value or ""))
+    return int(match.group(1)) if match else None
 
 
 def okinilove_high(r):
@@ -84,7 +118,23 @@ def tokai_label(r):
 
 
 def ns_label(r):
-    label = f"{r.get('shop_name', '')} {r.get('name', '')} 総合{r.get('details', {}).get(NS_TOTAL_KEY, '')}"
+    details = r.get("details")
+    if not isinstance(details, dict):
+        details = {}
+    signals = []
+    total = ns_score(details.get(NS_TOTAL_KEY))
+    if total is not None:
+        signals.append(f"総合{total}点")
+    signals.extend(
+        f"{label}{value}点"
+        for key, label in NS_PERSON_PLAY_SCORE_KEYS
+        if (value := ns_score(details.get(key))) is not None and value >= NS_MIN_DIMENSION
+    )
+    repeat = details.get(NS_REPEAT_KEY, "")
+    count = ns_repeat_count(repeat)
+    if count is not None and count >= NS_MIN_REPEAT:
+        signals.append(f"リピート{repeat}")
+    label = f"{r.get('shop_name', '')} {r.get('name', '')} {' / '.join(signals)}".rstrip()
     return with_link(label, "ns_senmon_report.html", r.get("url"))
 
 
