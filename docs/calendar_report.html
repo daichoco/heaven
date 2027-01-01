@@ -364,6 +364,7 @@
           <option data-date="1/5" data-label="1/5(火)" value="4">1/5(火)</option>
           <option data-date="1/6" data-label="1/6(水)" value="5">1/6(水)</option>
           <option data-date="1/7" data-label="1/7(木)" value="6">1/7(木)</option>
+          <option data-date="1/8" data-label="1/8(金)" value="7">1/8(金)</option>
         </select>
         <button aria-label="翌日" id="nextDay" onclick="shiftDay(1)" type="button">翌日 ›</button>
       </div>
@@ -381,6 +382,7 @@
             <th class="day-col" data-day="4">1/5(火)</th>
             <th class="day-col" data-day="5">1/6(水)</th>
             <th class="day-col" data-day="6">1/7(木)</th>
+            <th class="day-col" data-day="7">1/8(金)</th>
           </tr>
         </thead>
         <tbody>
@@ -412,7 +414,7 @@
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box on">11:00<br />~<br />23:00</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -438,16 +440,21 @@
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)" data-on="1"><span class="cell">11:00 ~ 23:00</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">11:00 ~ 23:00</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">11:00 ~ 23:00</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)" data-on="1"><span class="cell">11:00 ~ 18:00</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr data-report="true" data-shop-price="21333.333333333332" data-shop-price-status="ok" data-shop-tier="大衆" data-shops="LOVE MISSILE|ソープ(大衆/金津園)">
             <td class="shop-cell">
@@ -477,7 +484,7 @@
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box on">10:00<br />~<br />18:00</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -503,19 +510,24 @@
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)" data-on="1"><span class="cell">10:00 ~ 18:00</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">13:00 ~ 20:00</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">-</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">10:00 ~ 15:00</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-ns" id="review-ns-1" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>NS専門 / 2026-09 / 元評価 75/100点</h3>
@@ -581,7 +593,7 @@
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -607,19 +619,24 @@
                     <div class="m-date">1/7</div>
                     <div class="m-box on">10:30<br />~<br />17:00</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">9:30 ~ 11:30</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">9:30 ~ 17:00</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)" data-on="1"><span class="cell">10:30 ~ 17:00</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-2" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2026-03-29 / 元評価 70/100点</h3>
@@ -733,6 +750,10 @@
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -743,6 +764,7 @@
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr data-report="false" data-shop-price="" data-shop-price-status="not_fetched" data-shop-tier="" data-shops="Attrait Tokyo|デリヘル(高級/渋谷)">
             <td class="shop-cell">
@@ -791,6 +813,10 @@
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -801,6 +827,7 @@
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr data-report="false" data-shop-price="" data-shop-price-status="not_fetched" data-shop-tier="" data-shops="A○女優＆人気フードルが東京からやってくる店!! 沼津ハンパじゃない東京|デリヘル(スタンダード/沼津・三島)">
             <td class="shop-cell">
@@ -849,6 +876,10 @@
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -859,6 +890,7 @@
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr data-report="false" data-shop-price="" data-shop-price-status="not_fetched" data-shop-tier="" data-shops="静岡FINAL STAGE～選ばれし者の最後のステージ～|デリヘル(スタンダード/静岡市)">
             <td class="shop-cell">
@@ -907,6 +939,10 @@
                     <div class="m-date">1/7</div>
                     <div class="m-box on">10:00<br />~<br />3:00</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -917,6 +953,7 @@
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">10:00 ~ 3:00</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">10:00 ~ 3:00</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)" data-on="1"><span class="cell">10:00 ~ 3:00</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr data-report="false" data-shop-price="" data-shop-price-status="not_fetched" data-shop-tier="" data-shops="クラブバレンタイン大阪|デリヘル(スタンダード/梅田・北新地)">
             <td class="shop-cell">
@@ -965,6 +1002,10 @@
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -975,6 +1016,7 @@
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr data-report="false" data-shop-price="" data-shop-price-status="not_fetched" data-shop-tier="" data-shops="ラグジュアリー|ソープ(高級/川崎堀之内南町・川崎駅周辺)">
             <td class="shop-cell">
@@ -997,7 +1039,7 @@
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box on">15:00<br />~<br />23:59</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -1023,16 +1065,21 @@
                     <div class="m-date">1/7</div>
                     <div class="m-box on">15:00<br />~<br />23:59</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)" data-on="1"><span class="cell">15:00 ~ 23:59</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">15:00 ~ 23:59</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">休み</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">休み</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">休み</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">休み</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)" data-on="1"><span class="cell">15:00 ~ 23:59</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr data-report="true" data-shop-price="24000.0" data-shop-price-status="ok" data-shop-tier="スタンダード" data-shops="ViVi|ソープ(スタンダード/金津園)">
             <td class="shop-cell">
@@ -1062,7 +1109,7 @@
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -1088,19 +1135,24 @@
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">SOLD OUT</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">-</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-10" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2023-06-28 / 元評価 95.0/100点</h3>
@@ -1160,7 +1212,7 @@
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -1186,19 +1238,24 @@
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">-</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-11" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2025-10-02 / 元評価 100.0/100点</h3>
@@ -1233,7 +1290,7 @@
             </td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-11" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2023-08-27 / 元評価 5/5（星）</h3>
@@ -1392,7 +1449,7 @@ INしようと思ったのですが先端部分からゆっくり腰を下ろし
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">次回出勤01/06</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -1418,19 +1475,24 @@ INしようと思ったのですが先端部分からゆっくり腰を下ろし
                     <div class="m-date">1/7</div>
                     <div class="m-box on">9:00<br />~<br />23:00</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">次回出勤01/06</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">次回出勤01/06</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">次回出勤01/06</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">次回出勤01/06</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">あす出勤</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">9:00 ~ 23:00</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)" data-on="1"><span class="cell">9:00 ~ 23:00</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-ns" id="review-ns-12" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>NS専門 / 2026-05 / 元評価 90/100点</h3>
@@ -1502,7 +1564,7 @@ INしようと思ったのですが先端部分からゆっくり腰を下ろし
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box on">9:00<br />~<br />19:00</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -1528,19 +1590,24 @@ INしようと思ったのですが先端部分からゆっくり腰を下ろし
                     <div class="m-date">1/7</div>
                     <div class="m-box off">次回出勤01/09</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">あす出勤</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)" data-on="1"><span class="cell">9:00 ~ 19:00</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">9:00 ~ 21:00</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">9:00 ~ 19:00</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">次回出勤01/09</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">次回出勤01/09</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">次回出勤01/09</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">次回出勤01/09</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">あす出勤</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-13" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2023-10-21 / 元評価 100.0/100点</h3>
@@ -1639,7 +1706,7 @@ INしようと思ったのですが先端部分からゆっくり腰を下ろし
             </td>
           </tr>
           <tr class="review-row review-ns" id="review-ns-13" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>NS専門 / 2026-11 / 元評価 90/100点</h3>
@@ -1839,7 +1906,7 @@ INしようと思ったのですが先端部分からゆっくり腰を下ろし
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -1865,19 +1932,24 @@ INしようと思ったのですが先端部分からゆっくり腰を下ろし
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">-</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-ns" id="review-ns-16" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>NS専門 / 2026-10 / 元評価 90/100点</h3>
@@ -1954,7 +2026,7 @@ INしようと思ったのですが先端部分からゆっくり腰を下ろし
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -1980,16 +2052,21 @@ INしようと思ったのですが先端部分からゆっくり腰を下ろし
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">-</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr data-report="true" data-shop-price="23333.333333333332" data-shop-price-status="ok" data-shop-tier="大衆" data-shops="Sabbat|ソープ(大衆/金津園)">
             <td class="shop-cell">
@@ -2025,7 +2102,7 @@ INしようと思ったのですが先端部分からゆっくり腰を下ろし
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -2051,19 +2128,24 @@ INしようと思ったのですが先端部分からゆっくり腰を下ろし
                     <div class="m-date">1/7</div>
                     <div class="m-box on">8:00<br />~<br />23:59</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box on">8:00<br />~<br />23:59</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">-</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">12:00 ~ 23:59</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">8:00 ~ 23:59</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)" data-on="1"><span class="cell">8:00 ~ 23:59</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)" data-on="1"><span class="cell">8:00 ~ 23:59</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-18" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2024-11-14 / 元評価 90.0/100点</h3>
@@ -2129,7 +2211,7 @@ INしようと思ったのですが先端部分からゆっくり腰を下ろし
             </td>
           </tr>
           <tr class="review-row review-ns" id="review-ns-18" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>NS専門 / 2025-08 / 元評価 90/100点</h3>
@@ -2183,7 +2265,7 @@ INしようと思ったのですが先端部分からゆっくり腰を下ろし
             </td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-18" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2023-07-01 / 元評価 4/5（星）</h3>
@@ -2269,7 +2351,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -2295,19 +2377,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box on">9:00<br />~<br />22:30</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">-</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)" data-on="1"><span class="cell">9:00 ~ 22:30</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">9:00 ~ 18:00</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)" data-on="1"><span class="cell">9:00 ~ 22:30</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-20" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2026-07-12 / 元評価 90/100点</h3>
@@ -2373,7 +2460,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             </td>
           </tr>
           <tr class="review-row review-ns" id="review-ns-20" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>NS専門 / 2026-05 / 元評価 85/100点</h3>
@@ -2480,7 +2567,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">休み</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -2506,19 +2593,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box on">10:00<br />~<br />20:00</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box on">10:00<br />~<br />20:00</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">休み</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">10:00 ~ 20:00</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">10:00 ~ 20:00</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)" data-on="1"><span class="cell">10:00 ~ 20:00</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">休み</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">休み</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)" data-on="1"><span class="cell">10:00 ~ 20:00</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)" data-on="1"><span class="cell">10:00 ~ 20:00</span></td>
           </tr>
           <tr class="review-row review-ns" id="review-ns-22" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>NS専門 / 2026-10 / 元評価 100/100点</h3>
@@ -2583,7 +2675,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -2609,19 +2701,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">10:00 ~ 23:59</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)" data-on="1"><span class="cell">10:00 ~ 23:59</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-ns" id="review-ns-23" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>NS専門 / 2025-12 / 元評価 95/100点</h3>
@@ -2663,7 +2760,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             </td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-23" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2025-08-19 / 元評価 4/5（星）</h3>
@@ -2995,7 +3092,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -3021,19 +3118,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">-</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)" data-on="1"><span class="cell">11:00 ~ 20:30</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">11:00 ~ 18:00</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-24" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2025-09-21 / 元評価 90.0/100点</h3>
@@ -3093,7 +3195,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -3119,19 +3221,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">-</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-25" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2025-04-17 / 元評価 90.0/100点</h3>
@@ -3223,7 +3330,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -3249,19 +3356,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box on">11:00<br />~<br />16:00</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">11:00 ~ 18:00</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">11:00 ~ 20:30</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">11:00 ~ 20:30</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)" data-on="1"><span class="cell">11:00 ~ 16:00</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-27" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2025-08-13 / 元評価 100.0/100点</h3>
@@ -3327,7 +3439,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             </td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-27" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2022-08-28 / 元評価 5/5（星）</h3>
@@ -3399,7 +3511,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -3425,19 +3537,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box on">11:00<br />~<br />19:30</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">11:00 ~ 19:30</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)" data-on="1"><span class="cell">11:00 ~ 15:30</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">11:00 ~ 19:30</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)" data-on="1"><span class="cell">11:00 ~ 19:30</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-ns" id="review-ns-29" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>NS専門 / 2026-10 / 元評価 90/100点</h3>
@@ -3514,7 +3631,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -3540,19 +3657,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">完売御礼</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">完売御礼</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-30" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2026-11-26 / 元評価 100.0/100点</h3>
@@ -3587,7 +3709,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             </td>
           </tr>
           <tr class="review-row review-ns" id="review-ns-30" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>NS専門 / 2026-04 / 元評価 85/100点</h3>
@@ -3636,7 +3758,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             </td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-30" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2024-11-11 / 元評価 5/5（星）</h3>
@@ -3695,7 +3817,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -3721,19 +3843,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">-</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">10:00 ~ 20:00</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">10:00 ~ 17:00</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-31" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2025-05-05 / 元評価 90.0/100点</h3>
@@ -3798,7 +3925,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -3824,19 +3951,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box on">10:00<br />~<br />23:00</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box on">10:00<br />~<br />23:00</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">10:00 ~ 23:00</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">10:00 ~ 23:00</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)" data-on="1"><span class="cell">10:00 ~ 23:00</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">10:00 ~ 23:00</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)" data-on="1"><span class="cell">10:00 ~ 23:00</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)" data-on="1"><span class="cell">10:00 ~ 23:00</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-32" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2024-08-23 / 元評価 90.0/100点</h3>
@@ -3903,7 +4035,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             </td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-32" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2024-08-12 / 元評価 4/5（星）</h3>
@@ -3984,7 +4116,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">本日店休日・明日より通常営業</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -4010,19 +4142,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">本日店休日・明日より通常営業</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">9:00 ~ 20:30</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">10:00 ~ 20:30</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">10:00 ~ 20:30</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-ns" id="review-ns-34" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>NS専門 / 2026-12 / 元評価 90/100点</h3>
@@ -4207,7 +4344,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -4233,19 +4370,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">-</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-35" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2026-09-05 / 元評価 90/100点</h3>
@@ -4280,7 +4422,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             </td>
           </tr>
           <tr class="review-row review-ns" id="review-ns-35" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>NS専門 / 2026-09 / 元評価 75/100点</h3>
@@ -4329,7 +4471,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
           <tr data-report="true" data-shop-price="21600.0" data-shop-price-status="ok" data-shop-tier="スタンダード" data-shops="きみにメロン組|ソープ(スタンダード/金津園)">
             <td class="shop-cell">
               <div class="profile-photo"><img alt="あい🔐（20歳）" decoding="async" height="180" loading="lazy" src="https://img.cityheaven.net/img/girls/t/cosplayacademy/grpb0060067302_0000000000pc.jpg?cache02=1796116621" width="160" /><span class="image-error" hidden="">画像読込失敗</span></div><a href="https://www.cityheaven.net/gifu/A2101/A210101/cosplayacademy/girlid-60067302/?lo=1" target="_blank">あい🔐（20歳）</a>
-              <div class="review-buttons"><button aria-controls="review-ns-36" aria-expanded="false" class="review-toggle" onclick="toggleReviewRow('review-ns-36')" type="button">レビュー(NS専門 2件)</button></div><span class="shop-info">きみにメロン組</span>
+              <div class="review-buttons"><button aria-controls="review-ns-36" aria-expanded="false" class="review-toggle" onclick="toggleReviewRow('review-ns-36')" type="button">レビュー(NS専門 3件)</button></div><span class="shop-info">きみにメロン組</span>
               <div class="shop-price" data-details-scroll="native"><span class="shop-price-value">【スタンダード】概算 21,600円 / 60分換算</span>
                 <details class="shop-price-evidence">
                   <summary>料金の根拠・別途費用</summary>
@@ -4353,7 +4495,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">1/6出勤予定♪</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -4379,20 +4521,70 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box on">6:00<br />~<br />23:59</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box on">6:00<br />~<br />23:59</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">1/6出勤予定♪</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">1/6出勤予定♪</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">1/6出勤予定♪</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">1/6出勤予定♪</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">1/6出勤予定♪</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">12:00 ~ 23:59</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)" data-on="1"><span class="cell">6:00 ~ 23:59</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)" data-on="1"><span class="cell">6:00 ~ 23:59</span></td>
           </tr>
           <tr class="review-row review-ns" id="review-ns-36" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
+                <summary>
+                  <h3>NS専門 / 2027-01 / 元評価 90/100点</h3>
+                </summary><a href="https://ns-senmon.com/?p=31511" rel="noopener" target="_blank">元レポート</a>
+                <div class="saved-field"><strong>推定年齢</strong>
+                  <p>21歳</p>
+                </div>
+                <div class="saved-field"><strong>姫の顔（点数）</strong>
+                  <p>顔90点</p>
+                </div>
+                <div class="saved-field"><strong>スタイル（点数）</strong>
+                  <p>スタイル90点</p>
+                </div>
+                <div class="saved-field"><strong>おっぱい（印象）</strong>
+                  <p>やや小さめ、普通</p>
+                </div>
+                <div class="saved-field"><strong>プレイ満足度（点数）</strong>
+                  <p>プレイ85点</p>
+                </div>
+                <div class="saved-field"><strong>総合満足度（点数）</strong>
+                  <p>総合満足度90点</p>
+                </div>
+                <div class="saved-field"><strong>姫のリピート</strong>
+                  <p>初めて</p>
+                </div>
+                <div class="saved-field"><strong>プレイコメント</strong>
+                  <p>写真や写メ日記は可愛い感じのアイドル系だが、実物はキレイ系で違う意味でパネマジ。
+写真はAIで可愛い系に加工しているとのこと。
+キレイ系で超がつくほどサバサバした性格。
+プレイは手を抜く感じはなく責め上手。
+イチャイチャ系ではなくお仕事系なので写メ日記は真に受けない方がいい。
+キスは多めでベロチュウ系。
+反応は悪くないが髪の毛にうっかり触れようものならキレてくるので注意。
+乳首もNGではないがあまり触れないのでここも注意。
+80分で正〇位とスパイダー騎〇位で2発抜かれました。</p>
+                </div>
+                <div class="saved-field"><strong>総合コメント</strong>
+                  <p>顔はキレイ系なので満足できると思う。
+身体もスレンダー体型で足も細くスタイルは良い。
+ただ若干下半身が色黒かな。
+性格はかなりはっきりものを申す性格なのでキツく感じる場面もあった。
+サバサバ系好きにはおすすめ。
+イチャイチャ系なら他の嬢に入ったほうがいいです。</p>
+                </div>
+              </details>
+              <details class="saved-report">
                 <summary>
                   <h3>NS専門 / 2026-07 / 元評価 70/100点</h3>
                 </summary><a href="https://ns-senmon.com/?p=23014" rel="noopener" target="_blank">元レポート</a>
@@ -4504,7 +4696,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -4530,21 +4722,26 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">-</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr data-report="true" data-shop-price="20666.666666666668" data-shop-price-status="ok" data-shop-tier="大衆" data-shops="CANDY|ソープ(大衆/金津園)">
             <td class="shop-cell">
               <div class="profile-photo"><img alt="ゆら『プレミアキャスト』..." decoding="async" height="180" loading="lazy" src="https://img.cityheaven.net/img/girls/t/candy/grpb0060032798_0000000000pc.jpg?cache02=1793883060" width="160" /><span class="image-error" hidden="">画像読込失敗</span></div><a href="https://www.cityheaven.net/gifu/A2101/A210101/candy/girlid-60032798/?lo=1" target="_blank">ゆら『プレミアキャスト』...</a>
-              <div class="review-buttons"><button aria-controls="review-merged-38" aria-expanded="false" class="review-toggle" onclick="toggleReviewRow('review-merged-38')" type="button">レビュー(merged)</button><button aria-controls="review-okinilove-38" aria-expanded="false" class="review-toggle" onclick="toggleReviewRow('review-okinilove-38')" type="button">レビュー(okinilove)</button><button aria-controls="review-ns-38" aria-expanded="false" class="review-toggle" onclick="toggleReviewRow('review-ns-38')" type="button">レビュー(NS専門 1件)</button></div><span class="shop-info">CANDY</span>
+              <div class="review-buttons"><button aria-controls="review-merged-38" aria-expanded="false" class="review-toggle" onclick="toggleReviewRow('review-merged-38')" type="button">レビュー(merged)</button><button aria-controls="review-okinilove-38" aria-expanded="false" class="review-toggle" onclick="toggleReviewRow('review-okinilove-38')" type="button">レビュー(okinilove 2件)</button><button aria-controls="review-ns-38" aria-expanded="false" class="review-toggle" onclick="toggleReviewRow('review-ns-38')" type="button">レビュー(NS専門 1件)</button></div><span class="shop-info">CANDY</span>
               <div class="shop-price" data-details-scroll="native"><span class="shop-price-value">【大衆】条件つき目安 20,667円 / 60分換算</span>
                 <details class="shop-price-evidence">
                   <summary>料金の根拠・別途費用</summary>
@@ -4569,7 +4766,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -4595,19 +4792,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">-</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)" data-on="1"><span class="cell">11:00 ~ 21:00</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">11:00 ~ 21:00</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">11:00 ~ 21:00</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-38" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2026-06-13 / 元評価 85/100点</h3>
@@ -4642,7 +4844,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             </td>
           </tr>
           <tr class="review-row review-ns" id="review-ns-38" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>NS専門 / 2026-09 / 元評価 90/100点</h3>
@@ -4688,7 +4890,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             </td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-38" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2026-04-05 / 元評価 5/5（星）</h3>
@@ -4742,6 +4944,35 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
       →記事リンク</p>
                 </div>
               </details>
+              <details class="saved-report">
+                <summary>
+                  <h3>オキニラブ / 2026-12-28 / 元評価 4/5（星）</h3>
+                </summary><a href="https://okinilove.com/blog-entry-3002.html#hayauti" rel="noopener" target="_blank">元レポート</a>
+                <div class="tag-rows">
+                  <div class="tag-row"><span class="tag-label">顔</span><span class="chip pos">かわいい</span><span class="chip">並</span></div>
+                  <div class="tag-row"><span class="tag-label">スタイル</span><span class="chip">ムッチリ</span><span class="chip">ちょいぽちゃ</span><span class="chip neg">おなかぽっこり</span></div>
+                  <div class="tag-row"><span class="tag-label">おっぱい</span><span class="chip">大きい</span><span class="chip">乳首敏感</span></div>
+                  <div class="tag-row"><span class="tag-label">おま○こ</span><span class="chip">おけっけさんあり</span></div>
+                  <div class="tag-row"><span class="tag-label">サービス（複数可能）</span><span class="chip pos">キス上手</span><span class="chip pos">フェラ上手</span><span class="chip pos">いちゃいちゃ</span><span class="chip pos">超SP</span><span class="chip pos">一生懸命</span><span class="chip pos">二度ヌキ以上</span><span class="chip">喫煙有（タバコ/アイコス）</span></div>
+                </div>
+                <div class="saved-field"><strong>レポート本文</strong>
+                  <p>時間通り案内でエレベーターの中で待つゆらさんと対面。
+
+プロフの様なクリッとした目ではなかったですが笑顔が絶えない可愛らしい女の子でした。
+
+部屋に入り少し世間話をしてお風呂へ、時間稼ぎなどは無く湯船へ自分はあまり気にしなかったですが背中に火傷？タトゥーを消したようなあとが広範囲にありました。
+
+ベットではしっかりと舌を絡めたキス、唾液たっぷりのFはとても満足出来ました。
+
+挿入してからも感じている顔はとてもいやらしく興奮しました。
+
+少し時間をおいて2回戦もこなし退店しました。
+最後まで笑顔で接客してもらいリピはありですね。</p>
+                </div>
+                <div class="saved-field"><strong>評価</strong>
+                  <p>評価 ★★★★☆ →記事リンク</p>
+                </div>
+              </details>
             </td>
           </tr>
           <tr data-report="false" data-shop-price="22666.666666666668" data-shop-price-status="ok" data-shop-tier="スタンダード" data-shops="aQua|ソープ(スタンダード/金津園)">
@@ -4770,7 +5001,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -4796,16 +5027,21 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">-</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">-</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr data-report="true" data-shop-price="16666.666666666668" data-shop-price-status="ok" data-shop-tier="スタンダード" data-shops="Secret Service本店|デリヘル(スタンダード/安城)">
             <td class="shop-cell">
@@ -4866,6 +5102,10 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">☆出勤確認中☆</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -4876,9 +5116,10 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">☆出勤確認中☆</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">☆出勤確認中☆</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">☆出勤確認中☆</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-40" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2024-02-23 / 元評価 100.0/100点</h3>
@@ -4915,7 +5156,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             </td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-40" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2023-09-06 / 元評価 5/5（星）</h3>
@@ -5006,6 +5247,10 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -5016,9 +5261,10 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-41" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2023-05-07 / 元評価 60.0/100点</h3>
@@ -5053,7 +5299,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             </td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-41" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2023-02-26 / 元評価 4/5（星）</h3>
@@ -5135,6 +5381,10 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -5145,9 +5395,10 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-42" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2025-08-02 / 元評価 5/5（星）</h3>
@@ -5283,6 +5534,10 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -5293,9 +5548,10 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-43" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2026-04-08 / 元評価 5/5（星）</h3>
@@ -5388,6 +5644,10 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -5398,9 +5658,10 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-44" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2025-12-04 / 元評価 5/5（星）</h3>
@@ -5444,7 +5705,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
           </tr>
           <tr data-report="true" data-shop-price="18000.0" data-shop-price-status="ok" data-shop-tier="" data-shops="リメイク|デリヘル(人妻/一宮・稲沢)">
             <td class="shop-cell">
-              <div class="profile-photo"><img alt="柚月(Ｆカップの完璧ボデ..." decoding="async" height="180" loading="lazy" src="https://img.cityheaven.net/img/girls/t/wife_ichinomiya/grpb0032690596_0000000000pc.jpg?cache02=1798799994" width="160" /><span class="image-error" hidden="">画像読込失敗</span></div><a href="https://www.cityheaven.net/aichi/A2302/A230201/wife_ichinomiya/girlid-32690596/?lo=1" target="_blank">柚月(Ｆカップの完璧ボデ...</a>
+              <div class="profile-photo"><img alt="柚月(Ｆカップの完璧ボデ..." decoding="async" height="180" loading="lazy" src="https://img.cityheaven.net/img/girls/t/wife_ichinomiya/grpb0032690596_0000000000pc.jpg?cache02=1798821591" width="160" /><span class="image-error" hidden="">画像読込失敗</span></div><a href="https://www.cityheaven.net/aichi/A2302/A230201/wife_ichinomiya/girlid-32690596/?lo=1" target="_blank">柚月(Ｆカップの完璧ボデ...</a>
               <div class="review-buttons"><button aria-controls="review-merged-45" aria-expanded="false" class="review-toggle" onclick="toggleReviewRow('review-merged-45')" type="button">レビュー(merged)</button><button aria-controls="review-okinilove-45" aria-expanded="false" class="review-toggle" onclick="toggleReviewRow('review-okinilove-45')" type="button">レビュー(okinilove 2件)</button></div><span class="shop-info">リメイク</span>
               <div class="shop-price" data-details-scroll="native"><span class="shop-price-value">概算 18,000円 / 60分換算</span>
                 <details class="shop-price-evidence">
@@ -5498,6 +5759,10 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -5508,9 +5773,10 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-45" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2023-09-10 / 元評価 100.0/100点</h3>
@@ -5545,7 +5811,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             </td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-45" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2023-02-19 / 元評価 5/5（星）</h3>
@@ -5660,6 +5926,10 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -5670,9 +5940,10 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-46" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2026-03-25 / 元評価 5/5（星）</h3>
@@ -5738,7 +6009,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -5764,19 +6035,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">16:00 ~ 23:59</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">16:00 ~ 23:59</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">12:00 ~ 22:00</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">12:00 ~ 22:00</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-47" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2025-03-10 / 元評価 5/5（星）</h3>
@@ -5871,7 +6147,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">ネットにて1/2以降のご予約受付中！</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -5897,19 +6173,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box on">12:00<br />~<br />23:59</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box on">12:00<br />~<br />23:59</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">ネットにて1/2以降のご予約受付中！</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">12:00 ~ 23:59</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">12:00 ~ 23:59</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)" data-on="1"><span class="cell">12:00 ~ 23:59</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">12:00 ~ 23:59</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">12:00 ~ 23:59</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)" data-on="1"><span class="cell">12:00 ~ 23:59</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)" data-on="1"><span class="cell">12:00 ~ 23:59</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-48" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2026-01-13 / 元評価 70/100点</h3>
@@ -5944,7 +6225,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             </td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-48" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2026-05-10 / 元評価 5/5（星）</h3>
@@ -6031,7 +6312,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">ネットにて1/2以降のご予約受付中！</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -6057,19 +6338,24 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">ネットにて1/2以降のご予約受付中！</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">休み</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">休み</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">13:00 ~ 19:00</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-49" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2026-09-19 / 元評価 100/100点</h3>
@@ -6104,7 +6390,7 @@ M字で待ち受ける嬢へと挿入しながらクリを弄るとすごい反�
             </td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-49" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2026-05-07 / 元評価 2/5（星）</h3>
@@ -6172,7 +6458,7 @@ SPは完梨なのでみなさん期待しずに行った方がいいです</p>
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">休み</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -6198,19 +6484,24 @@ SPは完梨なのでみなさん期待しずに行った方がいいです</p>
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">休み</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">休み</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">休み</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">休み</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">休み</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">休み</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-50" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2025-12-06 / 元評価 5/5（星）</h3>
@@ -6424,6 +6715,10 @@ SPはこのレポでは超でしたので自分も期待はしているんです
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -6434,9 +6729,10 @@ SPはこのレポでは超でしたので自分も期待はしているんです
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-51" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2025-05-31 / 元評価 5/5（星）</h3>
@@ -6674,7 +6970,7 @@ SPはこのレポでは超でしたので自分も期待はしているんです
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -6700,19 +6996,24 @@ SPはこのレポでは超でしたので自分も期待はしているんです
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">次回出勤要チェック!!白衣の天使💗待望の復帰!!</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">次回明日11時～出勤!!白衣の天使💗待望の復帰!!</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">11:00 ~ 16:00</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">次回出勤要チェック!!白衣の天使💗待望の復帰!!</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">次回出勤要チェック!!白衣の天使💗待望の復帰!!</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">次回出勤要チェック!!白衣の天使💗待望の復帰!!</span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-52" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2026-04-25 / 元評価 5/5（星）</h3>
@@ -6804,7 +7105,7 @@ SPはこのレポでは超でしたので自分も期待はしているんです
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">次回出勤要チェック!!💖マリアの様な授乳手コキ🍼</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -6830,19 +7131,24 @@ SPはこのレポでは超でしたので自分も期待はしているんです
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">次回明日17時～出勤!!💖マリアの様な授乳手コキ🍼</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">次回出勤要チェック!!💖マリアの様な授乳手コキ🍼</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">10:00 ~ 23:59</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">10:00 ~ 21:00</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">次回9(土)17時～出勤!!💖マリアの様な授乳手コキ🍼</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">次回9(土)17時～出勤!!💖マリアの様な授乳手コキ🍼</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">次回明日17時～出勤!!💖マリアの様な授乳手コキ🍼</span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-53" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2026-04-21 / 元評価 5/5（星）</h3>
@@ -6965,7 +7271,7 @@ Mっけの私にはちょいあわないかなー
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -6991,19 +7297,24 @@ Mっけの私にはちょいあわないかなー
                     <div class="m-date">1/7</div>
                     <div class="m-box off">次回明日11時～出勤!!完全素人💖小柄💖おじ様キラー</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box on">11:00<br />~<br />23:59</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">次回明日11時～出勤!!完全素人💖小柄💖おじ様キラー</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">11:00 ~ 23:59</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)" data-on="1"><span class="cell">11:00 ~ 23:59</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">11:00 ~ 23:59</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">11:00 ~ 23:59</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">次回明日11時～出勤!!完全素人💖小柄💖おじ様キラー</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)" data-on="1"><span class="cell">11:00 ~ 23:59</span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-54" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2025-09-13 / 元評価 5/5（星）</h3>
@@ -7113,7 +7424,7 @@ SPとか交渉次第となじゃなく触らせてもらえずでした。</p>
           </tr>
           <tr data-report="true" data-shop-price="15600.0" data-shop-price-status="ok" data-shop-tier="スタンダード" data-shops="らぶりぃ 本店|デリヘル(スタンダード/錦・栄・矢場町)">
             <td class="shop-cell">
-              <div class="profile-photo"><img alt="ゆの【動画撮影無料！】（..." decoding="async" height="180" loading="lazy" src="https://img.cityheaven.net/img/girls/t/lori_lovely/grpb0063298101_0000000000pc.jpg?cache02=1798804198" width="160" /><span class="image-error" hidden="">画像読込失敗</span></div><a href="https://www.cityheaven.net/aichi/A2301/A230103/lori_lovely/girlid-63298101/?lo=1" target="_blank">ゆの【動画撮影無料！】（...</a>
+              <div class="profile-photo"><img alt="ゆの【動画撮影無料！】（..." decoding="async" height="180" loading="lazy" src="https://img.cityheaven.net/img/girls/t/lori_lovely/grpb0063298101_0000000000pc.jpg?cache02=1798825797" width="160" /><span class="image-error" hidden="">画像読込失敗</span></div><a href="https://www.cityheaven.net/aichi/A2301/A230103/lori_lovely/girlid-63298101/?lo=1" target="_blank">ゆの【動画撮影無料！】（...</a>
               <div class="review-buttons"><button aria-controls="review-okinilove-55" aria-expanded="false" class="review-toggle" onclick="toggleReviewRow('review-okinilove-55')" type="button">レビュー(okinilove)</button></div><span class="shop-info">らぶりぃ 本店</span>
               <div class="shop-price" data-details-scroll="native"><span class="shop-price-value">【スタンダード】概算 15,600円 / 60分換算</span>
                 <details class="shop-price-evidence">
@@ -7165,6 +7476,10 @@ SPとか交渉次第となじゃなく触らせてもらえずでした。</p>
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -7175,9 +7490,10 @@ SPとか交渉次第となじゃなく触らせてもらえずでした。</p>
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">15:00 ~ 4:00</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">15:00 ~ 4:00</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-55" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2026-08-17 / 元評価 5/5（星）</h3>
@@ -7264,6 +7580,10 @@ SPとか交渉次第となじゃなく触らせてもらえずでした。</p>
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -7274,9 +7594,10 @@ SPとか交渉次第となじゃなく触らせてもらえずでした。</p>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-56" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2025-09-29 / 元評価 5/5（星）</h3>
@@ -7429,11 +7750,11 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">事前予約完売御礼😘次回出勤1/2💗💗</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
-                    <div class="m-box on">9:00<br />~<br />13:30</div>
+                    <div class="m-box off">事前予約完売御礼😘次回出勤1/3💗💗</div>
                   </li>
                   <li data-day="2">
                     <div class="m-date sunday">1/3</div>
@@ -7455,19 +7776,24 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box on">9:00<br />~<br />21:00</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">事前予約完売御礼😘次回出勤1/2💗💗</span></td>
-            <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">9:00 ~ 13:30</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
+            <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">事前予約完売御礼😘次回出勤1/3💗💗</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">10:00 ~ 21:00</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">-</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">9:00 ~ 21:00</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)" data-on="1"><span class="cell">9:00 ~ 21:00</span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-57" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2024-08-18 / 元評価 4/5（星）</h3>
@@ -7583,7 +7909,7 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">休業日・1/2以降のご予約受付中！</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -7609,19 +7935,24 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
                     <div class="m-date">1/7</div>
                     <div class="m-box on">10:00<br />~<br />17:00</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box on">10:00<br />~<br />17:00</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">休業日・1/2以降のご予約受付中！</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">休み</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">休み</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)" data-on="1"><span class="cell">10:00 ~ 15:00</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">10:00 ~ 16:00</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)" data-on="1"><span class="cell">10:00 ~ 17:00</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)" data-on="1"><span class="cell">10:00 ~ 17:00</span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-58" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2025-10-12 / 元評価 5/5（星）</h3>
@@ -7651,7 +7982,7 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
           </tr>
           <tr data-report="true" data-shop-price="28000.0" data-shop-price-status="ok" data-shop-tier="高級" data-shops="美スタイル|デリヘル(高級/錦・栄・矢場町)">
             <td class="shop-cell">
-              <div class="profile-photo"><img alt="メロ◆ギャップ溢れる極上..." decoding="async" height="180" loading="lazy" src="https://img.cityheaven.net/img/girls/t/b-style/grpb0043952936_0000000000pc.jpg?cache02=1798784151" width="160" /><span class="image-error" hidden="">画像読込失敗</span></div><a href="https://www.cityheaven.net/aichi/A2301/A230103/b-style/girlid-43952936/?lo=1" target="_blank">メロ◆ギャップ溢れる極上...</a>
+              <div class="profile-photo"><img alt="メロ◆ギャップ溢れる極上..." decoding="async" height="180" loading="lazy" src="https://img.cityheaven.net/img/girls/t/b-style/grpb0043952936_0000000000pc.jpg?cache02=1798819857" width="160" /><span class="image-error" hidden="">画像読込失敗</span></div><a href="https://www.cityheaven.net/aichi/A2301/A230103/b-style/girlid-43952936/?lo=1" target="_blank">メロ◆ギャップ溢れる極上...</a>
               <div class="review-buttons"><button aria-controls="review-merged-59" aria-expanded="false" class="review-toggle" onclick="toggleReviewRow('review-merged-59')" type="button">レビュー(merged 3件)</button><button aria-controls="review-okinilove-59" aria-expanded="false" class="review-toggle" onclick="toggleReviewRow('review-okinilove-59')" type="button">レビュー(okinilove 6件)</button></div><span class="shop-info">美スタイル</span>
               <div class="shop-price" data-details-scroll="native"><span class="shop-price-value">【高級】条件つき目安 28,000円 / 60分換算</span>
                 <details class="shop-price-evidence">
@@ -7683,7 +8014,7 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
-                    <div class="m-box on">15:00<br />~<br />0:00</div>
+                    <div class="m-box on">15:00<br />~<br />18:30</div>
                   </li>
                   <li data-day="2">
                     <div class="m-date sunday">1/3</div>
@@ -7705,19 +8036,24 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
                     <div class="m-date">1/7</div>
                     <div class="m-box off">💋明日出勤◇ご予約受付中💋</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
             <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">本日完売致しました。ご予約頂いた皆様、有難うございました。</span></td>
-            <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">15:00 ~ 0:00</span></td>
+            <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">15:00 ~ 18:30</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">💋明後日出勤◇ご予約受付中💋</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">💋明日出勤◇ご予約受付中💋</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">13:00 ~ 22:00</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">17:00 ~ 1:00</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">💋明日出勤◇ご予約受付中💋</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-59" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2025-12-14 / 元評価 90.0/100点</h3>
@@ -7815,7 +8151,7 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
             </td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-59" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2024-12-10 / 元評価 5/5（星）</h3>
@@ -8085,6 +8421,10 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
                     <div class="m-date">1/7</div>
                     <div class="m-box on">14:00<br />~<br />0:30</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -8095,9 +8435,10 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">14:00 ~ 0:30</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)" data-on="1"><span class="cell">15:00 ~ 0:30</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)" data-on="1"><span class="cell">14:00 ~ 0:30</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-62" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2024-03-14 / 元評価 100.0/100点</h3>
@@ -8132,7 +8473,7 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
             </td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-62" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2024-02-01 / 元評価 5/5（星）</h3>
@@ -8357,6 +8698,10 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -8367,9 +8712,10 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-63" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2026-05-16 / 元評価 5/5（星）</h3>
@@ -8480,7 +8826,7 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">年始め1/2(土)11：00～営業開始</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -8506,19 +8852,24 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
                     <div class="m-date">1/7</div>
                     <div class="m-box on">15:00<br />~<br />23:59</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box on">15:00<br />~<br />23:59</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">年始め1/2(土)11：00～営業開始</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)"><span class="cell">明後日出勤♪</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)"><span class="cell">明日出勤♪</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)" data-on="1"><span class="cell">15:00 ~ 23:59</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">15:00 ~ 23:59</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">明日出勤♪</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)" data-on="1"><span class="cell">15:00 ~ 23:59</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)" data-on="1"><span class="cell">15:00 ~ 23:59</span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-64" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2025-06-09 / 元評価 5/5（星）</h3>
@@ -8632,6 +8983,10 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
                     <div class="m-date">1/7</div>
                     <div class="m-box off">☆次回出勤調整中☆</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -8642,9 +8997,10 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">☆次回出勤調整中☆</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">☆次回出勤調整中☆</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">☆次回出勤調整中☆</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-65" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2026-07-13 / 元評価 5/5（星）</h3>
@@ -8748,6 +9104,10 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -8758,9 +9118,10 @@ SP重視の自分ですが、満足度はかなり高かったですね。あり
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">15:00 ~ 22:00</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-66" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2026-06-20 / 元評価 5/5（星）</h3>
@@ -8870,6 +9231,10 @@ N○でイきました。</p>
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -8880,9 +9245,10 @@ N○でイきました。</p>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-67" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2026-01-06 / 元評価 5/5（星）</h3>
@@ -8974,6 +9340,10 @@ N○でイきました。</p>
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off"></div>
+                  </li>
                 </ul>
               </div>
             </td>
@@ -8984,9 +9354,10 @@ N○でイきました。</p>
             <td data-date="1/5" data-day="4" data-label="1/5(火)"><span class="cell">-</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell"></span></td>
           </tr>
           <tr class="review-row review-merged" id="review-merged-68" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>東海風俗 / 2025-12-07 / 元評価 100.0/100点</h3>
@@ -9044,7 +9415,7 @@ N○でイきました。</p>
                 <ul>
                   <li data-day="0">
                     <div class="m-date">1/1</div>
-                    <div class="m-box off">-</div>
+                    <div class="m-box off"></div>
                   </li>
                   <li data-day="1">
                     <div class="m-date saturday">1/2</div>
@@ -9070,19 +9441,24 @@ N○でイきました。</p>
                     <div class="m-date">1/7</div>
                     <div class="m-box off">-</div>
                   </li>
+                  <li data-day="7">
+                    <div class="m-date">1/8</div>
+                    <div class="m-box off">-</div>
+                  </li>
                 </ul>
               </div>
             </td>
-            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell">-</span></td>
+            <td data-date="1/1" data-day="0" data-label="1/1(金)"><span class="cell"></span></td>
             <td class="saturday" data-date="1/2" data-day="1" data-label="1/2(土)" data-on="1"><span class="cell">14:00 ~ 23:30</span></td>
             <td class="sunday" data-date="1/3" data-day="2" data-label="1/3(日)" data-on="1"><span class="cell">14:00 ~ 23:30</span></td>
             <td data-date="1/4" data-day="3" data-label="1/4(月)"><span class="cell">休み</span></td>
             <td data-date="1/5" data-day="4" data-label="1/5(火)" data-on="1"><span class="cell">16:00 ~ 23:30</span></td>
             <td data-date="1/6" data-day="5" data-label="1/6(水)"><span class="cell">-</span></td>
             <td data-date="1/7" data-day="6" data-label="1/7(木)"><span class="cell">-</span></td>
+            <td data-date="1/8" data-day="7" data-label="1/8(金)"><span class="cell">-</span></td>
           </tr>
           <tr class="review-row review-okinilove" id="review-okinilove-69" style="display:none;">
-            <td colspan="8">
+            <td colspan="9">
               <details class="saved-report" open="">
                 <summary>
                   <h3>オキニラブ / 2025-01-28 / 元評価 5/5（星）</h3>
