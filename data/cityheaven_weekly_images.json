@@ -1731,6 +1731,18 @@
   "shop_kind": "ソープ(スタンダード/金津園)",
   "price_class": "スタンダード"
  },
+ "https://www.cityheaven.net/gifu/A2101/A210101/aoiringo/girlid-52753088/": {
+  "checked_at": "2027-01-01T02:24:37.918736+00:00",
+  "status": "error",
+  "image_url": "",
+  "error": "別ページに転送されました（認証・掲載状況を確認）"
+ },
+ "https://www.cityheaven.net/gifu/A2101/A210101/aoiringo/girlid-53598978/": {
+  "checked_at": "2027-01-01T02:01:29.757036+00:00",
+  "status": "error",
+  "image_url": "",
+  "error": "別ページに転送されました（認証・掲載状況を確認）"
+ },
  "https://www.cityheaven.net/gifu/A2101/A210101/aqua/girlid-45757671/": {
   "checked_at": "2026-10-18T12:00:47.636179+00:00",
   "status": "ok",
