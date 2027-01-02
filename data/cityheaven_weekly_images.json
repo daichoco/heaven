@@ -2006,6 +2006,12 @@
   "shop_kind": "デリヘル(スタンダード/岐阜)",
   "price_class": "スタンダード"
  },
+ "https://www.cityheaven.net/gifu/A2101/A210102/fetidoll/girlid-53733537/": {
+  "checked_at": "2027-01-02T00:55:36.580383+00:00",
+  "status": "error",
+  "image_url": "",
+  "error": "別ページに転送されました（認証・掲載状況を確認）"
+ },
  "https://www.cityheaven.net/gifu/A2101/A210102/fujiko-gifu/girlid-41644248/": {
   "checked_at": "2026-10-18T12:00:47.636179+00:00",
   "status": "ok",
